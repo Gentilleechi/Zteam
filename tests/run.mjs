@@ -39,7 +39,8 @@ let poids = 0; for (const f of ['index.html', 'js/samurai-scroll.js', 'css/samur
 ok('Poids de la page d’accueil < 5 Mo (ordinateur, hors photos)', poids < 5e6, (poids / 1e6).toFixed(2) + ' Mo');
 
 if (EXTERNES) {
-  const ext = [...new Set([...html.matchAll(/href="(https?:[^"]+)"/g)].map(m => m[1]))];
+  // seulement les liens cliquables (<a href>), pas les <link rel="preconnect"> qui ne sont pas des pages
+  const ext = [...new Set([...html.matchAll(/<a\s[^>]*href="(https?:[^"]+)"/g)].map(m => m[1]))];
   for (const u of ext) {
     try { const r = await fetch(u, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(10000) }); ok(`Lien externe ${u}`, r.status < 400 || r.status === 429, String(r.status)); }
     catch (e) { ok(`Lien externe ${u}`, false, e.message); }
