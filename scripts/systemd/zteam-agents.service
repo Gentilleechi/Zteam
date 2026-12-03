@@ -1,0 +1,7 @@
+[Unit]
+Description=Cycle d'amélioration du site ZTEAM par les agents Claude Code
+
+[Service]
+Type=oneshot
+# Remplace le chemin par celui de ton site
+ExecStart=%h/zteambjj/scripts/autopilote.sh

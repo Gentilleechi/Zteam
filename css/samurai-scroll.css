@@ -1,0 +1,44 @@
+/* samurai-scroll.css — ZTEAM */
+.samurai-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #0b0b0b center / cover no-repeat;
+  pointer-events: none;
+}
+/* Voile sombre pour que le texte reste lisible */
+.samurai-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.55) 100%);
+}
+.samurai-video,
+.samurai-tear {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform, opacity;
+}
+.samurai-video.is-samurai { opacity: 0; z-index: 2; }
+.samurai-video.is-samurai.is-visible { opacity: 1; }
+.samurai-tear { z-index: 3; transform-origin: 50% 50%; }
+.samurai-slash {
+  position: absolute;
+  top: 0;
+  height: 3px;
+  z-index: 4;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, transparent, #fff 20%, #fff 80%, transparent);
+  box-shadow: 0 0 12px 3px rgba(255,255,255,.75), 0 0 34px 8px rgba(180,210,255,.35);
+}
+.samurai-stage.is-static .samurai-video,
+.samurai-stage.is-static .samurai-tear { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .samurai-video, .samurai-tear, .samurai-slash { display: none; }
+}

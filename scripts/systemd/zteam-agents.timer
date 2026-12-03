@@ -1,0 +1,9 @@
+[Unit]
+Description=Lance les agents ZTEAM chaque dimanche à 20 h
+
+[Timer]
+OnCalendar=Sun 20:07
+Persistent=true
+
+[Install]
+WantedBy=timers.target

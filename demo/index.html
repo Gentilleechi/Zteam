@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Démo — boucle samouraï ZTEAM</title>
+  <link rel="stylesheet" href="../css/samurai-scroll.css">
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; color: #f2efe8; }
+    section { min-height: 100vh; display: flex; align-items: center; padding: 0 8vw; box-sizing: border-box; }
+    h2 { font-size: clamp(2rem, 6vw, 4.5rem); margin: 0 0 .4em; letter-spacing: .02em; }
+    p { max-width: 36em; font-size: 1.1rem; line-height: 1.6; }
+    .note { position: fixed; bottom: 12px; left: 12px; font-size: 12px; opacity: .7; }
+  </style>
+</head>
+<body>
+  <!-- Mode deux clips. Remplace les chemins par video/samurai.mp4 et video/jiujitsu.mp4 sur le site. -->
+  <div class="samurai-stage"
+       data-samurai-src="samurai-test.webm"
+       data-jiujitsu-src="jiujitsu-test.webm"
+       data-min-gap="2500"></div>
+
+  <section data-samurai-section><div><h2>Z TEAM</h2><p>Club de jiu-jitsu brésilien à Boulogne-Billancourt depuis 2002.</p></div></section>
+  <section data-samurai-section><div><h2>Les cours</h2><p>Kids, adultes et féminines. Tous niveaux.</p></div></section>
+  <section data-samurai-section><div><h2>L'équipe</h2><p>Les photos de toute l'équipe viendront ici, en fond de section.</p></div></section>
+  <section data-samurai-section><div><h2>Inscriptions</h2><p>Adhésion en ligne via HelloAsso.</p></div></section>
+
+  <div class="note">Démo : vidéos de test colorées. Le samouraï rejoue à chaque section.</div>
+  <script src="../js/samurai-scroll.js"></script>
+</body>
+</html>
