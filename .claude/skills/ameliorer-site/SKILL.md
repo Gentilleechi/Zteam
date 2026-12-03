@@ -34,7 +34,7 @@ Deux agents ne modifient jamais le même fichier en même temps : séquence 3 pu
 
 ## 3. Contrôle
 
-Lance `controle-qualite` sur la branche. Il n'a pas vu le travail en cours : donne-lui seulement
+Lance d'abord `testeur` (`node tests/run.mjs --captures`) et corrige les échecs. Puis lance `controle-qualite` sur la branche. Il n'a pas vu le travail en cours : donne-lui seulement
 la branche et `CLAUDE.md`. S'il signale un problème bloquant, renvoie le correctif à l'agent concerné
 (2 allers-retours maximum), puis note ce qui reste dans le rapport.
 
@@ -43,7 +43,7 @@ la branche et `CLAUDE.md`. S'il signale un problème bloquant, renvoie le correc
 1. Commit : `git add -A && git commit -m "agents: cycle du $(date +%F)"`.
 2. Complète le rapport : ce qui a changé (en langage simple), captures avant/après dans `rapports/captures/`,
    crédits Runway consommés, décisions à prendre par Hadi, informations manquantes.
-3. Ne pousse pas et ne publie pas. Termine par la commande exacte qu'Hadi peut lancer pour voir le résultat :
+3. Ne publie pas toi-même. Pour pousser sur GitHub et sortir une version, Hadi lance `/publier-site`. Termine par la commande exacte qu'Hadi peut lancer pour voir le résultat :
    `python3 -m http.server 8080` puis http://localhost:8080.
 
 ## Plan par défaut (si BRIEF.md est vide)
