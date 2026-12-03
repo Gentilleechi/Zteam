@@ -47,6 +47,7 @@ jobs:
 
   version:
     needs: tests
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -101,7 +102,8 @@ jobs:
       - name: Vérifier le site en ligne
         env:
           TAG: ${{ needs.version.outputs.tag }}
-        run: bash scripts/verifier-en-ligne.sh "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" "$TAG"
+          SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: bash scripts/verifier-en-ligne.sh "$SITE" "$TAG"
 
   retour-arriere:
     needs: [version, verification]
@@ -119,7 +121,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ needs.version.outputs.precedent }}
-      - run: bash scripts/construire.sh "${{ needs.version.outputs.precedent }}"
+      - env:
+          PRECEDENT: ${{ needs.version.outputs.precedent }}
+        run: bash scripts/construire.sh "$PRECEDENT"
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -138,4 +142,4 @@ jobs:
           gh label create incident --color B60205 --description "Problème en production" 2>/dev/null || true
           gh issue create --label incident \
             --title "Incident : $TAG retirée, retour à $PRECEDENT" \
-            --body "La vérification du site en ligne a échoué après le déploiement de $TAG. Le site est revenu automatiquement à $PRECEDENT. Détails : $RUN_URL"
+            --body "Le déploiement ou la vérification en ligne de $TAG a échoué. Le site est revenu automatiquement à $PRECEDENT. Détails : $RUN_URL"

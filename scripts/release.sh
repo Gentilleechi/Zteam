@@ -9,10 +9,16 @@ git fetch -q --tags --force
 
 if [ -n "${TAG_DEMANDE:-}" ]; then
   git rev-parse -q --verify "refs/tags/$TAG_DEMANDE" >/dev/null || { echo "Version inconnue : $TAG_DEMANDE"; exit 1; }
+  git merge-base --is-ancestor "$TAG_DEMANDE" origin/main || { echo "Refus : $TAG_DEMANDE n'est pas issue de main"; exit 1; }
   out "$TAG_DEMANDE" "$(avant "$TAG_DEMANDE")"; exit 0
 fi
 deja=$(git tag --points-at HEAD -l 'v*' --sort=-v:refname | head -1)
-if [ -n "$deja" ]; then out "$deja" "$(avant "$deja")"; exit 0; fi
+if [ -n "$deja" ]; then
+  [ -n "${SAUT:-}" ] && echo "Note : HEAD porte déjà $deja, saut « $SAUT » ignoré (rien de nouveau à publier)."
+  # release manquante (échec précédent après le push du tag) : on la crée
+  gh release view "$deja" >/dev/null 2>&1 || gh release create "$deja" --title "$(git tag -l --format='%(contents:subject)' "$deja")" --generate-notes --verify-tag --latest
+  out "$deja" "$(avant "$deja")"; exit 0
+fi
 
 prev=$(git tag -l 'v*' --sort=-v:refname | head -1)
 IFS=. read -r MA MI PA <<< "${prev#v}"; MA=${MA:-0}; MI=${MI:-0}; PA=${PA:-0}

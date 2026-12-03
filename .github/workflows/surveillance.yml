@@ -27,12 +27,17 @@ jobs:
       - name: Site en ligne
         id: enligne
         continue-on-error: true
+        shell: bash
+        env:
+          SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
-          TAG=$(git tag -l 'v*' --sort=-v:refname | head -1)
-          bash scripts/verifier-en-ligne.sh "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" "$TAG" | tee enligne.txt
+          # version réellement servie (après un retour arrière, ce n'est pas forcément le dernier tag)
+          TAG=$(curl -fsSL --max-time 30 "${SITE}version.txt" || git tag -l 'v*' --sort=-v:refname | head -1)
+          bash scripts/verifier-en-ligne.sh "$SITE" "$TAG" | tee enligne.txt
       - name: Tests complets avec liens externes
         id: tests
         continue-on-error: true
+        shell: bash
         run: node tests/run.mjs --liens-externes | tee tests.txt
         env:
           CHROME_BIN: google-chrome

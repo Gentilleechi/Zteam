@@ -84,7 +84,9 @@ for (const [w, h, mob] of VIEWPORTS) {
   errors = [];
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: !!mob });
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
-  await send('Page.navigate', { url: BASE }); await sleep(2500);
+  await send('Page.navigate', { url: BASE }); await sleep(1500);
+  // vidéos : on attend qu'elles soient prêtes (jusqu'à 15 s, le premier chargement est lent sur CI)
+  await ev(`new Promise(r => { const t0 = performance.now(); (function k(){ const v = [...document.querySelectorAll('.samurai-video')]; if (v.length === 2 && v.every(x => x.readyState >= 2)) r(true); else if (performance.now() - t0 > 15000) r(false); else setTimeout(k, 200); })(); })`);
   const st = JSON.parse(await ev(`JSON.stringify({
     vids: [...document.querySelectorAll('.samurai-video')].map(v => ({ src: v.currentSrc.split('/').pop(), ready: v.readyState })),
     overflow: document.documentElement.scrollWidth - innerWidth,
