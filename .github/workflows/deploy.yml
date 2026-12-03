@@ -1,0 +1,59 @@
+name: Déploiement
+
+# Se lance à la publication d'une release. Le job attend l'approbation d'Hadi :
+# créer l'environnement « production » (Settings > Environments) avec « Required reviewers ».
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/run.mjs
+        env:
+          CHROME_BIN: google-chrome
+
+  deploy:
+    needs: tests
+    runs-on: ubuntu-24.04
+    environment:
+      name: production
+      url: ${{ steps.pages.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - name: Préparer le site (fichiers publics uniquement)
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          mkdir -p _site
+          cp -r index.html css js video media _site/
+          [ -f CNAME ] && cp CNAME _site/ || true
+          echo "$TAG" > _site/version.txt
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: pages
+        uses: actions/deploy-pages@v4

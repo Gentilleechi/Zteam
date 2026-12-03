@@ -1,0 +1,28 @@
+name: Signaler un problème
+description: Quelque chose ne s'affiche pas bien ou ne marche pas (téléphone, ordinateur, vidéo, planning…)
+labels: [bug]
+body:
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Que se passe-t-il ?
+      description: Décrivez ce que vous voyez, et ce que vous attendiez.
+    validations:
+      required: true
+  - type: dropdown
+    id: appareil
+    attributes:
+      label: Appareil
+      options: [Téléphone, Tablette, Ordinateur]
+    validations:
+      required: true
+  - type: input
+    id: navigateur
+    attributes:
+      label: Navigateur et modèle
+      placeholder: "ex. Safari sur iPhone 13, Chrome sur Samsung A54"
+  - type: textarea
+    id: capture
+    attributes:
+      label: Capture d'écran
+      description: Glissez une image ici si possible.

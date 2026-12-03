@@ -1,2 +1,6 @@
 rapports/*.log
 rapports/captures/
+.env*
+*.pem
+*.key
+rapports/derniers-tests.json

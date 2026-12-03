@@ -59,3 +59,23 @@ Ajoute `data-samurai-section` sur chaque `<section>`, et avant `</body>` :
 ```
 Règle `data-cut-time` (seconde où la lame finit la coupe) et `data-loop-start` (début de la partie jiujitsu).
 Une démo est dans `demo/index.html`.
+
+## 6. GitHub : publier, tester, sécuriser, déployer
+Installation une seule fois :
+```bash
+sudo dnf install gh               # l'outil GitHub
+gh auth login                     # se connecter (choisir GitHub.com, HTTPS, navigateur)
+cd ~/zteambjj
+gh repo create zteambjj-site --private --source . --push   # crée le dépôt et envoie le site
+```
+Sur GitHub, une fois :
+- **Settings > Pages** : Source = « GitHub Actions ».
+  (Avec un compte gratuit, GitHub Pages demande un dépôt **public** : `gh repo edit --visibility public --accept-visibility-change-consequences`.)
+- **Settings > Environments > New environment** `production` : coche « Required reviewers » et ajoute-toi.
+  Ainsi, rien ne part en ligne sans ton clic « Approve ».
+- **Settings > Branches** : protège `main` (pull request obligatoire, tests « Tests » requis).
+
+Ensuite, dans Claude Code ouvert dans `~/zteambjj` : `/publier-site`.
+Le superviseur lance `testeur` et `securite`, puis `controle-qualite`, et `github` ouvre la pull request.
+Tu relis, tu fusionnes, tu relances `/publier-site` : `github` crée la release, et `deploiement` suit la mise en ligne
+après ton approbation.
