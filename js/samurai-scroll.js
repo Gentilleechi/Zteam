@@ -204,14 +204,19 @@
   var first = twoClips ? sam : base;
   if (first.readyState >= 2) run(); else first.addEventListener('loadeddata', run, { once: true });
 
-  // Économie de batterie : pause quand l'onglet est caché
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { base.pause(); if (sam) sam.pause(); }
-    else {
-      safePlay(base);
-      if (busy && sam && sam.classList.contains('is-visible')) safePlay(sam);
-    }
-  });
+  // Économie de batterie : pause quand l'onglet est caché ou quand le fond est recouvert
+  var active = true;
+  function pauseAll() { base.pause(); if (sam) sam.pause(); }
+  function resumeAll() {
+    if (document.hidden || !active) return;
+    safePlay(base);
+    if (busy && sam && sam.classList.contains('is-visible')) safePlay(sam);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pauseAll(); else resumeAll(); });
 
-  window.SamuraiScroll = { replay: function () { lastRun = -Infinity; busy = false; run(); } };
+  window.SamuraiScroll = {
+    replay: function () { lastRun = -Infinity; busy = false; run(); },
+    // appelé par la page : false quand une section opaque recouvre tout l'écran
+    setActive: function (on) { active = !!on; if (active) resumeAll(); else pauseAll(); }
+  };
 })();

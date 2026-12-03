@@ -92,7 +92,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grain{position:absolute;inset:-50%;opacity:.07;pointer-events:none;mix-blend-mode:overlay;animation:grain 1.2s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(10,9,8,.75) 100%)}
-#fog{filter:blur(3px);z-index:7}
+#fog{filter:blur(3px);z-index:7;opacity:0;transition:opacity 1.2s}
+#fog.on{opacity:1}
+@media (max-width:899px){#fog{filter:none}.grain{display:none}}
 .vignette,.grain{z-index:8}
 
 /* ---------- scrolling content ---------- */
@@ -159,7 +161,7 @@ main{position:relative;z-index:2}
 .index{position:fixed;right:max(24px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:14px;list-style:none;margin:0;padding:0}
 .index a{display:flex;align-items:center;justify-content:flex-end;gap:12px;text-decoration:none;font:500 10px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:transparent;transition:color .3s}
 .index a::after{content:"";width:18px;height:1px;background:var(--paper-dim);transition:width .3s,background .3s}
-.index a:hover,.index a.on{color:var(--paper)}
+.index a:hover,.index a.on,.index a:focus-visible{color:var(--paper)}
 .index a.on::after{width:36px;background:var(--lacquer)}
 @media (max-width:1099px){.index{display:none}}
 
@@ -471,8 +473,20 @@ footer .brand img{width:32px}
   let W = innerWidth, H = innerHeight;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-  function resize() { W = innerWidth; H = innerHeight; fogC.width = Math.round(W*.5); fogC.height = Math.round(H*.5); }
+  // géométrie mise en cache : aucune lecture de layout dans la boucle d'animation
+  const planning = document.getElementById('planning');
+  let chGeo = [], coverY = Infinity, lastY = -1, lastW = 0, lastH = 0;
+  const fogScale = matchMedia('(max-width: 899px)').matches ? .34 : .5;
+  function resize() {
+    W = innerWidth; H = innerHeight;
+    fogC.width = Math.round(W*fogScale); fogC.height = Math.round(H*fogScale);
+    const y = scrollY;
+    chGeo = chapters.map(c => { const r = c.getBoundingClientRect(); return [r.top + y, r.height]; });
+    coverY = planning ? planning.getBoundingClientRect().top + y : Infinity;
+    lastY = -1;
+  }
   addEventListener('resize', resize);
+  addEventListener('load', resize);
 
   // film grain tile
   (() => { const g = document.createElement('canvas'); g.width = g.height = 160; const x = g.getContext('2d'); const d = x.createImageData(160,160);
@@ -481,25 +495,42 @@ footer .brand img{width:32px}
 
   // black fog: tileable fbm noise rendered once, then drifted in layers
   const fogC = document.getElementById('fog'), fctx = fogC.getContext('2d');
-  function fogTile(seed, rgb, lo, hi) {
-    const w = 512, h = 256, c = document.createElement('canvas'); c.width = w; c.height = h;
-    const x = c.getContext('2d'), d = x.createImageData(w, h);
+  // Bruit fbm calculé dans un Web Worker : aucun blocage du fil principal au chargement
+  const FOG_WORKER = `onmessage = e => { const { seed, rgb, lo, hi, w, h } = e.data;
+    const clamp = (v) => Math.min(1, Math.max(0, v)), data = new Uint8ClampedArray(w*h*4);
     const hash = (i, j, p) => { const v = Math.sin(((i % p + p) % p)*127.1 + ((j % (p/2) + p/2) % (p/2))*311.7 + seed*74.7)*43758.5453; return v - Math.floor(v); };
     const vnoise = (u, v, p) => { const i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j;
-      const a = hash(i,j,p), b = hash(i+1,j,p), c2 = hash(i,j+1,p), e = hash(i+1,j+1,p);
+      const a = hash(i,j,p), b = hash(i+1,j,p), c2 = hash(i,j+1,p), q = hash(i+1,j+1,p);
       const su = fu*fu*(3-2*fu), sv = fv*fv*(3-2*fv);
-      return (a + (b-a)*su) * (1-sv) + (c2 + (e-c2)*su) * sv; };
+      return (a + (b-a)*su) * (1-sv) + (c2 + (q-c2)*su) * sv; };
     for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) {
       let n = 0, amp = .5, p = 4;
       for (let o = 0; o < 5; o++) { n += amp * vnoise(px/w*p, py/h*p/2, p); amp *= .5; p *= 2; }
       const t = clamp((n - lo)/(hi - lo)), k = (py*w + px)*4;
-      d.data[k] = rgb[0]; d.data[k+1] = rgb[1]; d.data[k+2] = rgb[2]; const env = Math.pow(Math.sin(Math.PI*(py + .5)/h), 1.6); // soft top/bottom edges, no visible band
-      d.data[k+3] = 255*t*t*(3-2*t)*env;
+      const env = Math.pow(Math.sin(Math.PI*(py + .5)/h), 1.6); // bords haut/bas adoucis
+      data[k] = rgb[0]; data[k+1] = rgb[1]; data[k+2] = rgb[2]; data[k+3] = 255*t*t*(3-2*t)*env;
     }
-    x.putImageData(d, 0, 0); return c;
+    postMessage({ seed, w, h, data }, [data.buffer]); };`;
+  const TILE_W = fogScale < .5 ? 256 : 512, TILE_H = TILE_W / 2;
+  const fogTiles = {};
+  let fogDark, fogDark2, fogMist, fogReady = false;
+  function fogDone() {
+    fogDark = fogTiles[1]; fogDark2 = fogTiles[7]; fogMist = fogTiles[3];
+    FOG = FOG_SPEC(); fogReady = true; lastY = -1; fogC.classList.add('on');
   }
-  const fogDark = fogTile(1, [3,3,3], .38, .72), fogDark2 = fogTile(7, [5,4,4], .42, .74), fogMist = fogTile(3, [170,160,148], .50, .80);
-  const FOG = [ // tile, band top, band bottom (fractions of H), speed px/s, alpha, composite
+  try {
+    const url = URL.createObjectURL(new Blob([FOG_WORKER], { type: 'text/javascript' }));
+    const wk = new Worker(url);
+    wk.onmessage = e => {
+      const { seed, w, h, data } = e.data, c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').putImageData(new ImageData(data, w, h), 0, 0); fogTiles[seed] = c;
+      if (fogTiles[1] && fogTiles[7] && fogTiles[3]) { fogDone(); wk.terminate(); URL.revokeObjectURL(url); }
+    };
+    [[1, [3,3,3], .38, .72], [7, [5,4,4], .42, .74], [3, [170,160,148], .50, .80]]
+      .forEach(([seed, rgb, lo, hi]) => wk.postMessage({ seed, rgb, lo, hi, w: TILE_W, h: TILE_H }));
+  } catch (e) { /* pas de worker : pas de brouillard, le reste fonctionne */ }
+  let FOG = [];
+  const FOG_SPEC = () => [ // tile, band top, band bottom (fractions of H), speed px/s, alpha, composite
     [fogDark,  .40, 1.08,  14, .92, 'source-over'],
     [fogDark2, -.12, .52, -9, .70, 'source-over'],
     [fogMist,  .22, 1.0,  22, .22, 'screen'],
@@ -524,39 +555,55 @@ footer .brand img{width:32px}
   let lenis = null;
   if (!reduce && window.Lenis) { try { lenis = new Lenis({ lerp: .085, smoothWheel: true }); } catch (e) { lenis = null; } }
 
+  let stageOn = true;
   function tick(t) {
     if (lenis) lenis.raf(t);
     if (!fogC.width) resize();
-    const heroP = clamp(scrollY / H);
+    const y = scrollY;
 
-    // le texte d'accueil s'efface en premier
-    const ho = 1 - smooth(0, .55, heroP);
-    heroTitle.style.opacity = ho; heroTitle.style.transform = `translateY(${-heroP*70}px)`;
-    heroFoot.style.opacity = ho; heroLoc.style.opacity = ho;
+    // fond entièrement recouvert par le planning : on n'anime plus rien derrière
+    const covered = y >= coverY;
+    if (covered !== !stageOn) {
+      stageOn = !covered;
+      if (window.SamuraiScroll && SamuraiScroll.setActive) SamuraiScroll.setActive(stageOn);
+    }
+    if (!stageOn) { requestAnimationFrame(tick); return; }
 
-    // chapitres : position continue f, 0 au centre du chapitre 0
-    let f = -0.5;
-    for (const c of chapters) { const r = c.getBoundingClientRect(); f += clamp((H/2 - r.top) / r.height); }
-    f = clamp(f, 0, chapters.length - 1);
-    const reveal = smooth(.45, .9, heroP);
-    const weights = scenes.map((_, i) => (1 - smooth(.28,.72,Math.abs(f - i))));
-    scenes.forEach((s, i) => {
-      s.style.opacity = (weights[i] * reveal).toFixed(3);
-      if (!reduce && weights[i] > 0) sceneImgs[i].style.transform = `scale(${1.12 - .08*clamp((f - i + 1)/2)}) translateY(${(i - f)*14}px)`;
-    });
-    copies.forEach((el, i) => {
-      const d = f - i; let o = 1 - smooth(.2,.45,Math.abs(d));
-      if (i === 0) o *= smooth(.5, .95, heroP);
-      el.style.opacity = o;
-      if (!reduce) el.style.transform = `translateY(${-d*50}px)`;
-    });
-    if (fogC.width) drawFog(reduce ? 0 : t, scrollY);
+    if (y !== lastY || W !== lastW || H !== lastH) {
+      lastY = y; lastW = W; lastH = H;
+      const heroP = clamp(y / H);
 
-    const active = heroP < .6 ? -1 : Math.round(f);
-    idxLinks.forEach(a => a.classList.toggle('on', +a.dataset.i === active));
+      // le texte d'accueil s'efface en premier
+      const ho = 1 - smooth(0, .55, heroP);
+      heroTitle.style.opacity = ho; heroTitle.style.transform = `translateY(${-heroP*70}px)`;
+      heroFoot.style.opacity = ho; heroLoc.style.opacity = ho;
+
+      // chapitres : position continue f, 0 au centre du chapitre 0
+      let f = -0.5;
+      for (const [top, ht] of chGeo) f += clamp((H/2 - (top - y)) / ht);
+      f = clamp(f, 0, chapters.length - 1);
+      const reveal = smooth(.45, .9, heroP);
+      scenes.forEach((s, i) => {
+        const w = 1 - smooth(.28,.72,Math.abs(f - i));
+        s.style.opacity = (w * reveal).toFixed(3);
+        if (!reduce && w > 0) sceneImgs[i].style.transform = `scale(${1.12 - .08*clamp((f - i + 1)/2)}) translateY(${(i - f)*14}px)`;
+      });
+      copies.forEach((el, i) => {
+        const d = f - i; let o = 1 - smooth(.2,.45,Math.abs(d));
+        if (i === 0) o *= smooth(.5, .95, heroP);
+        el.style.opacity = o;
+        if (!reduce) el.style.transform = `translateY(${-d*50}px)`;
+      });
+
+      const active = heroP < .6 ? -1 : Math.round(f);
+        idxLinks.forEach(a => { const on = +a.dataset.i === active; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+      if (reduce && fogReady) drawFog(0, y);
+    }
+    if (!reduce && fogReady && fogC.width) drawFog(t, y);
     requestAnimationFrame(tick);
   }
 
+  resize();
   document.fonts && document.fonts.ready.then(resize);
   requestAnimationFrame(tick);
 
