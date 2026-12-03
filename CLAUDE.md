@@ -5,9 +5,10 @@ Domaine : zteambjj.com. Instagram : @zteambjj. Adhésions : HelloAsso.
 
 ## Organisation des agents
 
-Deux superviseurs, lancés par une commande :
+Trois superviseurs, lancés par une commande (ou par l'autopilote planifié, `scripts/autopilote.sh`) :
 - `/ameliorer-site` : le **chef de projet** (contenu, photos, vidéo, design).
-- `/publier-site` : le **superviseur GitHub** (tests, sécurité, contrôle, publication, déploiement).
+- `/publier-site` : le **superviseur de publication** (tests, sécurité, contrôle, pull request).
+- `/pipeline` : le **superviseur CI/CD** (état de la chaîne GitHub, corrections, déploiement, incidents).
 
 Ils délèguent aux sous-agents de `.claude/agents/` :
 
@@ -22,14 +23,17 @@ Ils délèguent aux sous-agents de `.claude/agents/` :
 | `testeur` | Tests automatiques `tests/run.mjs`, en local et sur GitHub Actions |
 | `securite` | Secrets, SRI, politique de contenu, workflows et réglages du dépôt |
 | `github` | Push, pull requests, CHANGELOG, tags et releases GitHub |
+| `cicd` | Workflows GitHub Actions : intégration continue, livraison, surveillance, CodeQL, Dependabot ; corrige les échecs |
 | `deploiement` | Suivi du déploiement GitHub Pages après approbation d'Hadi, vérification en ligne, retour arrière |
 
 ## Règles absolues
 
-1. **Jamais de mise en ligne automatique.** Tout le travail se fait sur une branche git `agents/AAAA-MM-JJ`.
-   La fusion et la publication sont faites par Hadi, après lecture du rapport.
-   Les agents peuvent pousser une branche et ouvrir une pull request ; ils ne poussent jamais sur `main`,
-   ne fusionnent pas, et le déploiement attend toujours l'approbation d'Hadi (environnement GitHub `production`).
+1. **Livraison continue encadrée** (choix d'Hadi, 3 déc. 2026 : chaîne autonome).
+   Tout le travail se fait sur une branche (`agents/AAAA-MM-JJ`, `ci/…`), jamais directement sur `main` (protégée).
+   Une PR n'est fusionnée qu'en **fusion automatique** (`gh pr merge --auto --squash`), donc seulement quand les
+   contrôles requis `tests` et `securite` sont verts, et après le verdict « Prêt » de `controle-qualite`.
+   La fusion déclenche `cd.yml` : release, mise en ligne, vérification, retour arrière automatique si besoin.
+   Interrupteur d'Hadi : variable `DEPLOIEMENT_AUTO=false` ; s'il est posé, aucun déploiement automatique.
 2. **Budget Runway** : 150 crédits maximum par exécution, sauf accord écrit d'Hadi dans `BRIEF.md`.
    Avant toute génération, vérifier le plan et les crédits (outil `mcp__claude_ai_Runway__whoami`).
 3. **Pas de collecte automatique sur Instagram** (interdit par les conditions d'Instagram).
@@ -52,5 +56,8 @@ Ils délèguent aux sous-agents de `.claude/agents/` :
 - `js/samurai-scroll.js`, `css/samurai-scroll.css` : la boucle samouraï au défilement.
 - `rapports/` : un rapport par exécution, écrit par le chef de projet.
 - `tests/run.mjs` : les tests automatiques (Node 22 + Google Chrome, sans installation).
-- `.github/workflows/` : `ci.yml` (tests à chaque PR), `deploy.yml` (GitHub Pages à chaque release, avec approbation).
+- `.github/workflows/` : `ci.yml` (tests + sécurité), `cd.yml` (release + GitHub Pages + vérification + retour arrière),
+  `surveillance.yml` (chaque jour), `codeql.yml`, `dependabot-fusion.yml`.
+- `scripts/` : `release.sh` (versions « ceintures »), `construire.sh`, `verifier-en-ligne.sh`, `autopilote.sh` (cycle planifié).
+- Site en ligne : https://gentilleechi.github.io/Zteam/ (version servie : `version.txt`).
 - `CHANGELOG.md` : journal des versions, tenu par l'agent `github`.

@@ -1,0 +1,54 @@
+name: Surveillance
+
+# Chaque jour : le site en ligne répond-il (page, vidéos) ? Les liens externes marchent-ils ?
+# En cas de problème, une issue « surveillance » est ouverte (ou complétée) pour les agents et pour Hadi.
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  surveiller:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Site en ligne
+        id: enligne
+        continue-on-error: true
+        shell: bash
+        env:
+          SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          # version réellement servie (après un retour arrière, ce n'est pas forcément le dernier tag)
+          TAG=$(curl -fsSL --max-time 30 "${SITE}version.txt" || git tag -l 'v*' --sort=-v:refname | head -1)
+          bash scripts/verifier-en-ligne.sh "$SITE" "$TAG" | tee enligne.txt
+      - name: Tests complets avec liens externes
+        id: tests
+        continue-on-error: true
+        shell: bash
+        run: node tests/run.mjs --liens-externes | tee tests.txt
+        env:
+          CHROME_BIN: google-chrome
+      - name: Signaler un problème
+        if: steps.enligne.outcome == 'failure' || steps.tests.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create surveillance --color FBCA04 --description "Détecté par la surveillance quotidienne" 2>/dev/null || true
+          { echo "Détecté le $(date -u +%F) — $RUN_URL"; echo; echo '```'; grep -h 'ÉCHEC' enligne.txt tests.txt 2>/dev/null | head -40; echo '```'; } > corps.md
+          n=$(gh issue list --label surveillance --state open --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file corps.md; else gh issue create --label surveillance --title "Surveillance : problème détecté sur le site" --body-file corps.md; fi
+          exit 1

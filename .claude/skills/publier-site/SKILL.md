@@ -26,13 +26,13 @@ puis relance les tests. Toujours rouge → arrête la chaîne et rapporte.
 `controle-qualite`, sans contexte du travail : seulement la branche et `CLAUDE.md`. Il doit conclure « Prêt ».
 
 ## 4. Publier sur GitHub
-`github` : push de la branche et pull request vers `main`. **Stop** : Hadi relit et fusionne.
-Si Hadi a déjà fusionné (ou le demande dans `BRIEF.md`) : `github` crée la release `vX.Y.Z` (CHANGELOG, tag, notes).
+`github` : push de la branche, pull request vers `main` (titre avec `feat:` / `[mineur]` / `[majeur]` selon l'ampleur),
+puis `gh pr merge --auto --squash`. GitHub fusionne seul quand `tests` et `securite` sont verts.
 
 ## 5. Déployer
-La release déclenche `.github/workflows/deploy.yml`, qui attend l'approbation d'Hadi.
-`deploiement` suit le workflow et vérifie le site en ligne après approbation.
+La fusion déclenche `cd.yml` (release, Pages, vérification, retour arrière). `deploiement` suit l'exécution et
+confirme la version en ligne. En cas d'échec : `/pipeline`.
 
 ## 6. Clôturer
 Complète le rapport : liens PR / release / site, version, résultats des tests (avant/après), points de sécurité,
-ce qu'Hadi doit faire maintenant (relire la PR, approuver le déploiement). Ne force jamais une étape bloquée.
+ce qui attend Hadi (rien si tout est vert). Ne force jamais une étape bloquée.

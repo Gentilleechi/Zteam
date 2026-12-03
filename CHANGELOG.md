@@ -3,6 +3,10 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
+### Chaîne CI/CD
+- Déploiement continu : chaque fusion crée une version « ceinture », la met en ligne, la vérifie et revient en arrière si besoin.
+- Surveillance quotidienne du site en ligne, analyse CodeQL, fusion automatique des mises à jour Dependabot.
+- Actions GitHub à jour (checkout v7, setup-node v6, upload-artifact v7, Pages v5/v6) : corrige l'échec du déploiement de la v1.0.0.
 
 ## [1.0.0] « Ceinture blanche » · 2026-12-03
 ### Ajouté

@@ -1,8 +1,8 @@
 [Unit]
-Description=Lance les agents ZTEAM chaque dimanche à 20 h
+Description=Lance les agents ZTEAM le mercredi et le dimanche à 20 h
 
 [Timer]
-OnCalendar=Sun 20:07
+OnCalendar=Wed,Sun 20:07
 Persistent=true
 
 [Install]
