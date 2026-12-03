@@ -15,7 +15,7 @@
  *
  *  Options : data-min-gap (ms entre deux rejeux, défaut 3500),
  *            data-cut="tr-bl" (haut-droite vers bas-gauche, défaut) ou "tl-br",
- *            data-*-src-mobile pour des versions légères (largeur <= 768 px).
+ *            data-*-src-mobile et data-poster-mobile pour des versions légères (largeur <= 768 px).
  *  Sections : ajouter l'attribut data-samurai-section sur chaque section qui doit relancer le samouraï.
  */
 (function () {
@@ -34,7 +34,8 @@
   var cutDir = d.cut === 'tl-br' ? 'tl-br' : 'tr-bl';
 
   // Image d'attente (toujours présente, sert aussi de repli)
-  if (d.poster) stage.style.backgroundImage = 'url("' + d.poster + '")';
+  var poster = pick('poster');
+  if (poster) stage.style.backgroundImage = 'url("' + poster + '")';
 
   if (reduceMotion) { stage.classList.add('is-static'); return; }
 
@@ -45,7 +46,7 @@
     v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
     v.loop = !!loop;
     v.preload = 'auto';
-    if (d.poster && cls !== 'is-samurai') v.poster = d.poster;
+    if (poster && cls !== 'is-samurai') v.poster = poster;
     v.src = src;
     stage.appendChild(v);
     return v;

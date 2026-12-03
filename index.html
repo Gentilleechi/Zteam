@@ -1,12 +1,31 @@
-<title>ZTEAM Boulogne</title>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZTEAM Boulogne · Jiu-jitsu brésilien à Boulogne-Billancourt</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="ZTEAM Boulogne · Jiu-jitsu brésilien depuis 2002">
+<meta property="og:description" content="Jiu-jitsu brésilien et grappling à Boulogne-Billancourt, 7 jours sur 7. Gi, No-Gi, enfants, ados, féminines.">
+<meta property="og:image" content="video/poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"ZTEAM Boulogne","sport":"Brazilian Jiu-Jitsu","foundingDate":"2002",
+ "address":{"@type":"PostalAddress","streetAddress":"1674 rue du Vieux Pont de Sèvres, Espace Forum","postalCode":"92100","addressLocality":"Boulogne-Billancourt","addressCountry":"FR"},
+ "email":"zteam.boulogne@gmail.com","sameAs":["https://www.instagram.com/zteambjj/","https://zteambjj.com/"]}
+</script>
+<link rel="preload" as="image" href="video/poster.webp" media="(min-width: 769px)">
+<link rel="preload" as="image" href="video/poster-mobile.webp" media="(max-width: 768px)">
+<link rel="stylesheet" href="css/samurai-scroll.css">
 <meta name="description" content="ZTEAM Boulogne-Billancourt : jiu-jitsu brésilien et grappling depuis 2002.">
 <link rel="icon" type="image/png" href="media/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one fixed cinematic stage (samurai -> sabre cut -> living dojo) under scrolling chapters that crossfade like a slideshow. Single dark world, chosen on purpose. */
+/* Layout: one fixed cinematic stage (samurai loop + paper tear, js/samurai-scroll.js) under scrolling chapters that crossfade like a slideshow. Single dark world, chosen on purpose. */
 :root{
   color-scheme:dark;
   --ink:#0a0908;          /* dojo night */
@@ -55,23 +74,26 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* ---------- fixed stage ---------- */
 .stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--ink)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#dojo{filter:blur(9px) brightness(.42) saturate(.75);transform:scale(1.06)}
+.stage .samurai-stage{position:absolute;z-index:0}
+.stage .samurai-stage::after{background:linear-gradient(180deg,rgba(10,9,8,.42) 0%,rgba(10,9,8,.12) 30%,rgba(10,9,8,.2) 62%,rgba(10,9,8,.66) 100%)}
+.stage .samurai-video.is-samurai{transition:opacity .18s}
 .scene{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity}
-.scene .ph{position:absolute;right:max(6vw,72px);top:50%;height:min(78vh,860px);aspect-ratio:2/3;max-width:42vw;
+.scene{z-index:6}
+.scene .ph{position:absolute;right:max(5vw,64px);top:54%;height:min(58vh,640px);aspect-ratio:2/3;max-width:30vw;
   transform:translateY(-50%);overflow:hidden;border:1px solid rgba(201,164,106,.28)}
 .scene .ph img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
 .scene .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,9,8,.55),transparent 40%)}
 .scene .ph figcaption{position:absolute;left:16px;bottom:14px;z-index:1;font:500 10px/1.4 var(--f-mono);letter-spacing:.2em;color:var(--paper-dim);text-transform:uppercase}
 @media (max-width:899px){
-  .scene .ph{inset:0;right:0;top:0;height:100%;max-width:none;aspect-ratio:auto;transform:none;border:0}
-  .scene .ph img{opacity:.42}
-  .scene .ph::after{background:linear-gradient(to top,var(--ink) 8%,rgba(10,9,8,.2) 60%,rgba(10,9,8,.6))}
+  /* mobile : la photo devient une vignette, la vidéo reste visible au centre */
+  .scene .ph{left:auto;right:var(--gut-r);top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 12px);height:auto;width:min(34vw,180px);max-width:none;aspect-ratio:3/4;transform:none}
+  .scene .ph figcaption{display:none}
 }
 .grain{position:absolute;inset:-50%;opacity:.07;pointer-events:none;mix-blend-mode:overlay;animation:grain 1.2s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(10,9,8,.75) 100%)}
-#fog{filter:blur(3px)}
-#src{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+#fog{filter:blur(3px);z-index:7}
+.vignette,.grain{z-index:8}
 
 /* ---------- scrolling content ---------- */
 main{position:relative;z-index:2}
@@ -97,19 +119,16 @@ main{position:relative;z-index:2}
   .hero-loc{display:none}
 }
 
-.cut{position:relative;height:210vh}
-.cut-caption{position:sticky;top:0;height:100vh;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12vh;pointer-events:none}
-.cut-caption p{font:500 clamp(18px,2.2vw,28px)/1.4 var(--f-display);letter-spacing:.08em;text-align:center;max-width:22ch;padding-inline:16px;text-shadow:0 2px 24px #000}
 
 .chapter{position:relative;height:150vh}
 .chapter-inner{position:sticky;top:0;height:100vh;display:flex;align-items:center;
   padding-left:max(24px,calc(env(safe-area-inset-left,0px) + 6vw));padding-right:var(--gut-r)}
-.copy{max-width:min(520px,44vw);display:grid;gap:22px;will-change:opacity,transform}
+.copy{max-width:min(520px,40vw);display:grid;gap:22px;will-change:opacity,transform;text-shadow:0 2px 18px rgba(0,0,0,.85)}
 .copy h2{font-size:clamp(34px,4.4vw,64px);line-height:1.04}
 .copy h2 em{font-style:normal;color:var(--lacquer)}
 .copy .lead{font-size:clamp(16px,1.3vw,19px);color:var(--paper);line-height:1.6}
 .copy p{color:var(--paper-dim);max-width:60ch}
-@media (max-width:899px){.copy{max-width:100%}.chapter-inner{align-items:flex-end;padding-bottom:12vh}}
+@media (max-width:899px){.copy{max-width:100%;padding:22px 0 0;background:linear-gradient(to top,rgba(10,9,8,.92) 55%,rgba(10,9,8,0));margin-inline:-16px;padding-inline:16px}.chapter-inner{align-items:flex-end;padding-bottom:6vh}}
 
 .list{display:grid;gap:0;border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
 .list li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -234,6 +253,8 @@ footer .brand img{width:32px}
 
 @media (prefers-reduced-motion:reduce){.grain,.scroll-cue i{animation:none}}
 </style>
+</head>
+<body>
 
 <header class="site-header">
   <a class="brand" href="#accueil" aria-label="ZTEAM Boulogne, retour en haut">
@@ -252,17 +273,18 @@ footer .brand img{width:32px}
 </header>
 
 <div class="stage" aria-hidden="true">
-  <video id="src" muted loop playsinline autoplay preload="auto" poster="media/samurai-poster.jpg">
-    <source src="media/samurai.mp4?v=3" type="video/mp4">
-  </video>
-  <canvas id="dojo"></canvas>
+  <!-- Boucle samouraï : il tranche, l'écran se déchire, les jiujitsukas continuent ; rejouée à chaque section -->
+  <div class="samurai-stage"
+       data-samurai-src="video/samurai.mp4" data-samurai-src-mobile="video/samurai-mobile.mp4"
+       data-jiujitsu-src="video/jiujitsu.mp4" data-jiujitsu-src-mobile="video/jiujitsu-mobile.mp4"
+       data-poster="video/poster.webp" data-poster-mobile="video/poster-mobile.webp"
+       data-min-gap="3200"></div>
   <div class="scene" data-scene="0"><figure class="ph" style="margin:0"><img src="media/zteam-3.webp" alt=""><figcaption>Sur le tatami · ZTEAM</figcaption></figure></div>
   <div class="scene" data-scene="1"><figure class="ph" style="margin:0"><img src="media/zteam-2.webp" alt=""><figcaption>Gi · la technique avant la force</figcaption></figure></div>
   <div class="scene" data-scene="2"><figure class="ph" style="margin:0"><img src="media/zteam-5.webp" alt=""><figcaption>La transmission</figcaption></figure></div>
   <div class="scene" data-scene="3"><figure class="ph" style="margin:0"><img src="media/zteam-6.webp" alt=""><figcaption>No-Gi · progresser ensemble</figcaption></figure></div>
   <div class="scene" data-scene="4"><figure class="ph" style="margin:0"><img src="media/zteam-4.webp" alt=""><figcaption>Le combat, en vrai</figcaption></figure></div>
   <div class="scene" data-scene="5"><figure class="ph" style="margin:0"><img src="media/zteam-1.webp" alt=""><figcaption>L’esprit du dojo</figcaption></figure></div>
-  <canvas id="hero"></canvas>
   <canvas id="fog"></canvas>
   <div class="vignette"></div>
   <div class="grain" id="grain"></div>
@@ -279,7 +301,7 @@ footer .brand img{width:32px}
 </ul>
 
 <main>
-  <section class="hero" id="accueil">
+  <section class="hero" id="accueil" data-samurai-section>
     <div class="hero-title" id="heroTitle">
       <h1 class="zt" aria-label="Z-TEAM Boulogne">
         <svg viewBox="0 0 1000 320" aria-hidden="true">
@@ -309,11 +331,7 @@ footer .brand img{width:32px}
     </div>
   </section>
 
-  <section class="cut" id="cut" aria-label="Transition">
-    <div class="cut-caption"><p id="cutCaption">La lame s’efface.<br>L’art demeure.</p></div>
-  </section>
-
-  <section class="chapter" id="club" data-ch="0">
+  <section class="chapter" id="club" data-ch="0" data-samurai-section>
     <div class="chapter-inner"><div class="copy">
       <p class="label">Le club · Boulogne-Billancourt</p>
       <h2>Plus de vingt ans de tatami. Une seule <em>voie.</em></h2>
@@ -322,7 +340,7 @@ footer .brand img{width:32px}
     </div></div>
   </section>
 
-  <section class="chapter" id="cours" data-ch="1">
+  <section class="chapter" id="cours" data-ch="1" data-samurai-section>
     <div class="chapter-inner"><div class="copy">
       <p class="label">Les cours</p>
       <h2>À chacun sa <em>garde.</em></h2>
@@ -336,7 +354,7 @@ footer .brand img{width:32px}
     </div></div>
   </section>
 
-  <section class="chapter" id="premiere" data-ch="2">
+  <section class="chapter" id="premiere" data-ch="2" data-samurai-section>
     <div class="chapter-inner"><div class="copy">
       <p class="label">Votre première séance</p>
       <h2>Le premier salut est le plus <em>important.</em></h2>
@@ -349,7 +367,7 @@ footer .brand img{width:32px}
     </div></div>
   </section>
 
-  <section class="chapter" id="proteam" data-ch="3">
+  <section class="chapter" id="proteam" data-ch="3" data-samurai-section>
     <div class="chapter-inner"><div class="copy">
       <p class="label">Grandir avec la ZTEAM</p>
       <h2>De la ceinture blanche à la <em>pro team.</em></h2>
@@ -361,7 +379,7 @@ footer .brand img{width:32px}
     </div></div>
   </section>
 
-  <section class="chapter" id="tatami" data-ch="4">
+  <section class="chapter" id="tatami" data-ch="4" data-samurai-section>
     <div class="chapter-inner"><div class="copy">
       <p class="label">La vie du dojo</p>
       <h2>On arrive seul. On repart en <em>équipage.</em></h2>
@@ -370,7 +388,7 @@ footer .brand img{width:32px}
     </div></div>
   </section>
 
-  <section class="chapter" id="contact" data-ch="5">
+  <section class="chapter" id="contact" data-ch="5" data-samurai-section>
     <div class="chapter-inner"><div class="copy">
       <p class="label">On se retrouve au dojo</p>
       <h2>Le tatami vous <em>attend.</em></h2>
@@ -431,7 +449,7 @@ footer .brand img{width:32px}
     </div>
     <footer>
       <a class="brand" href="#accueil"><img src="media/logo.png" alt="" width="32" height="30"><span><b>ZTEAM</b><small>BOULOGNE-BILLANCOURT</small></span></a>
-      <span>Photographies : Clément Adou · Vidéo d’ambiance générée par IA</span>
+      <span>Photographies : Clément Adou · Vidéo d’ambiance générée par IA (samouraï et jiujitsukas fictifs)</span>
       <span>Projet de présentation non officiel · 2026 · <a href="https://zteambjj.com/" target="_blank" rel="noreferrer">Site officiel ↗</a></span>
     </footer>
   </div>
@@ -440,79 +458,27 @@ footer .brand img{width:32px}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/samurai-scroll.js"></script>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const vid = document.getElementById('src');
-  const heroC = document.getElementById('hero'), hctx = heroC.getContext('2d');
-  const dojoC = document.getElementById('dojo'), dctx = dojoC.getContext('2d');
-  const off = document.createElement('canvas'), octx = off.getContext('2d');
-  const tiny = document.createElement('canvas'); tiny.width = 64; tiny.height = 36;
-  const tctx = tiny.getContext('2d');
-  const poster = new Image(); poster.src = 'media/samurai-poster.jpg';
   const scenes = [...document.querySelectorAll('.scene')];
   const sceneImgs = scenes.map(s => s.querySelector('img'));
   const chapters = [...document.querySelectorAll('.chapter')];
   const copies = chapters.map(c => c.querySelector('.copy'));
   const idxLinks = [...document.querySelectorAll('.index a')];
   const heroTitle = document.getElementById('heroTitle'), heroFoot = document.getElementById('heroFoot'), heroLoc = document.getElementById('heroLoc');
-  const cut = document.getElementById('cut'), caption = document.getElementById('cutCaption');
+  let W = innerWidth, H = innerHeight;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  function resize() { W = innerWidth; H = innerHeight; fogC.width = Math.round(W*.5); fogC.height = Math.round(H*.5); }
+  addEventListener('resize', resize);
 
   // film grain tile
   (() => { const g = document.createElement('canvas'); g.width = g.height = 160; const x = g.getContext('2d'); const d = x.createImageData(160,160);
     for (let i = 0; i < d.data.length; i += 4) { const v = Math.random()*255; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255; }
     x.putImageData(d,0,0); document.getElementById('grain').style.backgroundImage = `url(${g.toDataURL()})`; })();
 
-  // video: samurai + sword, in source pixels (1920x1080, upscaled master)
-  const VW = 1920, VH = 1080, FOCUS_X = 968, IMP_W = 840;
-  const HILT = [1092, 668], TIP = [1293, 1044];
-  const REGIONS = [[0, 255, 735, 810], [1215, 255, 705, 810]]; // dojo crops left/right of the samurai, no samurai inside
-
-  let W = 0, H = 0, dpr = 1, layout = null;
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-  const easeIO = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
-
-  function resize() {
-    W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 1.75);
-    for (const c of [heroC, off]) { c.width = Math.round(W*dpr); c.height = Math.round(H*dpr); }
-    dojoC.width = Math.round(W*.5); dojoC.height = Math.round(H*.5);
-    // full-bleed: the film always covers the whole screen, centred on the samurai
-    const s = Math.max(W/VW, H/VH) * 1.02;
-    const dw = VW*s, dh = VH*s;
-    const ox = clamp(W*.5 - FOCUS_X*s, W - dw, 0);
-    const oy = clamp((H - dh)*.5, H - dh, 0);
-    fogC.width = Math.round(W*.5); fogC.height = Math.round(H*.5);
-    layout = { s, dw, dh, ox, oy, fx: ox + FOCUS_X*s, fy: oy + 525*s };
-  }
-  addEventListener('resize', resize);
-
-  function frameSource() { return vid.readyState >= 2 ? vid : (poster.complete && poster.naturalWidth ? poster : null); }
-
-  // composite the full hero frame (blurred fill + whole samurai + feathered edges) into `off`
-  function drawHeroFrame(src, zoom, darken) {
-    const { dw, dh, ox, oy, fx, fy } = layout;
-    octx.setTransform(dpr,0,0,dpr,0,0);
-    octx.fillStyle = '#0a0908'; octx.fillRect(0,0,W,H);
-    tctx.drawImage(src, 0, 0, 64, 36);
-    const cs = Math.max(W/VW, H/VH)*1.1;
-    octx.globalAlpha = .55; octx.imageSmoothingQuality = 'high';
-    octx.drawImage(tiny, (W - VW*cs)/2, (H - VH*cs)/2, VW*cs, VH*cs);
-    octx.globalAlpha = 1;
-    octx.save();
-    octx.translate(fx, fy); octx.scale(zoom, zoom); octx.translate(-fx, -fy);
-    octx.drawImage(src, ox, oy, dw, dh);
-    const fade = (x0,y0,x1,y1) => { const g = octx.createLinearGradient(x0,y0,x1,y1); g.addColorStop(0,'rgba(10,9,8,1)'); g.addColorStop(1,'rgba(10,9,8,0)'); return g; };
-    if (oy > 0) { octx.fillStyle = fade(0,oy,0,oy+dh*.2); octx.fillRect(ox-2,oy-2,dw+4,dh*.2+2); }
-    if (ox > 0) { octx.fillStyle = fade(ox,0,ox+dw*.14,0); octx.fillRect(ox-2,oy,dw*.14+2,dh); }
-    if (ox + dw < W) { octx.fillStyle = fade(ox+dw,0,ox+dw*.86,0); octx.fillRect(ox+dw*.86,oy,dw*.14+2,dh); }
-    octx.restore();
-    if (darken > 0) { octx.fillStyle = `rgba(10,9,8,${darken})`; octx.fillRect(0,0,W,H); }
-  }
-
-  const toScreen = (p, zoom) => { const { s, ox, oy, fx, fy } = layout; const x = ox + p[0]*s, y = oy + p[1]*s; return [fx + (x - fx)*zoom, fy + (y - fy)*zoom]; };
-
-  // seeded sparks along the cut
   // black fog: tileable fbm noise rendered once, then drifted in layers
   const fogC = document.getElementById('fog'), fctx = fogC.getContext('2d');
   function fogTile(seed, rgb, lo, hi) {
@@ -554,122 +520,25 @@ footer .brand img{width:32px}
     fctx.fillStyle = g; fctx.fillRect(0, h*.72, w, h*.28);
   }
 
-  const sparks = Array.from({ length: 70 }, (_, i) => { const r = (n) => { const x = Math.sin(i*127.1 + n*311.7)*43758.5453; return x - Math.floor(x); };
-    return { t: r(1)*2 - 1, side: r(2) < .5 ? -1 : 1, sp: 60 + r(3)*260, drift: (r(4) - .5)*140, size: .6 + r(5)*1.8 }; });
-
-  function drawHero(q, heroP) {
-    const src = frameSource(); if (!src) return;
-    const zoom = 1 + .04*heroP + (reduce ? 0 : .14*easeIO(clamp(q/.36)));
-    const darken = .32*smooth(.18,.40,q);
-    drawHeroFrame(src, zoom, darken);
-    hctx.setTransform(dpr,0,0,dpr,0,0);
-    hctx.clearRect(0,0,W,H);
-
-    const C = [layout.fx, layout.fy];
-    let ux = -.16, uy = 1; const ul = Math.hypot(ux,uy); ux/=ul; uy/=ul;   // downward stroke: from the top of the screen to the bottom
-    const nx = uy, ny = -ux, L = Math.hypot(W,H)*1.2;
-    const split = easeIO(clamp((q - .45)/.37));
-    const alpha = 1 - smooth(.62,.84,q);
-
-    if (split <= 0) {
-      hctx.drawImage(off, 0, 0, W, H);
-    } else {
-      const d = split*Math.max(W,H)*.75;
-      for (const sg of [1,-1]) {
-        hctx.save();
-        hctx.globalAlpha = alpha;
-        hctx.translate(nx*d*sg + ux*d*.25*sg, ny*d*sg + uy*d*.25*sg);
-        hctx.translate(C[0],C[1]); hctx.rotate(sg*split*.05); hctx.translate(-C[0],-C[1]);
-        hctx.beginPath();
-        hctx.moveTo(C[0]-ux*L, C[1]-uy*L); hctx.lineTo(C[0]+ux*L, C[1]+uy*L);
-        hctx.lineTo(C[0]+ux*L+nx*L*sg, C[1]+uy*L+ny*L*sg); hctx.lineTo(C[0]-ux*L+nx*L*sg, C[1]-uy*L+ny*L*sg);
-        hctx.closePath(); hctx.clip();
-        hctx.drawImage(off, 0, 0, W, H);
-        // lit edge on the cut
-        hctx.strokeStyle = `rgba(236,200,150,${.7*(1-split)})`; hctx.lineWidth = 2;
-        hctx.beginPath(); hctx.moveTo(C[0]-ux*L, C[1]-uy*L); hctx.lineTo(C[0]+ux*L, C[1]+uy*L); hctx.stroke();
-        hctx.restore();
-      }
-    }
-
-    if (reduce) return;
-    // glint running down the blade: the draw before the cut
-    const g = smooth(.10,.34,q) * (1 - smooth(.36,.44,q));
-    if (g > 0) {
-      const a = toScreen(HILT, zoom), b = toScreen(TIP, zoom), k = smooth(.10,.34,q);
-      const px = a[0] + (b[0]-a[0])*k, py = a[1] + (b[1]-a[1])*k;
-      const rg = hctx.createRadialGradient(px,py,0,px,py,60*layout.s*zoom+20);
-      rg.addColorStop(0,`rgba(255,246,228,${.95*g})`); rg.addColorStop(.25,`rgba(214,170,110,${.5*g})`); rg.addColorStop(1,'rgba(196,55,43,0)');
-      hctx.globalCompositeOperation = 'lighter'; hctx.fillStyle = rg; hctx.fillRect(px-120,py-120,240,240);
-      hctx.globalCompositeOperation = 'source-over';
-    }
-    // the slash line
-    const draw = smooth(.34,.44,q), lineA = 1 - smooth(.47,.58,q);
-    if (draw > 0 && lineA > 0) {
-      const sx = C[0]-ux*L*.6, sy = C[1]-uy*L*.6, ex = sx + ux*L*1.2*draw, ey = sy + uy*L*1.2*draw;
-      hctx.save(); hctx.globalCompositeOperation = 'lighter'; hctx.lineCap = 'round';
-      hctx.shadowColor = 'rgba(196,55,43,.9)'; hctx.shadowBlur = 40;
-      hctx.strokeStyle = `rgba(214,170,110,${.55*lineA})`; hctx.lineWidth = 10;
-      hctx.beginPath(); hctx.moveTo(sx,sy); hctx.lineTo(ex,ey); hctx.stroke();
-      hctx.shadowBlur = 12; hctx.shadowColor = 'rgba(255,240,220,1)';
-      hctx.strokeStyle = `rgba(255,250,240,${lineA})`; hctx.lineWidth = 2.5;
-      hctx.beginPath(); hctx.moveTo(sx,sy); hctx.lineTo(ex,ey); hctx.stroke();
-      hctx.restore();
-    }
-    // sparks
-    const sk = clamp((q - .43)/.16);
-    if (sk > 0 && sk < 1) {
-      hctx.save(); hctx.globalCompositeOperation = 'lighter';
-      for (const p of sparks) {
-        const bx = C[0] + ux*p.t*L*.45, by = C[1] + uy*p.t*L*.45;
-        const x = bx + nx*p.side*p.sp*sk + ux*p.drift*sk, y = by + ny*p.side*p.sp*sk + uy*p.drift*sk + 180*sk*sk;
-        hctx.fillStyle = `rgba(255,${200 - 80*sk|0},${140 - 100*sk|0},${(1-sk)})`;
-        hctx.fillRect(x, y, p.size*2.2, p.size*2.2);
-      }
-      hctx.restore();
-    }
-    // flash at the moment of the cut
-    const flash = smooth(.42,.45,q) * (1 - smooth(.45,.52,q));
-    if (flash > 0) { hctx.fillStyle = `rgba(255,244,230,${.55*flash})`; hctx.fillRect(0,0,W,H); }
-  }
-
-  function drawDojo(weights) {
-    const src = frameSource(); if (!src) return;
-    const w = dojoC.width, h = dojoC.height;
-    dctx.globalAlpha = 1; dctx.fillStyle = '#0a0908'; dctx.fillRect(0,0,w,h);
-    const wl = weights.reduce((a, x, i) => a + (i % 2 ? 0 : x), 0);
-    const parts = [[REGIONS[0], wl], [REGIONS[1], 1 - wl]];
-    for (const [[rx,ry,rw,rh], a] of parts) {
-      if (a <= .01) continue;
-      const sc = Math.max(w/rw, h/rh), cw = w/sc, ch = h/sc;
-      dctx.globalAlpha = a;
-      dctx.drawImage(src, rx + (rw - cw)/2, ry + (rh - ch)/2, cw, ch, 0, 0, w, h);
-    }
-    dctx.globalAlpha = 1;
-  }
-
   // scroll state
   let lenis = null;
   if (!reduce && window.Lenis) { try { lenis = new Lenis({ lerp: .085, smoothWheel: true }); } catch (e) { lenis = null; } }
 
   function tick(t) {
     if (lenis) lenis.raf(t);
-    if (!layout) resize();
+    if (!fogC.width) resize();
     const heroP = clamp(scrollY / H);
-    const cr = cut.getBoundingClientRect();
-    const q = clamp(-cr.top / (cr.height - H));
 
-    // hero copy leaves first
+    // le texte d'accueil s'efface en premier
     const ho = 1 - smooth(0, .55, heroP);
     heroTitle.style.opacity = ho; heroTitle.style.transform = `translateY(${-heroP*70}px)`;
     heroFoot.style.opacity = ho; heroLoc.style.opacity = ho;
-    caption.style.opacity = smooth(.02,.14,q) * (1 - smooth(.28,.36,q));
 
-    // chapters: continuous position f, 0 at centre of chapter 0
-    let f = -0.5; const centers = [];
+    // chapitres : position continue f, 0 au centre du chapitre 0
+    let f = -0.5;
     for (const c of chapters) { const r = c.getBoundingClientRect(); f += clamp((H/2 - r.top) / r.height); }
     f = clamp(f, 0, chapters.length - 1);
-    const reveal = smooth(.40,.62,q);
+    const reveal = smooth(.45, .9, heroP);
     const weights = scenes.map((_, i) => (1 - smooth(.28,.72,Math.abs(f - i))));
     scenes.forEach((s, i) => {
       s.style.opacity = (weights[i] * reveal).toFixed(3);
@@ -677,32 +546,18 @@ footer .brand img{width:32px}
     });
     copies.forEach((el, i) => {
       const d = f - i; let o = 1 - smooth(.2,.45,Math.abs(d));
-      if (i === 0) o *= smooth(.62,.86,q);
+      if (i === 0) o *= smooth(.5, .95, heroP);
       el.style.opacity = o;
       if (!reduce) el.style.transform = `translateY(${-d*50}px)`;
     });
-    dojoC.style.opacity = reveal;
-    if (reveal > 0) drawDojo(weights);
-
-    const heroVisible = q < .86;
-    heroC.style.opacity = heroVisible ? 1 : 0;
-    if (heroVisible) drawHero(q, heroP);
     if (fogC.width) drawFog(reduce ? 0 : t, scrollY);
 
-    // index
-    const active = q < .6 ? -1 : Math.round(f);
+    const active = heroP < .6 ? -1 : Math.round(f);
     idxLinks.forEach(a => a.classList.toggle('on', +a.dataset.i === active));
-
-    // keep the film moving while the dojo shows, slower and calmer
-    const rate = q > .6 ? .7 : 1;
-    if (Math.abs(vid.playbackRate - rate) > .01) vid.playbackRate = rate;
     requestAnimationFrame(tick);
   }
 
-  if (reduce) { vid.removeAttribute('autoplay'); vid.pause(); }
-  else { const p = vid.play(); if (p) p.catch(() => {}); }
   document.fonts && document.fonts.ready.then(resize);
-  addEventListener('load', resize);
   requestAnimationFrame(tick);
 
   // anchors: smooth travel, land on chapter centres
@@ -788,3 +643,5 @@ footer .brand img{width:32px}
   apply('all');
 })();
 </script>
+</body>
+</html>

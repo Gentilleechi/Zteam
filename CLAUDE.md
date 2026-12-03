@@ -21,7 +21,7 @@ Il délègue aux sous-agents de `.claude/agents/` :
 1. **Jamais de mise en ligne automatique.** Tout le travail se fait sur une branche git `agents/AAAA-MM-JJ`.
    La fusion et la publication sont faites par Hadi, après lecture du rapport.
 2. **Budget Runway** : 150 crédits maximum par exécution, sauf accord écrit d'Hadi dans `BRIEF.md`.
-   Avant toute génération, vérifier le plan et les crédits (outil `whoami` du serveur Runway).
+   Avant toute génération, vérifier le plan et les crédits (outil `mcp__claude_ai_Runway__whoami`).
 3. **Pas de collecte automatique sur Instagram** (interdit par les conditions d'Instagram).
    Les photos viennent uniquement du dossier `assets/instagram/`, rempli par Hadi.
 4. **Droit à l'image** : aucune photo d'enfant identifiable sans autorisation parentale notée dans

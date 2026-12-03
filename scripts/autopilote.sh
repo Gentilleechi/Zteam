@@ -13,7 +13,7 @@ git checkout main 2>/dev/null || git checkout master
 
 claude -p "Utilise la skill ameliorer-site et exécute un cycle complet, en respectant CLAUDE.md." \
   --permission-mode acceptEdits \
-  --allowedTools "Agent,Read,Write,Edit,Glob,Grep,WebFetch,Bash(git:*),Bash(ffmpeg:*),Bash(ffprobe:*),Bash(python3:*),Bash(npx lighthouse:*),Bash(mkdir:*),Bash(ls:*),Bash(du:*),Bash(date:*),mcp__runway" \
+  --allowedTools "Agent,Read,Write,Edit,Glob,Grep,WebFetch,Bash(git:*),Bash(ffmpeg:*),Bash(ffprobe:*),Bash(python3:*),Bash(npx lighthouse:*),Bash(mkdir:*),Bash(ls:*),Bash(du:*),Bash(date:*),mcp__claude_ai_Runway" \
   > "rapports/execution-$(date +%F-%H%M).log" 2>&1
 
 command -v notify-send >/dev/null && notify-send "Agents ZTEAM" "Cycle terminé : voir le dossier rapports/" || true

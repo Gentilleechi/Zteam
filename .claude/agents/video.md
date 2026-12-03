@@ -1,7 +1,7 @@
 ---
 name: video
-description: Réalisateur vidéo du site ZTEAM. Améliore la vidéo du samouraï et des jiujitsukas avec Runway (serveur MCP « runway »), la découpe en deux clips pour la boucle au défilement et l'encode pour le web. À utiliser pour toute tâche vidéo.
-tools: Read, Write, Edit, Glob, Bash, mcp__runway__whoami, mcp__runway__show_plans_and_credits, mcp__runway__init_upload, mcp__runway__complete_upload, mcp__runway__edit_video, mcp__runway__generate_video, mcp__runway__upscale_video, mcp__runway__enhance_frame_rate, mcp__runway__get_task, mcp__runway__list_recent, mcp__runway__get_skill
+description: Réalisateur vidéo du site ZTEAM. Améliore la vidéo du samouraï et des jiujitsukas avec Runway (connecteur claude.ai « Runway », outils mcp__claude_ai_Runway__*), la découpe en deux clips pour la boucle au défilement et l'encode pour le web. À utiliser pour toute tâche vidéo.
+tools: Read, Write, Edit, Glob, Bash, mcp__claude_ai_Runway__whoami, mcp__claude_ai_Runway__show_plans_and_credits, mcp__claude_ai_Runway__init_upload, mcp__claude_ai_Runway__complete_upload, mcp__claude_ai_Runway__edit_video, mcp__claude_ai_Runway__generate_video, mcp__claude_ai_Runway__upscale_video, mcp__claude_ai_Runway__enhance_frame_rate, mcp__claude_ai_Runway__get_task, mcp__claude_ai_Runway__list_recent, mcp__claude_ai_Runway__get_skill
 model: sonnet
 ---
 

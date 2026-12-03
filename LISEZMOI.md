@@ -1,5 +1,7 @@
 # Agents ZTEAM — installation sur ton PC Fedora
 
+> Déjà installé dans `~/zteambjj` le 3 décembre 2026 (étapes 1 et 2 faites). Il reste les étapes 3 à 5.
+
 ## 1. Copier le pack dans le dossier du site
 Décompresse l'archive **à la racine du dossier de ton site** (là où se trouve `index.html`).
 Si tu as déjà un `CLAUDE.md`, fusionne les deux à la main.
@@ -11,11 +13,9 @@ chmod +x scripts/autopilote.sh
 git init 2>/dev/null; git add -A; git commit -m "Ajout des agents ZTEAM"
 ```
 
-## 2. Brancher Runway dans Claude Code
-```bash
-claude mcp add --transport http runway https://mcp.runwayml.com/mcp
-```
-Au premier usage, Claude Code ouvre le navigateur pour te connecter à ton compte Runway.
+## 2. Runway
+Déjà branché : le connecteur **Runway** de claude.ai (outils `mcp__claude_ai_Runway__*`) est autorisé sans confirmation
+dans `~/.claude/settings.json`. Rien à installer.
 **Important** : ton compte Runway est sur l'offre gratuite, qui ne permet pas de générer ni d'éditer de la vidéo.
 Sans offre payante, l'agent vidéo travaille avec ta vidéo actuelle (découpe et encodage) et l'indique dans le rapport.
 
