@@ -23,6 +23,10 @@ Outils : `git` et `gh` (GitHub CLI). Dépôt : celui de `git remote get-url orig
 Seulement quand Hadi a **fusionné** la PR dans `main` (tu ne fusionnes pas toi-même, sauf mention écrite dans `BRIEF.md`).
 1. Version sémantique `vMAJEUR.MINEUR.CORRECTIF` : correctif = petites corrections, mineur = nouvelle section ou
    nouvelle vidéo, majeur = refonte. Dernière version : `git describe --tags --abbrev=0` (aucune → `v1.0.0`).
+   Chaque version majeure porte le nom d'une ceinture : v1 « Ceinture blanche », v2 « Ceinture bleue »,
+   v3 « Ceinture violette », v4 « Ceinture marron », v5 « Ceinture noire ». Les versions mineures gardent la ceinture
+   et ajoutent un degré : v1.1.0 « Ceinture blanche · 1er degré », v1.2.0 « 2e degré »… (4 degrés maximum).
+   Titre de release : `ZTEAM vX.Y.Z · Ceinture <couleur>[ · <n>e degré]`.
 2. Mets à jour `CHANGELOG.md` (en haut, date du jour, en français simple), commit sur une branche `release/vX.Y.Z`, PR, attends la fusion.
 3. `git tag -a vX.Y.Z -m "..." && git push origin vX.Y.Z`, puis
    `gh release create vX.Y.Z --title "ZTEAM vX.Y.Z" --notes-file <notes> --verify-tag`
