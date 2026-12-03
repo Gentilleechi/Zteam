@@ -12,5 +12,6 @@ for f in "" css/samurai-scroll.css js/samurai-scroll.js video/samurai.mp4 video/
   code=$(curl -s --max-time 60 -o /dev/null -w '%{http_code}' "${URL}${f}?n=$RANDOM")
   [ "$code" = 200 ] && echo "OK    /${f} ($code)" || { echo "ÉCHEC /${f} ($code)"; fail=1; }
 done
-curl -fsSL --max-time 30 "$URL" | grep -q 'samurai-stage' && echo "OK    page complète (boucle samouraï présente)" || { echo "ÉCHEC contenu de la page"; fail=1; }
+page=$(curl -fsSL --max-time 30 "$URL" 2>/dev/null || true)
+grep -q 'samurai-stage' <<< "$page" && echo "OK    page complète (boucle samouraï présente)" || { echo "ÉCHEC contenu de la page"; fail=1; }
 exit $fail

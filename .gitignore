@@ -4,3 +4,4 @@ rapports/captures/
 *.pem
 *.key
 rapports/derniers-tests.json
+_site/

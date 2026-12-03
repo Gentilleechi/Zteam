@@ -120,10 +120,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ needs.version.outputs.precedent }}
-      - env:
+          fetch-depth: 0
+      - name: Reconstruire la version précédente (scripts de main, fichiers du tag)
+        env:
           PRECEDENT: ${{ needs.version.outputs.precedent }}
-        run: bash scripts/construire.sh "$PRECEDENT"
+        run: bash scripts/construire.sh "$PRECEDENT" "$PRECEDENT"
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
