@@ -4,7 +4,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [Sem
 
 ## [Non publié]
 ### Ajouté
-- Boucle samouraï : coupe, déchirure papier et enchaînement ippon puis clé de bras, rejoués à chaque section.
+- Boucle samouraï : le samouraï du dojo (vidéo choisie par le club) tranche, l'écran se déchire, le dojo reste en fond ; rejoué à chaque section.
 - Versions vidéo légères pour téléphone.
 - Planning 2026-2027 en HTML, filtrable.
 - Référencement : titre, aperçu de partage, données structurées du club.
