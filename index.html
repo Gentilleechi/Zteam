@@ -68,7 +68,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn.ghost{background:transparent;border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--paper)}
 .btn svg{width:16px;height:16px}
-.site-header .btn{padding:11px 18px;font-size:13px}
+.site-header .btn{padding:11px 18px;font-size:13px;min-height:44px}
 @media (max-width:899px){.nav{display:none}.site-header .btn{margin-left:auto}}
 
 /* ---------- fixed stage ---------- */
@@ -153,7 +153,7 @@ main{position:relative;z-index:2}
 .contact-lines{display:grid;gap:0;border-top:1px solid var(--line)}
 .contact-lines>div{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--line);min-width:0}
 .contact-lines .val{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--paper);overflow-wrap:anywhere}
-.copybtn{font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--paper-dim);padding:6px 9px;cursor:pointer}
+.copybtn{font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--paper-dim);padding:6px 12px;cursor:pointer;min-height:44px;min-width:44px}
 .copybtn:hover{border-color:var(--paper);color:var(--paper)}
 .textlink{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:14px;color:var(--paper);text-decoration:none;border-bottom:1px solid var(--brass);padding-bottom:3px;width:max-content}
 
@@ -204,7 +204,7 @@ footer .brand img{width:32px}
 
 .pl-bar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:28px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:600 13px/1 var(--f-body);color:var(--paper-dim);background:transparent;border:1px solid var(--line);padding:10px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip{font:600 13px/1 var(--f-body);color:var(--paper-dim);background:transparent;border:1px solid var(--line);padding:10px 14px;min-height:44px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .chip:hover{border-color:var(--paper-dim);color:var(--paper)}
 .chip[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .pl-side{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--paper-dim)}
@@ -459,7 +459,7 @@ footer .brand img{width:32px}
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
 <script src="js/samurai-scroll.js"></script>
 <script>
 (() => {
