@@ -1,0 +1,141 @@
+name: Livraison et déploiement continus
+
+# À chaque arrivée sur main : tests → nouvelle version (release) → mise en ligne GitHub Pages
+# → vérification du site en ligne → retour automatique à la version précédente si la vérification échoue.
+# Interrupteur : variable du dépôt DEPLOIEMENT_AUTO = false (Settings > Secrets and variables > Actions > Variables).
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'rapports/**'
+      - '**.md'
+      - '.claude/**'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Saut de version (correctif, mineur, majeur) — ignoré si « tag » est rempli"
+        type: choice
+        options: [correctif, mineur, majeur]
+        default: correctif
+      tag:
+        description: "Redéployer une version existante (ex. v1.0.0) sans en créer de nouvelle"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: livraison
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    if: vars.DEPLOIEMENT_AUTO != 'false' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.sha }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node tests/run.mjs
+        env:
+          CHROME_BIN: google-chrome
+      - run: bash tests/securite.sh
+
+  version:
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      precedent: ${{ steps.v.outputs.precedent }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: v
+        name: Calculer la version et publier la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAUT: ${{ inputs.version }}
+          TAG_DEMANDE: ${{ inputs.tag }}
+        run: bash scripts/release.sh
+
+  deploy:
+    needs: version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: ${{ steps.pages.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.version.outputs.tag }}
+      - name: Préparer le site (fichiers publics uniquement)
+        env:
+          TAG: ${{ needs.version.outputs.tag }}
+        run: bash scripts/construire.sh "$TAG"
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: pages
+        uses: actions/deploy-pages@v5
+
+  verification:
+    needs: [version, deploy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Vérifier le site en ligne
+        env:
+          TAG: ${{ needs.version.outputs.tag }}
+        run: bash scripts/verifier-en-ligne.sh "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" "$TAG"
+
+  retour-arriere:
+    needs: [version, verification]
+    if: failure() && needs.version.outputs.precedent != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: production
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.version.outputs.precedent }}
+      - run: bash scripts/construire.sh "${{ needs.version.outputs.precedent }}"
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          name: retour-arriere
+      - uses: actions/deploy-pages@v5
+        with:
+          artifact_name: retour-arriere
+      - name: Ouvrir un incident
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+          PRECEDENT: ${{ needs.version.outputs.precedent }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create incident --color B60205 --description "Problème en production" 2>/dev/null || true
+          gh issue create --label incident \
+            --title "Incident : $TAG retirée, retour à $PRECEDENT" \
+            --body "La vérification du site en ligne a échoué après le déploiement de $TAG. Le site est revenu automatiquement à $PRECEDENT. Détails : $RUN_URL"

@@ -60,10 +60,12 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const BASE = `http://127.0.0.1:${server.address().port}/`;
 
 // ---------- 3. Tests dans Chrome ----------
-const CHROME = process.env.CHROME_BIN || ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'].find(b => { try { return spawn('which', [b]) && true; } catch { return false; } });
+import { execSync } from 'node:child_process';
+const CHROME = process.env.CHROME_BIN || ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'].find(b => { try { execSync(`command -v ${b}`, { stdio: 'ignore' }); return true; } catch { return false; } });
 const port = 9400 + Math.floor(Math.random() * 400), prof = join(tmpdir(), 'zteam-test-' + port);
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, '--autoplay-policy=no-user-gesture-required', '--no-first-run', '--no-sandbox', `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
-let ws; for (let i = 0; i < 60 && !ws; i++) { try { const t = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x => x.type === 'page'); ws = new WebSocket(t.webSocketDebuggerUrl); } catch { await sleep(250); } }
+// jusqu'à 60 s : Chrome démarre lentement sur les machines de CI
+let ws; for (let i = 0; i < 240 && !ws; i++) { try { const t = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x => x.type === 'page'); ws = new WebSocket(t.webSocketDebuggerUrl); } catch { await sleep(250); } }
 if (!ws) { ok('Lancement de Chrome', false, 'Chrome introuvable (variable CHROME_BIN ?)'); finish(); }
 await new Promise(r => ws.onopen = r);
 let id = 0; const pend = new Map(); let errors = [];

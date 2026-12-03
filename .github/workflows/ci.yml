@@ -1,5 +1,6 @@
-name: Tests
+name: Intégration continue
 
+# Tests + contrôles de sécurité à chaque pull request et à chaque arrivée sur main.
 on:
   pull_request:
   push:
@@ -10,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: tests-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -18,20 +19,28 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Tests du site (HTML, SEO, sécurité, rendu mobile et ordinateur)
+      - name: Tests du site (HTML, SEO, rendu de 320 à 1440 px)
         run: node tests/run.mjs --captures
         env:
           CHROME_BIN: google-chrome
       - name: Captures et résultats
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: captures-${{ github.run_number }}
           path: |
             rapports/captures/
             rapports/derniers-tests.json
           retention-days: 14
+
+  securite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Contrôles de sécurité (secrets, workflows, liens)
+        run: bash tests/securite.sh

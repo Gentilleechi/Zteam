@@ -19,20 +19,16 @@ Outils : `git` et `gh` (GitHub CLI). Dépôt : celui de `git remote get-url orig
   (langage simple), captures `rapports/captures/`, résultat des tests, verdict contrôle qualité, points à valider par Hadi.
 - Termine le corps de PR par : `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
 
-## Releases (dernière version)
-Seulement quand Hadi a **fusionné** la PR dans `main` (tu ne fusionnes pas toi-même, sauf mention écrite dans `BRIEF.md`).
-1. Version sémantique `vMAJEUR.MINEUR.CORRECTIF` : correctif = petites corrections, mineur = nouvelle section ou
-   nouvelle vidéo, majeur = refonte. Dernière version : `git describe --tags --abbrev=0` (aucune → `v1.0.0`).
-   Chaque version majeure porte le nom d'une ceinture : v1 « Ceinture blanche », v2 « Ceinture bleue »,
-   v3 « Ceinture violette », v4 « Ceinture marron », v5 « Ceinture noire ». Les versions mineures gardent la ceinture
-   et ajoutent un degré : v1.1.0 « Ceinture blanche · 1er degré », v1.2.0 « 2e degré »… (4 degrés maximum).
-   Titre de release : `ZTEAM vX.Y.Z · Ceinture <couleur>[ · <n>e degré]`.
-2. Mets à jour `CHANGELOG.md` (en haut, date du jour, en français simple), commit sur une branche `release/vX.Y.Z`, PR, attends la fusion.
-3. `git tag -a vX.Y.Z -m "..." && git push origin vX.Y.Z`, puis
-   `gh release create vX.Y.Z --title "ZTEAM vX.Y.Z" --notes-file <notes> --verify-tag`
-   (crée d'abord en brouillon avec `--draft` si `BRIEF.md` le demande).
-4. La publication d'une release déclenche le déploiement (`.github/workflows/deploy.yml`), qui attend l'approbation d'Hadi
-   dans l'environnement GitHub `production`. Tu ne contournes jamais cette approbation.
+## Fusion et releases (livraison continue)
+La chaîne est automatique depuis `.github/workflows/cd.yml` : **chaque arrivée sur `main` crée la release et met le site en ligne.**
+Ton rôle :
+1. Quand `controle-qualite` a dit « Prêt » et que les tests sont verts, active la fusion automatique :
+   `gh pr merge --auto --squash <n°>`. GitHub fusionne dès que les contrôles requis (`tests`, `securite`) passent.
+2. Le titre de la PR fixe le saut de version : `[majeur]` (refonte) → v2.0.0 « Ceinture bleue » ;
+   `feat:` ou `[mineur]` (nouvelle section, nouvelle vidéo) → v1.1.0 « Ceinture blanche · 1er degré » ; sinon correctif.
+3. Mets à jour `CHANGELOG.md` dans la PR (section « Non publié »). Les notes de release sont générées par GitHub.
+4. Ne crée pas de tag à la main. Pour redéployer une version : `gh workflow run cd.yml -f tag=vX.Y.Z`.
+   Pour forcer un saut : `gh workflow run cd.yml -f version=mineur`.
 
 ## Interdits
 - Pas de `git push --force`, pas de suppression de branche distante, de tag ou de release sans demande écrite d'Hadi.

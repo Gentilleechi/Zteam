@@ -60,22 +60,24 @@ Ajoute `data-samurai-section` sur chaque `<section>`, et avant `</body>` :
 Règle `data-cut-time` (seconde où la lame finit la coupe) et `data-loop-start` (début de la partie jiujitsu).
 Une démo est dans `demo/index.html`.
 
-## 6. GitHub : publier, tester, sécuriser, déployer
-Installation une seule fois :
-```bash
-sudo dnf install gh               # l'outil GitHub
-gh auth login                     # se connecter (choisir GitHub.com, HTTPS, navigateur)
-cd ~/zteambjj
-gh repo create zteambjj-site --private --source . --push   # crée le dépôt et envoie le site
-```
-Sur GitHub, une fois :
-- **Settings > Pages** : Source = « GitHub Actions ».
-  (Avec un compte gratuit, GitHub Pages demande un dépôt **public** : `gh repo edit --visibility public --accept-visibility-change-consequences`.)
-- **Settings > Environments > New environment** `production` : coche « Required reviewers » et ajoute-toi.
-  Ainsi, rien ne part en ligne sans ton clic « Approve ».
-- **Settings > Branches** : protège `main` (pull request obligatoire, tests « Tests » requis).
+## 6. GitHub et chaîne autonome (CI/CD)
+Dépôt : https://github.com/Gentilleechi/Zteam · Site : https://gentilleechi.github.io/Zteam/
 
-Ensuite, dans Claude Code ouvert dans `~/zteambjj` : `/publier-site`.
-Le superviseur lance `testeur` et `securite`, puis `controle-qualite`, et `github` ouvre la pull request.
-Tu relis, tu fusionnes, tu relances `/publier-site` : `github` crée la release, et `deploiement` suit la mise en ligne
-après ton approbation.
+**Déjà en place** : `gh` connecté (droits `repo` + `workflow`), GitHub Pages en mode « GitHub Actions »,
+`main` protégée (pull request + contrôles `tests` et `securite` obligatoires, pas de force push), fusion automatique activée.
+
+**Comment ça tourne tout seul**
+1. Mercredi et dimanche à 20 h 07, `scripts/autopilote.sh` (minuteur systemd) lance `/pipeline`, `/ameliorer-site`, `/publier-site`.
+2. Les agents travaillent sur une branche, testent, contrôlent, ouvrent une PR en fusion automatique.
+3. Tests et sécurité verts → fusion → `cd.yml` crée la version (ceinture), met en ligne, vérifie, revient en arrière si besoin.
+4. Chaque matin, `surveillance.yml` vérifie le site et ouvre une issue en cas de problème ; le prochain `/pipeline` la traite.
+
+**Tes commandes utiles**
+| Pour… | Commande |
+|---|---|
+| Voir l'état de tout | `/pipeline` dans Claude Code ouvert dans `~/zteambjj` |
+| Lancer un cycle maintenant | `systemctl --user start zteam-agents.service` |
+| Couper la mise en ligne auto | `gh variable set DEPLOIEMENT_AUTO --body false` (remettre : `--body true`) |
+| Revenir à une version | `gh workflow run cd.yml -f tag=v1.0.1` |
+| Arrêter le minuteur | `systemctl --user disable --now zteam-agents.timer` |
+| Journal du dernier cycle | `ls -t rapports/execution-*.log | head -1 | xargs less` |

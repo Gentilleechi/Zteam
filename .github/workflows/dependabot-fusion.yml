@@ -1,0 +1,26 @@
+name: Fusion automatique Dependabot
+
+# Les mises à jour de Dependabot (versions correctives et mineures) sont fusionnées toutes seules
+# dès que les tests et les contrôles de sécurité passent. Les versions majeures attendent un agent ou Hadi.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  fusion:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v3
+      - name: Activer la fusion automatique
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --squash "$PR_URL"
