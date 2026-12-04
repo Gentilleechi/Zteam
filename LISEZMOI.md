@@ -94,7 +94,8 @@ En local, `bash tests/chaine.sh` simule tout cela en quelques secondes (lancé a
 
 ## 7. Sauvegardes et restauration
 
-Trois copies indépendantes :
+Trois copies indépendantes (GitHub suspend les workflows planifiés d'un dépôt public après 60 jours sans activité :
+s'il ne se passe plus rien sur le dépôt, vérifie l'onglet Actions) :
 | Où | Quoi | Quand | Durée |
 |---|---|---|---|
 | `~/sauvegardes-zteam/` (ton PC) | bundle git complet + archive des fichiers (médias et fichiers non suivis compris) + `.sha256` | chaque jour à 12 h 30, et au début de chaque cycle de l'autopilote | 30 dernières |
@@ -125,8 +126,9 @@ git clone --mirror zteam_AAAA-MM-JJ_HHMMSS.bundle ~/zteam-complet.git
 mkdir -p ~/zteam-fichiers && tar -xzf zteam_fichiers_AAAA-MM-JJ_HHMMSS.tar.gz -C ~/zteam-fichiers
 ```
 Si le dépôt GitHub a disparu : crée un dépôt vide `Zteam`, puis depuis `~/zteam-complet.git` :
-`git push --mirror https://github.com/Gentilleechi/Zteam.git` (seul cas où une poussée complète est légitime,
-sur un dépôt **vide** ; remets ensuite la protection de `main` et la variable `DEPLOIEMENT_AUTO`).
+`git push https://github.com/Gentilleechi/Zteam.git 'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*'`
+(branches et tags seulement, sur un dépôt **vide** ; remets ensuite la protection de `main` et la variable `DEPLOIEMENT_AUTO`).
+Les sauvegardes locales contiennent aussi les références `origin/...` : elles ne doivent pas être poussées.
 
 **Restaurer depuis GitHub** : Actions → « Sauvegarde hebdomadaire » → dernière exécution → artefact
 `sauvegarde-AAAA-MM-JJ` (ou `gh run download <id> -n sauvegarde-AAAA-MM-JJ`), puis `sha256sum -c SHA256SUMS`

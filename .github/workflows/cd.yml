@@ -2,7 +2,8 @@ name: Livraison et déploiement continus
 
 # À chaque arrivée sur main : tests → nouvelle version (release) → mise en ligne GitHub Pages
 # → vérification du site en ligne → retour automatique à la version servie avant le déploiement si la vérification échoue.
-# Une version vérifiée en ligne est archivée dans sa release (site-vX.Y.Z.tar) : un retour arrière remet ces fichiers exacts.
+# Une version vérifiée en ligne est archivée dans sa release (site-vX.Y.Z.tar, l'artefact Pages tel que publié, sans fichiers
+# cachés comme .nojekyll, inutile en mode Actions) : un retour arrière remet ces fichiers publiés à l'identique.
 # Interrupteur : variable du dépôt DEPLOIEMENT_AUTO = false (Settings > Secrets and variables > Actions > Variables).
 on:
   push:
