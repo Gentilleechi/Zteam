@@ -3,6 +3,14 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
+### Ajouté
+- Structure et ergonomie inspirées de sites sportifs de référence (patterns seulement, palette et univers ZTEAM conservés) :
+  navigation numérotée 01–11 partagée par le menu plein écran, l'index latéral et une barre d'action persistante sur téléphone ;
+  barre de progression et en-tête plein au défilement ; méga-menu « Les cours » sur ordinateur ; aperçu photo et accès rapides
+  (planning filtré) dans le menu plein écran ; grille de 4 cartes disciplines calibrées 3:4 (rail à glisser 4:5 sur téléphone) ;
+  galerie à défilement horizontal épinglé avec visionneuse plein cadre ; bandeau plein écran avec parallaxe légère ; plan du site en pied de page.
+- Vignettes calibrées `media/vignettes/` (cartes 720×960, galerie 800×1200, WebP).
+
 ### Sécurité
 - Politique de contenu (CSP) injectée dans la page publiée par `scripts/construire.sh` (`scripts/injecter-csp.mjs`), avec empreintes sha256 des scripts inline recalculées à chaque construction ; testée sur la sortie réelle (tests/run.mjs, tests/securite.sh). Ferme #7.
 
