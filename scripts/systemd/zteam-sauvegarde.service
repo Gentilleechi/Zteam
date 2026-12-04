@@ -1,0 +1,12 @@
+[Unit]
+Description=Sauvegarde locale du site ZTEAM (bundle git + archive des fichiers) dans ~/sauvegardes-zteam
+
+[Service]
+Type=oneshot
+# Remplace le chemin par celui de ton site
+ExecStart=%h/zteambjj/scripts/sauvegarde.sh
+WorkingDirectory=%h/zteambjj
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=30min

@@ -9,7 +9,10 @@ Tu es le responsable du déploiement du site Z TEAM.
 
 ## Comment le site part en ligne (déploiement continu)
 `.github/workflows/cd.yml`, à chaque arrivée sur `main` : tests → release `vX.Y.Z` → GitHub Pages
-→ `scripts/verifier-en-ligne.sh` → **retour automatique** à la version précédente et issue « incident » si la vérification échoue.
+→ `scripts/verifier-en-ligne.sh` (version, page identique à la page construite, CSP, chaque fichier référencé)
+→ archivage du site vérifié dans la release (`site-vX.Y.Z.tar`) ; si la vérification échoue : **retour automatique**
+à la version servie avant le déploiement (archive exacte, sinon reconstruction), revérifié, et issue « incident ».
+Exercice sans effet en ligne : `gh workflow run cd.yml -f exercice=true` (run rouge par construction, `retour-arriere` doit être vert).
 Interrupteur d'urgence : variable du dépôt `DEPLOIEMENT_AUTO=false` (`gh variable set DEPLOIEMENT_AUTO --body false`),
 à poser seulement en cas d'incident répété, et à signaler à Hadi.
 

@@ -24,8 +24,22 @@ for f in .github/workflows/*.yml; do
   grep -qE '^permissions:' "$f" || bad "$f n'a pas de bloc permissions au niveau racine"
   grep -nE '\$\{\{ *github\.event\.(issue|comment|pull_request)\.(title|body)' "$f" | grep -q 'run:' && bad "$f injecte du texte d'issue/PR dans une commande"
   grep -nE 'uses: [^@]+$' "$f" && bad "$f : action sans version"
+  # permissions racine en lecture seule : l'écriture se donne job par job
+  awk '/^permissions:/{p=1;next} p&&/^[^ #]/{p=0} p&&/write/{print FILENAME": "$0; e=1} END{exit !e}' "$f" && bad "$f : écriture accordée au niveau racine"
+  # aucune expression ${{ }} dans une commande run: (injection) : les valeurs passent par env:
+  awk '
+    /^[[:space:]]*(- )?run:/ { r=1; i=match($0,/[^ -]/); line=$0; sub(/^[^:]*run:[[:space:]]*/,"",line)
+                               if (line !~ /^[|>]/ && index(line,"${{")) { print FILENAME":"NR": "$0; e=1 }
+                               if (line !~ /^[|>]/) r=0; next }
+    r { if ($0 ~ /^[[:space:]]*$/) next; j=match($0,/[^ ]/); if (j<=i) { r=0 } else if (index($0,"${{")) { print FILENAME":"NR": "$0; e=1 } }
+    END { exit !e }' "$f" && bad "$f : expression \${{ }} dans une commande run: (passer par env:)"
 done
-[ $fail -eq 0 ] && ok "Workflows : permissions déclarées, pas de pull_request_target, actions versionnées"
+[ $fail -eq 0 ] && ok "Workflows : permissions racine en lecture, pas de pull_request_target, actions versionnées, aucune expression dans run:"
+
+# 3 bis. Scripts shell syntaxiquement valides
+syn=0
+for s in scripts/*.sh tests/*.sh; do bash -n "$s" 2>/dev/null || { bad "$s : erreur de syntaxe bash"; syn=1; }; done
+[ $syn -eq 0 ] && ok "Syntaxe des scripts shell vérifiée"
 
 # 4. Liens externes ouverts dans un nouvel onglet
 nr=$(grep -oE '<a [^>]*target="_blank"[^>]*>' index.html | grep -vE 'rel="[^"]*(noreferrer|noopener)' || true)
