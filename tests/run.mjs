@@ -195,7 +195,7 @@ await ev(`document.getElementById('lbNext').click()`); await sleep(200);
 const lb2 = await ev(`document.getElementById('lbN').textContent`);
 await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await sleep(400);
 const lb3 = await ev(`document.getElementById('lb').open || document.documentElement.classList.contains('lb-open')`);
-ok('Visionneuse plein cadre : ouverture sur la photo cliquée, photo suivante, Échap ferme', lb1.open && /zteam-3\.webp$/.test(lb1.src) && lb1.n === '01 / 06' && lb2 === '02 / 06' && lb3 === false, JSON.stringify(lb1) + ' ' + lb2 + ' ' + lb3);
+ok('Visionneuse plein cadre : ouverture sur la photo cliquée, photo suivante, Échap ferme', lb1.open && /zteam-2\.webp$/.test(lb1.src) && lb1.n === '01 / 05' && lb2 === '02 / 05' && lb3 === false, JSON.stringify(lb1) + ' ' + lb2 + ' ' + lb3);
 ok('Ordinateur : barre d’action mobile masquée', await ev(`getComputedStyle(document.getElementById('mbar')).display === 'none'`) === true);
 
 // Déchirure : une seule fois, jamais rejouée au retour (2 moitiés de canvas = 1 déchirure)
