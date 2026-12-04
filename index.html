@@ -104,7 +104,7 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .menu.open ol li:nth-child(2){transition-delay:.04s}.menu.open ol li:nth-child(3){transition-delay:.08s}.menu.open ol li:nth-child(4){transition-delay:.12s}
 .menu.open ol li:nth-child(5){transition-delay:.16s}.menu.open ol li:nth-child(6){transition-delay:.2s}.menu.open ol li:nth-child(7){transition-delay:.24s}
 .menu.open ol li:nth-child(8){transition-delay:.28s}.menu.open ol li:nth-child(9){transition-delay:.32s}
-.menu.open ol li:nth-child(10){transition-delay:.36s}.menu.open ol li:nth-child(11){transition-delay:.4s}
+.menu.open ol li:nth-child(10){transition-delay:.36s}.menu.open ol li:nth-child(11){transition-delay:.4s}.menu.open ol li:nth-child(12){transition-delay:.44s}
 .menu aside{display:grid;gap:22px;align-content:start;padding-top:6px}
 .menu .slogan-m{font:400 clamp(22px,2.4vw,34px)/1.1 var(--f-display);letter-spacing:.14em;color:var(--lacquer);text-transform:uppercase}
 .menu aside p{color:var(--paper-dim);font-size:16px;line-height:1.6}
@@ -309,6 +309,25 @@ footer .brand img{width:32px}
   .slot:empty{display:none}
 }
 @media (max-width:420px){.day{grid-template-columns:minmax(0,1fr)}.day h3{grid-row:auto;padding:4px 0 6px}}
+
+/* ---------- l'équipe ---------- */
+.team-grid{list-style:none;margin:0;padding:0;display:grid;gap:clamp(14px,1.8vw,26px)}
+.team-grid.profs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.team-grid.stars{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-top:clamp(36px,5vw,72px)}
+.team-grid figure{margin:0;overflow:hidden;border:1px solid rgba(192,192,192,.18);aspect-ratio:4/5;background:var(--ink-2)}
+.team-grid img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform .6s}
+.team-grid li:hover img{transform:scale(1.04)}
+.team-grid small{display:block;margin-top:12px;font:500 10px/1.2 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--lacquer)}
+.team-grid b{display:block;margin-top:4px;font:400 clamp(20px,2vw,30px)/1.1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
+.team-sub{margin-top:clamp(36px,5vw,72px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+.team-sub h3{font-size:clamp(26px,3vw,44px)}
+.team-sub h3 em{font-style:normal;color:var(--lacquer)}
+.team-wide{margin:22px 0 0;overflow:hidden;border:1px solid rgba(192,192,192,.18)}
+.team-wide img{width:100%;height:auto;display:block}
+.team-wide figcaption{padding:12px 16px;font:500 11px/1.4 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--paper-dim)}
+@media (max-width:1099px){.team-grid.profs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:599px){.team-grid.profs{grid-template-columns:repeat(2,minmax(0,1fr))}.team-grid.stars{max-width:none}.team-grid b{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.team-grid img{transition:none}}
 
 /* ---------- en-tête : état plein + barre de progression ---------- */
 .site-header{transition:background .35s,box-shadow .35s}
@@ -519,9 +538,10 @@ html.menu-open .mbar{transform:translateY(110%)}
         <li><a href="#tatami" data-preview-src="media/vignettes/zteam-6.webp" data-cap="No-Gi · progresser ensemble"><span class="n">06</span>Le tatami</a></li>
         <li><a href="#contact" data-preview-src="media/vignettes/femmes.webp" data-cap="Le dojo vous attend"><span class="n">07</span>Contact</a></li>
         <li><a href="#disciplines" data-preview-src="media/vignettes/nogi.webp" data-cap="Gi, No-Gi, jeunes, féminines"><span class="n">08</span>Disciplines</a></li>
-        <li><a href="#planning" data-preview-src="media/vignettes/gi.webp" data-cap="Sept jours sur sept"><span class="n">09</span>Planning</a></li>
-        <li><a href="#galerie" data-preview-src="media/vignettes/zteam-1.webp" data-cap="Photographies · Clément Adou"><span class="n">10</span>Galerie</a></li>
-        <li><a href="#faq" data-preview-src="media/vignettes/jeunes.webp" data-cap="Avant de venir"><span class="n">11</span>Questions</a></li>
+        <li><a href="#equipe" data-preview-src="media/equipe/filles.webp" data-cap="Les professeurs et l’équipe"><span class="n">09</span>L’équipe</a></li>
+        <li><a href="#planning" data-preview-src="media/vignettes/gi.webp" data-cap="Sept jours sur sept"><span class="n">10</span>Planning</a></li>
+        <li><a href="#galerie" data-preview-src="media/vignettes/zteam-1.webp" data-cap="Photographies · Clément Adou"><span class="n">11</span>Galerie</a></li>
+        <li><a href="#faq" data-preview-src="media/vignettes/jeunes.webp" data-cap="Avant de venir"><span class="n">12</span>Questions</a></li>
       </ol>
     </nav>
     <figure class="menu-prev" aria-hidden="true"><img id="menuPrevImg" alt="" width="720" height="960"><figcaption id="menuPrevCap"></figcaption></figure>
@@ -573,9 +593,10 @@ html.menu-open .mbar{transform:translateY(110%)}
   <li><a href="#tatami"><span class="t">Le tatami</span><b>06</b></a></li>
   <li><a href="#contact"><span class="t">Contact</span><b>07</b></a></li>
   <li><a href="#disciplines"><span class="t">Disciplines</span><b>08</b></a></li>
-  <li><a href="#planning"><span class="t">Planning</span><b>09</b></a></li>
-  <li><a href="#galerie"><span class="t">Galerie</span><b>10</b></a></li>
-  <li><a href="#faq"><span class="t">Questions</span><b>11</b></a></li>
+  <li><a href="#equipe"><span class="t">L’équipe</span><b>09</b></a></li>
+  <li><a href="#planning"><span class="t">Planning</span><b>10</b></a></li>
+  <li><a href="#galerie"><span class="t">Galerie</span><b>11</b></a></li>
+  <li><a href="#faq"><span class="t">Questions</span><b>12</b></a></li>
 </ul>
 
 <main>
@@ -690,10 +711,32 @@ html.menu-open .mbar{transform:translateY(110%)}
         <div class="card-body"><span class="tag">Sans kimono</span><h3>Grappling · No-Gi</h3><p>Sans kimono, avec des contrôles directs sur le corps.</p><a class="card-link" href="#planning" data-filtre="nogi">Voir les créneaux No-Gi <i aria-hidden="true"></i></a></div></li>
       <li class="card"><img src="media/vignettes/jeunes.webp" alt="Un professeur ceinture noire explique un geste" width="720" height="960" loading="lazy" decoding="async"><span class="n">03</span>
         <div class="card-body"><span class="tag">Kids 6–9 · Ados 10–13 · Juvéniles 14–17</span><h3>Enfants &amp; ados</h3><p>Créneaux Kids, Ados et Juvéniles au planning 2026/2027.</p><a class="card-link" href="#planning" data-filtre="jeunes">Voir les créneaux jeunes <i aria-hidden="true"></i></a></div></li>
-      <li class="card"><img src="media/vignettes/femmes.webp" alt="Deux pratiquantes en kimono se font face dans un dojo (image d’ambiance générée par IA)" width="720" height="960" loading="lazy" decoding="async"><span class="n">04</span>
+      <li class="card"><img src="media/vignettes/femmes.webp" alt="L’équipe féminine de la ZTEAM réunie sur le tatami" width="720" height="960" loading="lazy" decoding="async"><span class="n">04</span>
         <div class="card-body"><span class="tag">Dimanche · 17:00 – 18:30</span><h3>Féminines</h3><p>Un créneau Gi 100 % femmes chaque dimanche, de 17:00 à 18:30.</p><a class="card-link" href="#planning" data-filtre="femmes">Voir le créneau féminin <i aria-hidden="true"></i></a></div></li>
     </ul>
     <div class="rail-prog" aria-hidden="true"><i id="cardsProg"></i></div>
+  </div>
+</section>
+
+<section class="sec" id="equipe" aria-labelledby="eqTitle" data-sec="L’équipe">
+  <div class="sec-in">
+    <div class="sec-head">
+      <div><p class="label"><span class="secn">09</span>L’équipe</p><h2 id="eqTitle">Ceux qui vous <em>transmettent.</em></h2></div>
+      <p class="meta">Les professeurs de la ZTEAM, et celles et ceux qui portent ses couleurs sur les tatamis du monde.</p>
+    </div>
+    <ul class="team-grid profs" aria-label="Les professeurs">
+      <li><figure><img src="media/equipe/mehdi.webp" alt="Mehdi, professeur 1 à la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur 1</small><b>Mehdi</b></li>
+      <li><figure><img src="media/equipe/basil.webp" alt="Basil, professeur 2 à la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur 2</small><b>Basil</b></li>
+      <li><figure><img src="media/equipe/ilyes.webp" alt="Ilyes, professeur 3 à la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur 3</small><b>Ilyes</b></li>
+      <li><figure><img src="media/equipe/momen.webp" alt="Momen, professeur 4 à la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur 4</small><b>Momen</b></li>
+      <li><figure><img src="media/equipe/hadi.webp" alt="Hadi, professeur 5 à la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur 5</small><b>Hadi</b></li>
+    </ul>
+    <ul class="team-grid stars" aria-label="Champions et équipe">
+      <li><figure><img src="media/equipe/seif.webp" alt="Seif, champion du monde de jiu-jitsu, médaille au cou et bouquet à la main" width="720" height="900" loading="lazy" decoding="async"></figure><small>Champion du monde</small><b>Seif</b></li>
+      <li><figure><img src="media/equipe/camille.webp" alt="Camille montrant sa médaille d’or" width="720" height="900" loading="lazy" decoding="async"></figure><small>L’équipe</small><b>Camille</b></li>
+    </ul>
+    <div class="team-sub"><h3>L’équipe des <em>filles</em></h3><a class="textlink" href="#planning" data-filtre="femmes">Voir le créneau féminin ↓</a></div>
+    <figure class="team-wide"><img src="media/equipe/filles.webp" alt="Photo de groupe de l’équipe féminine de la ZTEAM, en kimono sur le tatami" width="1600" height="1437" loading="lazy" decoding="async"><figcaption>L’équipe féminine · ZTEAM</figcaption></figure>
   </div>
 </section>
 
@@ -701,7 +744,7 @@ html.menu-open .mbar{transform:translateY(110%)}
   <div class="planning-inner">
     <div class="pl-head">
       <div>
-        <p class="label"><span class="secn">09</span>Planning · saison 2026–2027</p>
+        <p class="label"><span class="secn">10</span>Planning · saison 2026–2027</p>
         <h2 id="plTitle">Sept jours sur le <em>tatami.</em></h2>
       </div>
       <div class="pl-meta">
@@ -736,7 +779,7 @@ html.menu-open .mbar{transform:translateY(110%)}
     <div class="gal-sticky">
       <div class="gal-track" id="galTrack">
         <div class="gal-intro">
-          <p class="label"><span class="secn">10</span>Galerie</p>
+          <p class="label"><span class="secn">11</span>Galerie</p>
           <h2 id="galTitle">Le dojo, en noir et <em>blanc.</em></h2>
           <p>Cinq images de l’entraînement à la ZTEAM. Touchez une photo pour l’ouvrir en plein cadre.</p>
           <span class="gal-hint"><i></i>Défilez</span>
@@ -791,7 +834,7 @@ html.menu-open .mbar{transform:translateY(110%)}
 </section>
 
 <nav class="mbar" id="mbar" aria-label="Accès rapide">
-  <button class="mbar-sec" id="mbarSec" type="button" aria-label="Ouvrir le menu des sections"><b id="mbarN">01</b><small>/11</small><em id="mbarT">Accueil</em></button>
+  <button class="mbar-sec" id="mbarSec" type="button" aria-label="Ouvrir le menu des sections"><b id="mbarN">01</b><small>/12</small><em id="mbarT">Accueil</em></button>
   <a class="btn ghost" href="#planning">Planning</a>
   <a class="btn" href="#contact">Nous rejoindre</a>
 </nav>
