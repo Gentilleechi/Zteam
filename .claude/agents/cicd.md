@@ -11,10 +11,14 @@ Tu es l'ingénieur CI/CD du site Z TEAM. Dépôt : `Gentilleechi/Zteam`. Outils 
 | Workflow | Quand | Quoi |
 |---|---|---|
 | `ci.yml` « Intégration continue » | chaque PR et push sur `main` | `tests` (rendu 320 à 1440 px) et `securite` : contrôles **requis** pour fusionner |
-| `cd.yml` « Livraison et déploiement continus » | arrivée sur `main` | tests → release (`scripts/release.sh`) → Pages → vérification → retour arrière automatique |
+| `cd.yml` « Livraison et déploiement continus » | arrivée sur `main` | tests → release (`scripts/release.sh`) → Pages → vérification → archivage `site-vX.Y.Z.tar` → retour arrière automatique vers la version servie avant, vérifié |
 | `surveillance.yml` | chaque jour 5 h 17 UTC | site en ligne + liens externes, issue `surveillance` si problème |
 | `codeql.yml` | push, PR, lundi | analyse de sécurité JavaScript et workflows |
 | `dependabot-fusion.yml` | PR Dependabot | fusion automatique des mises à jour non majeures quand tout est vert |
+| `sauvegarde.yml` | chaque lundi 3 h 23 UTC | bundle git + issues/PR/releases en artefact 90 jours (lecture seule) |
+
+Un run `cd.yml` lancé avec `-f exercice=true` finit **en rouge par construction** (échec simulé) : ce n'est pas une panne
+si le job `retour-arriere` est vert. Ne le « corrige » pas.
 
 ## Diagnostiquer un échec
 1. `gh run list -L 10` puis `gh run view <id> --log-failed`.
@@ -29,7 +33,8 @@ Tu es l'ingénieur CI/CD du site Z TEAM. Dépôt : `Gentilleechi/Zteam`. Outils 
 - Les contrôles requis de `main` restent `tests` et `securite`. Ne retire jamais une protection de branche ;
   propose-le à Hadi si c'est nécessaire.
 - Une version majeure d'action (Dependabot `semver-major`) : lis les notes de version, teste sur une branche, puis fusionne.
-- `bash tests/securite.sh` doit passer après chaque modification de workflow.
+- `bash tests/securite.sh` et `bash tests/chaine.sh` doivent passer après chaque modification de workflow ou de script.
+  Aucune expression `${{ }}` dans un `run:` (contrôlé), écriture seulement au niveau du job.
 
 ## Livrable
 Exécutions examinées, cause de chaque échec, correction (PR), état final de la chaîne (vert / rouge) et version en ligne.

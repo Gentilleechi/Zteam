@@ -7,6 +7,26 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [Sem
 - Politique de contenu (CSP) injectée dans la page publiée par `scripts/construire.sh` (`scripts/injecter-csp.mjs`), avec empreintes sha256 des scripts inline recalculées à chaque construction ; testée sur la sortie réelle (tests/run.mjs, tests/securite.sh). Ferme #7.
 
 ### Chaîne CI/CD
+- Retour arrière fiable : il revient à la version **servie avant** le déploiement (lue dans `version.txt`), et non plus au tag
+  précédent (qui pouvait être une version déjà retirée) ; un redéploiement manuel revient aussi à la version servie.
+- Chaque version vérifiée en ligne est archivée dans sa release (`site-vX.Y.Z.tar`) ; le retour arrière remet ces fichiers
+  exacts (reconstruction depuis le tag en secours), puis **vérifie** le site ; incident « GRAVE » si ce contrôle échoue.
+- Vérification en ligne renforcée : la page servie doit être identique à la page construite (empreinte sha256, contournement
+  du cache de 10 min de GitHub Pages), et chaque fichier référencé par la page est contrôlé (19 au lieu d'une liste fixe de 7).
+- `release.sh` ignore les tags qui ne sont pas issus de `main`.
+- Exercice de retour arrière sans effet en ligne : `gh workflow run cd.yml -f exercice=true`.
+- `tests/chaine.sh` : simulation locale (dépôt jetable, serveur HTTP local) du choix du point de retour, d'une version cassée
+  et du retour arrière ; lancée par le contrôle requis `securite`.
+- `tests/securite.sh` : refuse toute expression `${{ }}` dans une commande `run:`, toute écriture accordée au niveau racine
+  d'un workflow, et tout script shell syntaxiquement invalide.
+- Surveillance : l'alerte est close automatiquement quand le site est rétabli.
+
+### Sauvegarde
+- `scripts/sauvegarde.sh` : bundle git complet + archive des fichiers + empreintes sha256 dans `~/sauvegardes-zteam` (30 gardées),
+  fichiers lisibles par toi seul, copies de travail des agents exclues ; minuteur quotidien `zteam-sauvegarde.timer`
+  (systemd utilisateur, sans sudo) et sauvegarde au début de chaque cycle de l'autopilote.
+- `sauvegarde.yml` : chaque lundi, bundle de toutes les branches et tags + issues, PR et releases en artefact (90 jours), en lecture seule.
+- Procédure de restauration dans `LISEZMOI.md`.
 - Déploiement continu : chaque fusion crée une version « ceinture », la met en ligne, la vérifie et revient en arrière si besoin.
 - Surveillance quotidienne du site en ligne, analyse CodeQL, fusion automatique des mises à jour Dependabot.
 - Actions GitHub à jour (checkout v7, setup-node v6, upload-artifact v7, Pages v5/v6) : corrige l'échec du déploiement de la v1.0.0.

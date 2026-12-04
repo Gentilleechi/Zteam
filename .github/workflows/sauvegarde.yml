@@ -1,0 +1,62 @@
+name: Sauvegarde hebdomadaire
+
+# Chaque lundi : bundle git de tout le dépôt (toutes les branches et tous les tags, historique complet)
+# + export des issues, pull requests et releases (ce que git ne contient pas), en artefact conservé 90 jours.
+# Lecture seule : aucun secret, aucune écriture sur le dépôt. Restauration : LISEZMOI.md, « Sauvegardes et restauration ».
+# Limite : l'artefact vit dans ce dépôt ; contre la perte du dépôt lui-même, c'est la sauvegarde locale qui compte.
+on:
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sauvegarde
+  cancel-in-progress: false
+
+jobs:
+  sauvegarder:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Bundle git (toutes les branches et tous les tags)
+        shell: bash
+        run: |
+          # checkout ne crée que la branche courante : on recopie toutes les branches distantes en branches locales.
+          git fetch -q --update-head-ok origin '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
+          D=$(date -u +%Y-%m-%d)
+          mkdir -p sauvegarde
+          git bundle create -q "sauvegarde/zteam_$D.bundle" --branches --tags
+          git bundle verify -q "sauvegarde/zteam_$D.bundle"
+          echo "D=$D" >> "$GITHUB_ENV"
+          echo "Branches : $(git branch | wc -l) · tags : $(git tag | wc -l)"
+      - name: Export des issues, pull requests et releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue list --state all --limit 1000 --json number,title,state,labels,author,createdAt,closedAt,body,comments > sauvegarde/issues.json
+          gh pr list --state all --limit 1000 --json number,title,state,headRefName,baseRefName,author,createdAt,mergedAt,body,url > sauvegarde/pull-requests.json
+          gh release list --limit 1000 --json tagName,name,publishedAt,isLatest > sauvegarde/releases.json
+          (cd sauvegarde && sha256sum ./* > SHA256SUMS)
+          {
+            echo "### Sauvegarde du $D"
+            echo
+            echo "| Fichier | Taille |"; echo "|---|---|"
+            for f in sauvegarde/*; do echo "| $(basename "$f") | $(du -h "$f" | cut -f1) |"; done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sauvegarde-${{ env.D }}
+          path: sauvegarde/
+          retention-days: 90
+          if-no-files-found: error

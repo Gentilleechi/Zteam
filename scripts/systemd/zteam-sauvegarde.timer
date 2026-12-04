@@ -1,0 +1,10 @@
+[Unit]
+Description=Sauvegarde du site ZTEAM chaque jour à 12 h 30 (rattrapée à l'allumage si le PC était éteint)
+
+[Timer]
+OnCalendar=*-*-* 12:30
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

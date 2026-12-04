@@ -56,8 +56,15 @@ Ils délèguent aux sous-agents de `.claude/agents/` :
 - `js/samurai-scroll.js`, `css/samurai-scroll.css` : la boucle samouraï au défilement.
 - `rapports/` : un rapport par exécution, écrit par le chef de projet.
 - `tests/run.mjs` : les tests automatiques (Node 22 + Google Chrome, sans installation).
-- `.github/workflows/` : `ci.yml` (tests + sécurité), `cd.yml` (release + GitHub Pages + vérification + retour arrière),
-  `surveillance.yml` (chaque jour), `codeql.yml`, `dependabot-fusion.yml`.
-- `scripts/` : `release.sh` (versions « ceintures »), `construire.sh`, `verifier-en-ligne.sh`, `autopilote.sh` (cycle planifié).
+- `.github/workflows/` : `ci.yml` (tests + sécurité + simulation de la chaîne), `cd.yml` (release + GitHub Pages
+  + vérification + archivage du site vérifié + retour arrière), `surveillance.yml` (chaque jour, clôt l'alerte une fois rétabli),
+  `codeql.yml`, `dependabot-fusion.yml`, `sauvegarde.yml` (chaque lundi, bundle + issues/PR en artefact 90 jours).
+- `scripts/` : `release.sh` (versions « ceintures », point de retour = version servie), `construire.sh`,
+  `preparer-version.sh` (archive vérifiée de la release, sinon reconstruction), `verifier-en-ligne.sh`,
+  `autopilote.sh` (cycle planifié), `sauvegarde.sh` (sauvegarde locale, minuteur `scripts/systemd/zteam-sauvegarde.timer`).
+- `tests/chaine.sh` : simulation locale du retour arrière et du choix du point de retour (`bash tests/chaine.sh`).
+- Retour arrière : vers la version **servie avant** le déploiement (pas forcément le tag précédent), vérifié après coup.
+  Exercice sans effet en ligne : `gh workflow run cd.yml -f exercice=true` (exécution rouge par construction, `retour-arriere` vert).
+- Restauration : `LISEZMOI.md`, section « Sauvegardes et restauration ».
 - Site en ligne : https://gentilleechi.github.io/Zteam/ (version servie : `version.txt`).
 - `CHANGELOG.md` : journal des versions, tenu par l'agent `github`.

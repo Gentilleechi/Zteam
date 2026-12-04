@@ -52,3 +52,12 @@ jobs:
           n=$(gh issue list --label surveillance --state open --json number --jq '.[0].number')
           if [ -n "$n" ]; then gh issue comment "$n" --body-file corps.md; else gh issue create --label surveillance --title "Surveillance : problème détecté sur le site" --body-file corps.md; fi
           exit 1
+      - name: Clore l'alerte si tout est rétabli
+        if: steps.enligne.outcome == 'success' && steps.tests.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for n in $(gh issue list --label surveillance --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Rétabli : la surveillance du $(date -u +%F) ne trouve plus de problème — $RUN_URL"
+          done

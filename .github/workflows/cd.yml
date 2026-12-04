@@ -1,7 +1,9 @@
 name: Livraison et déploiement continus
 
 # À chaque arrivée sur main : tests → nouvelle version (release) → mise en ligne GitHub Pages
-# → vérification du site en ligne → retour automatique à la version précédente si la vérification échoue.
+# → vérification du site en ligne → retour automatique à la version servie avant le déploiement si la vérification échoue.
+# Une version vérifiée en ligne est archivée dans sa release (site-vX.Y.Z.tar, l'artefact Pages tel que publié, sans fichiers
+# cachés comme .nojekyll, inutile en mode Actions) : un retour arrière remet ces fichiers publiés à l'identique.
 # Interrupteur : variable du dépôt DEPLOIEMENT_AUTO = false (Settings > Secrets and variables > Actions > Variables).
 on:
   push:
@@ -20,6 +22,10 @@ on:
       tag:
         description: "Redéployer une version existante (ex. v1.0.0) sans en créer de nouvelle"
         required: false
+      exercice:
+        description: "Exercice de retour arrière : redéploie la version en ligne, simule un échec, vérifie le retour (rien ne change en ligne)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -59,12 +65,22 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: Lire la version servie avant le déploiement (point de retour)
+        id: enligne
+        env:
+          SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          v=$(curl -fsSL --max-time 30 "${SITE}version.txt?n=$(date +%s%N)" 2>/dev/null | tr -d '[:space:]' || true)
+          echo "Version servie : ${v:-inconnue}"
+          [[ "$v" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] && echo "version=$v" >> "$GITHUB_OUTPUT" || true
       - id: v
         name: Calculer la version et publier la release
         env:
           GH_TOKEN: ${{ github.token }}
           SAUT: ${{ inputs.version }}
           TAG_DEMANDE: ${{ inputs.tag }}
+          EN_LIGNE: ${{ steps.enligne.outputs.version }}
+          EXERCICE: ${{ inputs.exercice }}
         run: bash scripts/release.sh
 
   deploy:
@@ -78,14 +94,18 @@ jobs:
       contents: read
       pages: write
       id-token: write
+    outputs:
+      empreinte: ${{ steps.site.outputs.empreinte }}
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ needs.version.outputs.tag }}
-      - name: Préparer le site (fichiers publics uniquement)
+          fetch-depth: 0
+      - name: Préparer le site (fichiers publics du tag uniquement)
+        id: site
         env:
+          GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.version.outputs.tag }}
-        run: bash scripts/construire.sh "$TAG"
+        run: bash scripts/preparer-version.sh "$TAG"
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -102,14 +122,44 @@ jobs:
       - name: Vérifier le site en ligne
         env:
           TAG: ${{ needs.version.outputs.tag }}
+          EMPREINTE: ${{ needs.deploy.outputs.empreinte }}
           SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: bash scripts/verifier-en-ligne.sh "$SITE" "$TAG"
+      - name: Exercice — échec simulé pour déclencher le retour arrière
+        if: inputs.exercice
+        run: |
+          echo "::warning::Exercice de retour arrière : échec volontaire, le job retour-arriere doit remettre la version servie."
+          exit 1
+
+  # Archive le site exact qui vient d'être vérifié dans sa release : c'est ce que reprendra un futur retour arrière.
+  archivage:
+    needs: [version, verification]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Joindre site-<version>.tar à la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.version.outputs.tag }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qx "site-$TAG.tar"; then
+            echo "site-$TAG.tar déjà archivé."; exit 0
+          fi
+          gh run download "$RUN_ID" -n github-pages -D artefact
+          mv artefact/artifact.tar "site-$TAG.tar"
+          gh release upload "$TAG" "site-$TAG.tar"
+          echo "Site vérifié archivé : site-$TAG.tar ($(du -h "site-$TAG.tar" | cut -f1))"
 
   retour-arriere:
-    needs: [version, verification]
+    needs: [version, deploy, verification]
     if: failure() && needs.version.outputs.precedent != ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     environment:
       name: production
     permissions:
@@ -121,10 +171,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Reconstruire la version précédente (scripts de main, fichiers du tag)
+      - name: Préparer la version servie avant le déploiement (archive vérifiée, sinon reconstruction)
+        id: site
         env:
+          GH_TOKEN: ${{ github.token }}
           PRECEDENT: ${{ needs.version.outputs.precedent }}
-        run: bash scripts/construire.sh "$PRECEDENT" "$PRECEDENT"
+        run: bash scripts/preparer-version.sh "$PRECEDENT"
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -133,14 +185,41 @@ jobs:
       - uses: actions/deploy-pages@v5
         with:
           artifact_name: retour-arriere
+      - name: Vérifier le site après le retour arrière
+        id: controle
+        shell: bash  # -o pipefail : l'échec du vérificateur n'est pas masqué par tee
+        env:
+          PRECEDENT: ${{ needs.version.outputs.precedent }}
+          EMPREINTE: ${{ steps.site.outputs.empreinte }}
+          SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: bash scripts/verifier-en-ligne.sh "$SITE" "$PRECEDENT" | tee retour.txt
+      - name: Compte rendu
+        if: always()
+        env:
+          TAG: ${{ needs.version.outputs.tag }}
+          PRECEDENT: ${{ needs.version.outputs.precedent }}
+          SOURCE: ${{ steps.site.outputs.source }}
+          RESULTAT: ${{ steps.controle.outcome }}
+        run: |
+          { echo "### Retour arrière : $TAG → $PRECEDENT"; echo
+            echo "- Source : ${SOURCE:-inconnue} · vérification après retour : $RESULTAT"; echo
+            echo '```'; cat retour.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Ouvrir un incident
+        # en exercice, pas d'incident si le retour a marché ; sinon toujours
+        if: always() && (!inputs.exercice || steps.controle.outcome != 'success')
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.version.outputs.tag }}
           PRECEDENT: ${{ needs.version.outputs.precedent }}
+          RESULTAT: ${{ steps.controle.outcome }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           gh label create incident --color B60205 --description "Problème en production" 2>/dev/null || true
-          gh issue create --label incident \
-            --title "Incident : $TAG retirée, retour à $PRECEDENT" \
-            --body "Le déploiement ou la vérification en ligne de $TAG a échoué. Le site est revenu automatiquement à $PRECEDENT. Détails : $RUN_URL"
+          if [ "$RESULTAT" = success ]; then
+            titre="Incident : $TAG retirée, retour à $PRECEDENT"
+            corps="Le déploiement ou la vérification en ligne de $TAG a échoué. Le site est revenu automatiquement à $PRECEDENT (vérifié en ligne). Détails : $RUN_URL"
+          else
+            titre="Incident GRAVE : $TAG en échec et retour à $PRECEDENT non vérifié"
+            corps="Le déploiement de $TAG a échoué et le retour automatique à $PRECEDENT n'a pas pu être vérifié (résultat : ${RESULTAT:-non exécuté}). Le site est peut-être hors service. Détails : $RUN_URL"
+          fi
+          gh issue create --label incident --title "$titre" --body "$corps"

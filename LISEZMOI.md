@@ -79,5 +79,60 @@ Dépôt : https://github.com/Gentilleechi/Zteam · Site : https://gentilleechi.g
 | Lancer un cycle maintenant | `systemctl --user start zteam-agents.service` |
 | Couper la mise en ligne auto | `gh variable set DEPLOIEMENT_AUTO --body false` (remettre : `--body true`) |
 | Revenir à une version | `gh workflow run cd.yml -f tag=v1.0.1` |
+| Tester le retour arrière (rien ne change en ligne) | `gh workflow run cd.yml -f exercice=true` |
+| Sauvegarder maintenant | `bash scripts/sauvegarde.sh` |
 | Arrêter le minuteur | `systemctl --user disable --now zteam-agents.timer` |
 | Journal du dernier cycle | `ls -t rapports/execution-*.log | head -1 | xargs less` |
+
+**Retour arrière automatique** : avant chaque mise en ligne, la chaîne note la version réellement servie
+(`version.txt`). Si la nouvelle version échoue à la vérification (version, page identique à celle construite,
+CSP, chaque fichier référencé par la page), le site revient à **cette** version, puis la vérifie de nouveau.
+Chaque version vérifiée est archivée dans sa release (`site-vX.Y.Z.tar`) : le retour remet ces fichiers exacts.
+L'exercice (`-f exercice=true`) redéploie la version en ligne, simule un échec et vérifie le retour : l'exécution
+finit en rouge **par construction** (étape « Exercice — échec simulé ») ; ce qui compte est le job `retour-arriere` vert.
+En local, `bash tests/chaine.sh` simule tout cela en quelques secondes (lancé aussi par la CI).
+
+## 7. Sauvegardes et restauration
+
+Trois copies indépendantes (GitHub suspend les workflows planifiés d'un dépôt public après 60 jours sans activité :
+s'il ne se passe plus rien sur le dépôt, vérifie l'onglet Actions) :
+| Où | Quoi | Quand | Durée |
+|---|---|---|---|
+| `~/sauvegardes-zteam/` (ton PC) | bundle git complet + archive des fichiers (médias et fichiers non suivis compris) + `.sha256` | chaque jour à 12 h 30, et au début de chaque cycle de l'autopilote | 30 dernières |
+| GitHub, onglet Actions, « Sauvegarde hebdomadaire » | bundle de toutes les branches et tags + issues, PR, releases (JSON) | chaque lundi | 90 jours |
+| Releases GitHub | `site-vX.Y.Z.tar` : le site exact mis en ligne et vérifié | à chaque version | permanent |
+
+La copie GitHub ne protège pas contre la perte du dépôt lui-même : c'est la copie locale qui compte alors
+(idéalement recopiée de temps en temps sur un disque externe).
+
+**Installer la sauvegarde quotidienne** (une fois, sans sudo) :
+```bash
+cp scripts/systemd/zteam-sauvegarde.* ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now zteam-sauvegarde.timer
+systemctl --user list-timers 'zteam-*'          # vérifier la prochaine exécution
+journalctl --user -u zteam-sauvegarde -n 20      # journal de la dernière sauvegarde
+```
+
+**Restaurer depuis une sauvegarde locale**
+```bash
+cd ~/sauvegardes-zteam && sha256sum -c zteam_AAAA-MM-JJ_HHMMSS.sha256   # intégrité
+# a) le dépôt (branche main) :
+git clone -b main zteam_AAAA-MM-JJ_HHMMSS.bundle ~/zteambjj-restaure
+cd ~/zteambjj-restaure && git remote set-url origin https://github.com/Gentilleechi/Zteam.git
+# b) toutes les branches et tous les tags (copie exacte) :
+git clone --mirror zteam_AAAA-MM-JJ_HHMMSS.bundle ~/zteam-complet.git
+# c) les fichiers non suivis par git (médias déposés, BRIEF en cours, rapports) :
+mkdir -p ~/zteam-fichiers && tar -xzf zteam_fichiers_AAAA-MM-JJ_HHMMSS.tar.gz -C ~/zteam-fichiers
+```
+Si le dépôt GitHub a disparu : crée un dépôt vide `Zteam`, puis depuis `~/zteam-complet.git` :
+`git push https://github.com/Gentilleechi/Zteam.git 'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*'`
+(branches et tags seulement, sur un dépôt **vide** ; remets ensuite la protection de `main` et la variable `DEPLOIEMENT_AUTO`).
+Les sauvegardes locales contiennent aussi les références `origin/...` : elles ne doivent pas être poussées.
+
+**Restaurer depuis GitHub** : Actions → « Sauvegarde hebdomadaire » → dernière exécution → artefact
+`sauvegarde-AAAA-MM-JJ` (ou `gh run download <id> -n sauvegarde-AAAA-MM-JJ`), puis `sha256sum -c SHA256SUMS`
+et les mêmes commandes `git clone` que ci-dessus sur le fichier `.bundle`.
+
+**Remettre en ligne une version précise sans GitHub Actions** : télécharge `site-vX.Y.Z.tar` depuis la release,
+`tar -xf site-vX.Y.Z.tar -C dossier/` : c'est le site complet, prêt à être servi tel quel.

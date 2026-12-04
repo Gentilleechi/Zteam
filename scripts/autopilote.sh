@@ -17,6 +17,8 @@ CLE="${ZTEAM_CLE:-$HOME/.config/zteam/token}"
 GH_TOKEN="$(tr -d '[:space:]' < "$CLE")"; export GH_TOKEN
 gh auth status >/dev/null 2>&1 || { echo "Clé GitHub limitée refusée (expirée ?) : la renouveler sur github.com/settings/personal-access-tokens" >&2; exit 1; }
 git checkout -q main && git pull -q --ff-only origin main
+# Sauvegarde avant que les agents ne touchent à quoi que ce soit (sans bloquer le cycle si elle échoue).
+bash scripts/sauvegarde.sh >> "$LOG" 2>&1 || echo "Sauvegarde avant cycle en échec (voir ci-dessus)" >> "$LOG"
 
 OUTILS="Agent,Read,Write,Edit,Glob,Grep,WebFetch,Skill,\
 Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git add:*),Bash(git commit:*),Bash(git checkout:*),Bash(git switch:*),Bash(git branch --show-current),Bash(git fetch:*),Bash(git pull --ff-only:*),Bash(git tag -l:*),Bash(git show:*),\
