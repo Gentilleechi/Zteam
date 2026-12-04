@@ -92,6 +92,7 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     outputs:
@@ -110,6 +111,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+      - name: Attendre que l'artefact soit visible (course de l'API des artefacts, vue le 4 déc. 2026)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          NOM: github-pages
+        run: bash scripts/attendre-artefact.sh
       - id: pages
         uses: actions/deploy-pages@v5
 
@@ -164,6 +172,7 @@ jobs:
       name: production
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
       issues: write
@@ -182,6 +191,13 @@ jobs:
         with:
           path: _site
           name: retour-arriere
+      - name: Attendre que l'artefact soit visible (course de l'API des artefacts, vue le 4 déc. 2026)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          NOM: retour-arriere
+        run: bash scripts/attendre-artefact.sh
       - uses: actions/deploy-pages@v5
         with:
           artifact_name: retour-arriere
@@ -205,19 +221,20 @@ jobs:
             echo "- Source : ${SOURCE:-inconnue} · vérification après retour : $RESULTAT"; echo
             echo '```'; cat retour.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Ouvrir un incident
-        # en exercice, pas d'incident si le retour a marché ; sinon toujours
-        if: always() && (!inputs.exercice || steps.controle.outcome != 'success')
+        # en exercice, pas d'incident seulement si l'échec était le seul simulé (mise en ligne réussie) et le retour vérifié
+        if: always() && (!inputs.exercice || steps.controle.outcome != 'success' || needs.deploy.result != 'success')
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.version.outputs.tag }}
           PRECEDENT: ${{ needs.version.outputs.precedent }}
           RESULTAT: ${{ steps.controle.outcome }}
+          MISE_EN_LIGNE: ${{ needs.deploy.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           gh label create incident --color B60205 --description "Problème en production" 2>/dev/null || true
           if [ "$RESULTAT" = success ]; then
             titre="Incident : $TAG retirée, retour à $PRECEDENT"
-            corps="Le déploiement ou la vérification en ligne de $TAG a échoué. Le site est revenu automatiquement à $PRECEDENT (vérifié en ligne). Détails : $RUN_URL"
+            corps="Le déploiement ou la vérification en ligne de $TAG a échoué (mise en ligne : $MISE_EN_LIGNE). Le site est revenu automatiquement à $PRECEDENT (vérifié en ligne). Détails : $RUN_URL"
           else
             titre="Incident GRAVE : $TAG en échec et retour à $PRECEDENT non vérifié"
             corps="Le déploiement de $TAG a échoué et le retour automatique à $PRECEDENT n'a pas pu être vérifié (résultat : ${RESULTAT:-non exécuté}). Le site est peut-être hors service. Détails : $RUN_URL"

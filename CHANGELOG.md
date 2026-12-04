@@ -20,6 +20,10 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [Sem
 - `tests/securite.sh` : refuse toute expression `${{ }}` dans une commande `run:`, toute écriture accordée au niveau racine
   d'un workflow, et tout script shell syntaxiquement invalide.
 - Surveillance : l'alerte est close automatiquement quand le site est rétabli.
+- Premier exercice réel (4 déc. 2026) : la mise en ligne a échoué (`deploy-pages` a cherché l'artefact 20 ms après sa
+  finalisation, « Found 0 artifact(s) ») ; le retour arrière s'est déclenché, a repris l'archive `site-v1.0.7.tar` et a
+  été vérifié, sans changement en ligne. Corrigé : `scripts/attendre-artefact.sh` attend que l'artefact soit visible
+  avant `deploy-pages` ; en exercice, un vrai échec de mise en ligne ouvre désormais un incident.
 
 ### Sauvegarde
 - `scripts/sauvegarde.sh` : bundle git complet + archive des fichiers + empreintes sha256 dans `~/sauvegardes-zteam` (30 gardées),
