@@ -10,7 +10,12 @@ LOG="rapports/execution-$(date +%F-%H%M).log"
 if ! git diff --quiet || ! git diff --cached --quiet; then
   echo "Des modifications ne sont pas enregistrées dans git : arrêt pour ne rien écraser." >&2; exit 1
 fi
-gh auth status >/dev/null 2>&1 || { echo "gh non connecté : lancer gh auth login" >&2; exit 1; }
+# Clé GitHub limitée (fine-grained, dépôt Zteam uniquement, sans droits d'administration) :
+# les agents n'utilisent jamais le compte administrateur de Hadi. gh et git (via gh auth git-credential) la prennent dans GH_TOKEN.
+CLE="${ZTEAM_CLE:-$HOME/.config/zteam/token}"
+[ -r "$CLE" ] || { echo "Clé GitHub limitée introuvable ($CLE) : arrêt (voir ZTEAM-site-a-faire.md, étape 1)." >&2; exit 1; }
+GH_TOKEN="$(tr -d '[:space:]' < "$CLE")"; export GH_TOKEN
+gh auth status >/dev/null 2>&1 || { echo "Clé GitHub limitée refusée (expirée ?) : la renouveler sur github.com/settings/personal-access-tokens" >&2; exit 1; }
 git checkout -q main && git pull -q --ff-only origin main
 
 OUTILS="Agent,Read,Write,Edit,Glob,Grep,WebFetch,Skill,\
