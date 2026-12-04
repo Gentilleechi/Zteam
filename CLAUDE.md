@@ -60,7 +60,7 @@ Ils délèguent aux sous-agents de `.claude/agents/` :
   + vérification + archivage du site vérifié + retour arrière), `surveillance.yml` (chaque jour, clôt l'alerte une fois rétabli),
   `codeql.yml`, `dependabot-fusion.yml`, `sauvegarde.yml` (chaque lundi, bundle + issues/PR en artefact 90 jours).
 - `scripts/` : `release.sh` (versions « ceintures », point de retour = version servie), `construire.sh`,
-  `preparer-version.sh` (archive vérifiée de la release, sinon reconstruction), `verifier-en-ligne.sh`,
+  `preparer-version.sh` (archive vérifiée de la release, sinon reconstruction), `attendre-artefact.sh` (avant deploy-pages), `verifier-en-ligne.sh`,
   `autopilote.sh` (cycle planifié), `sauvegarde.sh` (sauvegarde locale, minuteur `scripts/systemd/zteam-sauvegarde.timer`).
 - `tests/chaine.sh` : simulation locale du retour arrière et du choix du point de retour (`bash tests/chaine.sh`).
 - Retour arrière : vers la version **servie avant** le déploiement (pas forcément le tag précédent), vérifié après coup.
