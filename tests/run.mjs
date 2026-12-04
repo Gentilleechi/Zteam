@@ -150,9 +150,9 @@ const menuEtat = () => ev(`JSON.stringify({ exp: menuBtn.getAttribute('aria-expa
 await ev(`menuBtn.click()`); await sleep(700);
 const m1 = JSON.parse(await menuEtat());
 ok('Menu mobile : ouvert, aria-expanded, scroll verrouillé, focus dans le menu', m1.exp === 'true' && m1.vis === 'visible' && m1.lock === 'hidden' && m1.foc, JSON.stringify(m1));
-// 11 sections numérotées (01 à 11), identiques à l'index latéral et à la barre mobile
-ok('Menu mobile : 11 liens vers les sections, cibles ≥ 44 px, bouton ≥ 44 px', m1.liens === 11 && m1.bad === 0 && m1.btn >= 44,
-  m1.liens === 11 ? '' : `${m1.liens} liens`);
+// 12 sections numérotées (01 à 12), identiques à l'index latéral et à la barre mobile
+ok('Menu mobile : 12 liens vers les sections, cibles ≥ 44 px, bouton ≥ 44 px', m1.liens === 12 && m1.bad === 0 && m1.btn >= 44,
+  m1.liens === 12 ? '' : `${m1.liens} liens`);
 ok('Navigation numérotée cohérente : menu, index latéral et sections data-sec (même nombre, mêmes cibles)', await ev(`(() => {
   const m = [...document.querySelectorAll('#menu ol a')].map(a => a.getAttribute('href'));
   const x = [...document.querySelectorAll('.index a')].map(a => a.getAttribute('href'));
@@ -171,7 +171,7 @@ const tel = JSON.parse(await ev(`JSON.stringify((() => { const c = document.quer
 ok('Téléphone : 4 cartes disciplines au format 4:5 dans un rail à glisser', tel.n === 4 && Math.abs(tel.ratio - .8) < .03 && tel.rail, JSON.stringify(tel));
 await ev(`scrollTo(0, document.getElementById('planning').offsetTop + 10)`); await sleep(700);
 const bar = JSON.parse(await ev(`JSON.stringify({ on: document.getElementById('mbar').classList.contains('on'), n: document.getElementById('mbarN').textContent, t: document.getElementById('mbarT').textContent, h: Math.round(document.getElementById('mbar').getBoundingClientRect().height) })`));
-ok('Téléphone : barre d’action persistante masquée sur l’accueil, visible ensuite, section 09 Planning', tel.mbarCache && bar.on && bar.n === '09' && bar.t === 'Planning', JSON.stringify(bar));
+ok('Téléphone : barre d’action persistante masquée sur l’accueil, visible ensuite, section 10 Planning', tel.mbarCache && bar.on && bar.n === '10' && bar.t === 'Planning', JSON.stringify(bar));
 await ev(`document.querySelector('.card-link[data-filtre="femmes"]').click()`); await sleep(1500);
 ok('Carte « Féminines » : ouvre le planning filtré sur les créneaux femmes', await ev(`document.querySelector('#plChips [data-k="femmes"]').getAttribute('aria-pressed') === 'true' && document.querySelectorAll('#week .ss:not(.off)').length === 1`) === true);
 ok('Téléphone : galerie en rail natif (non épinglée)', await ev(`!document.getElementById('galerie').classList.contains('is-pinned') && document.getElementById('galTrack').scrollWidth > innerWidth`) === true);
