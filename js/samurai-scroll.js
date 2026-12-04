@@ -1,22 +1,22 @@
 /*!
  * samurai-scroll.js — ZTEAM
- * Vidéo de fond : le samouraï tranche, l'écran se déchire comme du papier, il disparaît,
- * les jiujitsukas continuent. À chaque nouvelle section atteinte au défilement, la séquence se rejoue.
+ * Vidéo de fond : le samouraï apparaît, l'écran se déchire UNE SEULE FOIS comme du papier à l'instant
+ * du coup de sabre, il disparaît, les jiujitsukas continuent en boucle. Aucun rejeu au défilement.
  *
  * Deux modes :
  *  A) Deux clips (recommandé) :
  *     <div class="samurai-stage" data-samurai-src="video/samurai.mp4"
- *          data-jiujitsu-src="video/jiujitsu.mp4" data-poster="video/poster.webp"></div>
+ *          data-jiujitsu-src="video/jiujitsu.mp4" data-cut-time="3.0" data-poster="video/poster.webp"></div>
+ *     data-cut-time  = seconde du clip samouraï où la lame frappe (la déchirure part de là ;
+ *                      absent ou au-delà de la durée : la déchirure part à la fin du clip)
  *  B) Une seule vidéo (en attendant Runway) :
  *     <div class="samurai-stage" data-video-src="video/actuelle.mp4"
  *          data-cut-time="2.4" data-loop-start="3.0" data-poster="video/poster.webp"></div>
  *     data-cut-time  = seconde où la lame termine la coupe (la déchirure part de là)
  *     data-loop-start = seconde où commence la partie jiujitsu, rejouée en boucle
  *
- *  Options : data-min-gap (ms entre deux rejeux, défaut 3500),
- *            data-cut="tr-bl" (haut-droite vers bas-gauche, défaut) ou "tl-br",
+ *  Options : data-cut="tr-bl" (haut-droite vers bas-gauche, défaut) ou "tl-br",
  *            data-*-src-mobile et data-poster-mobile pour des versions légères (largeur <= 768 px).
- *  Sections : ajouter l'attribut data-samurai-section sur chaque section qui doit relancer le samouraï.
  */
 (function () {
   'use strict';
@@ -30,7 +30,6 @@
   var pick = function (key) { return (isMobile && d[key + 'Mobile']) || d[key] || ''; };
 
   var twoClips = !!(d.samuraiSrc && d.jiujitsuSrc);
-  var minGap = parseInt(d.minGap || '3500', 10);
   var cutDir = d.cut === 'tl-br' ? 'tl-br' : 'tr-bl';
 
   // Image d'attente (toujours présente, sert aussi de repli)
@@ -62,7 +61,7 @@
 
   var cutTime = parseFloat(d.cutTime || '0');
   var loopStart = parseFloat(d.loopStart || d.cutTime || '0');
-  var busy = false, torn = true, lastRun = -Infinity;
+  var started = false, torn = false;
 
   function safePlay(v) {
     var p = v.play();
@@ -155,52 +154,40 @@
     anim.onfinish = function () { a.remove(); b.remove(); if (done) done(); };
   }
 
-  // ---------- Séquence ----------
-  function run() {
-    if (busy || document.hidden) return;
-    var now = performance.now();
-    if (now - lastRun < minGap) return;
-    busy = true; lastRun = now;
+  // ---------- Séquence (une seule fois par chargement de page) ----------
+  function fireTear(from) {
+    if (torn) return;
+    torn = true;
+    tear(from, function () { if (sam) sam.pause(); });
+  }
 
+  function run() {
+    if (started || torn || document.hidden) return;
+    started = true;
     if (twoClips) {
       if (base.paused) safePlay(base);
       sam.currentTime = 0;
       sam.classList.add('is-visible');
       safePlay(sam);
     } else {
-      torn = false;
       base.currentTime = 0;
       safePlay(base);
     }
   }
 
   if (twoClips) {
-    sam.addEventListener('ended', function () {
-      tear(sam, function () { busy = false; });
+    sam.addEventListener('timeupdate', function () {
+      if (cutTime > 0 && sam.currentTime >= cutTime) fireTear(sam);
     });
+    sam.addEventListener('ended', function () { fireTear(sam); }); // repli : fin du clip
   } else {
     base.addEventListener('timeupdate', function () {
-      if (!torn && base.currentTime >= cutTime) {
-        torn = true;
-        tear(base, function () { busy = false; });
-      }
+      if (cutTime > 0 && base.currentTime >= cutTime) fireTear(base);
     });
     base.addEventListener('ended', function () { base.currentTime = loopStart; safePlay(base); });
   }
 
-  // Relance à chaque nouvelle section
-  var sections = document.querySelectorAll('[data-samurai-section]');
-  var current = null;
-  if ('IntersectionObserver' in window && sections.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting && e.target !== current) { current = e.target; run(); }
-      });
-    }, { threshold: 0.55 });
-    sections.forEach(function (s) { io.observe(s); });
-  }
-
-  // Premier lancement
+  // Lancement unique
   var first = twoClips ? sam : base;
   if (first.readyState >= 2) run(); else first.addEventListener('loadeddata', run, { once: true });
 
@@ -210,12 +197,21 @@
   function resumeAll() {
     if (document.hidden || !active) return;
     safePlay(base);
-    if (busy && sam && sam.classList.contains('is-visible')) safePlay(sam);
+    if (started && !torn && sam && sam.classList.contains('is-visible')) safePlay(sam);
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) pauseAll(); else resumeAll(); });
 
+  // Appelé quand le visiteur quitte l'accueil : le samouraï doit avoir disparu (déchirure une seule fois, jamais rejouée)
+  function finish() {
+    if (torn) return;
+    if (twoClips && sam.readyState >= 2 && started) { fireTear(sam); return; }
+    torn = true;
+    if (sam) { sam.classList.remove('is-visible'); sam.pause(); }
+    if (twoClips && !document.hidden && active) safePlay(base);
+  }
+
   window.SamuraiScroll = {
-    replay: function () { lastRun = -Infinity; busy = false; run(); },
+    finish: finish,
     // appelé par la page : false quand une section opaque recouvre tout l'écran
     setActive: function (on) { active = !!on; if (active) resumeAll(); else pauseAll(); }
   };
