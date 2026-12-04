@@ -31,4 +31,20 @@ done
 nr=$(grep -oE '<a [^>]*target="_blank"[^>]*>' index.html | grep -vE 'rel="[^"]*(noreferrer|noopener)' || true)
 [ -z "$nr" ] && ok "Liens target=_blank protégés (rel=noreferrer)" || bad "Liens sans rel=noreferrer : $nr"
 
+# 5. Politique de contenu (CSP) du site publié : construction réelle, puis contrôle de la balise
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+if SORTIE="$tmp" bash scripts/construire.sh controle >/dev/null 2>"$tmp.err"; then
+  csp=$(grep -o 'http-equiv="Content-Security-Policy" content="[^"]*"' "$tmp/index.html" || true)
+  ss=$(sed -n 's/.*[ "]\(script-src [^;"]*\).*/\1/p' <<< "$csp")
+  [ -n "$csp" ] && ok "CSP présente dans le site construit" || bad "CSP absente du site construit"
+  grep -qE "unsafe-inline|unsafe-eval" <<< "$ss" && bad "script-src contient unsafe-inline ou unsafe-eval" || { [ -n "$ss" ] && ok "script-src sans unsafe-inline ni unsafe-eval"; }
+  manque=0
+  while IFS= read -r h; do grep -qF "'$h'" <<< "$ss" || { bad "Empreinte absente de la CSP : $h"; manque=1; }; done < <(
+    node -e "const h=require('fs').readFileSync(process.argv[1],'utf8'),c=require('crypto');for(const m of h.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)){if(/\\ssrc=/.test(m[1])||/ld\\+json/.test(m[1]))continue;console.log('sha256-'+c.createHash('sha256').update(m[2]).digest('base64'))}" "$tmp/index.html")
+  [ $manque -eq 0 ] && ok "Empreinte sha256 de chaque script inline présente dans la CSP"
+else
+  bad "Construction du site impossible : $(head -c 300 "$tmp.err")"
+fi
+rm -f "$tmp.err"
+
 exit $fail

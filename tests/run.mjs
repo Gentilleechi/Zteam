@@ -2,9 +2,10 @@
 // Tests automatiques du site ZTEAM (sans dépendance : Node 22 + Google Chrome).
 // Usage : node tests/run.mjs [--captures] [--liens-externes]
 // Code de sortie 0 = tout est OK, 1 = au moins un test bloquant a échoué.
-import { spawn } from 'node:child_process';
+import { spawn, execSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { readFileSync, existsSync, mkdirSync, writeFileSync, statSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, existsSync, mkdirSync, writeFileSync, statSync, rmSync, mkdtempSync } from 'node:fs';
 import { join, extname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -47,11 +48,32 @@ if (EXTERNES) {
   }
 }
 
+// ---------- 1 bis. Politique de contenu (CSP) sur la version PUBLIÉE ----------
+// On construit le site exactement comme la mise en ligne (scripts/construire.sh) et on teste cette sortie.
+const BUILD = mkdtempSync(join(tmpdir(), 'zteam-site-'));
+let buildOk = true;
+try { execSync('bash scripts/construire.sh test', { cwd: ROOT, env: { ...process.env, SORTIE: BUILD }, stdio: 'pipe' }); } catch (e) { buildOk = false; ok('Construction du site (scripts/construire.sh)', false, String(e.stderr || e.message).trim().slice(0, 300)); }
+const pub = buildOk ? readFileSync(join(BUILD, 'index.html'), 'utf8') : '';
+const cspMetas = [...pub.matchAll(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"/gi)].map(m => m[1]);
+const csp = cspMetas[0] || '';
+const dir = n => (csp.split(';').map(x => x.trim()).find(x => x.startsWith(n + ' ')) || '').split(/\s+/).slice(1);
+ok('CSP présente dans la page publiée (une seule balise, avant tout script)', cspMetas.length === 1 && pub.indexOf('Content-Security-Policy') < pub.search(/<script\b/i));
+ok('CSP absente du index.html source (injectée seulement à la construction, aperçu claude.ai préservé)', !/Content-Security-Policy/i.test(html));
+// empreintes recalculées indépendamment de l'injecteur : une empreinte par script inline exécutable
+const inlines = [...pub.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)].filter(m => !/\ssrc\s*=/.test(m[1]) && !/type\s*=\s*"application\/ld\+json"/i.test(m[1]));
+const absentes = inlines.map(m => `'sha256-${createHash('sha256').update(m[2], 'utf8').digest('base64')}'`).filter(h => !dir('script-src').includes(h));
+ok(`CSP : empreinte sha256 de chacun des ${inlines.length} scripts inline`, inlines.length > 0 && absentes.length === 0, absentes.length ? 'manquantes : ' + absentes.join(' ') : '');
+ok("CSP : script-src sans 'unsafe-inline', 'unsafe-eval', joker ni schéma nu", dir('script-src').length > 0 && !dir('script-src').some(v => /^'unsafe-(inline|eval)'$|^\*$|^https?:$|^data:$|^blob:$/.test(v)), dir('script-src').join(' ').slice(0, 120));
+ok("CSP : pas de unsafe-eval ; default-src, object-src, base-uri verrouillés", !/unsafe-eval/.test(csp) && dir('default-src').join() === "'self'" && dir('object-src').join() === "'none'" && dir('base-uri').join() === "'self'");
+const extScripts = [...pub.matchAll(/<script\b[^>]*\ssrc="(https?:[^"]+)"/gi)].map(m => m[1]);
+ok('CSP : chaque script externe est autorisé par son adresse exacte', extScripts.every(u => dir('script-src').includes(u)), extScripts.join(', '));
+ok('Construction : version.txt et .nojekyll présents', buildOk && existsSync(join(BUILD, 'version.txt')) && existsSync(join(BUILD, '.nojekyll')));
+
 // ---------- 2. Serveur local ----------
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.mp4': 'video/mp4', '.webm': 'video/webm', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json' };
 const server = createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
-  const f = join(ROOT, p); if (!f.startsWith(ROOT) || !existsSync(f)) { res.writeHead(404); return res.end(); }
+  const f = join(BUILD, p); if (!f.startsWith(BUILD) || !existsSync(f)) { res.writeHead(404); return res.end(); }
   const data = readFileSync(f), type = TYPES[extname(f)] || 'application/octet-stream', range = req.headers.range;
   if (range) { const [sa, sb] = range.replace('bytes=', '').split('-'); const a = Number(sa) || 0; const end = sb ? Math.min(Number(sb), data.length - 1) : data.length - 1;
     res.writeHead(206, { 'Content-Type': type, 'Content-Range': `bytes ${a}-${end}/${data.length}`, 'Accept-Ranges': 'bytes', 'Content-Length': end - a + 1 }); return res.end(data.subarray(a, end + 1)); }
@@ -61,7 +83,6 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const BASE = `http://127.0.0.1:${server.address().port}/`;
 
 // ---------- 3. Tests dans Chrome ----------
-import { execSync } from 'node:child_process';
 const CHROME = process.env.CHROME_BIN || ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'].find(b => { try { execSync(`command -v ${b}`, { stdio: 'ignore' }); return true; } catch { return false; } });
 const port = 9400 + Math.floor(Math.random() * 400), prof = join(tmpdir(), 'zteam-test-' + port);
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, '--autoplay-policy=no-user-gesture-required', '--no-first-run', '--no-sandbox', `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
@@ -77,8 +98,15 @@ ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) 
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async x => (await send('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true })).result.result?.value;
 await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable');
+// écoute des violations CSP dès le début de chaque page (événement securitypolicyviolation)
+await send('Page.addScriptToEvaluateOnNewDocument', { source: `window.__csp = []; document.addEventListener('securitypolicyviolation', e => window.__csp.push(e.violatedDirective + ' ' + (e.blockedURI || 'inline')));` });
 if (CAPTURES) mkdirSync(join(ROOT, 'rapports/captures'), { recursive: true });
 const shot = async name => { if (!CAPTURES) return; const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70 }); writeFileSync(join(ROOT, 'rapports/captures', name + '.jpg'), Buffer.from(r.result.data, 'base64')); };
+
+// Témoin : la CSP bloque bien un script inline non déclaré et le détecteur le voit (sinon « zéro violation » ne prouverait rien)
+await send('Page.navigate', { url: BASE }); await sleep(1500);
+const temoin = await ev(`new Promise(r => { const n0 = window.__csp.length; window.__zz = 0; const s = document.createElement('script'); s.textContent = 'window.__zz = 1'; document.head.append(s); setTimeout(() => r(JSON.stringify({ bloque: window.__zz === 0, vu: window.__csp.length > n0 })), 300); })`);
+ok('Témoin : un script inline non autorisé est bloqué et signalé', temoin === '{"bloque":true,"vu":true}', temoin);
 
 const VIEWPORTS = [[320, 568, 1], [360, 780, 1], [390, 844, 1], [414, 896, 1], [768, 1024, 1], [1024, 768, 0], [1440, 900, 0]];
 for (const [w, h, mob] of VIEWPORTS) {
@@ -102,6 +130,16 @@ for (const [w, h, mob] of VIEWPORTS) {
   await ev(`scrollTo(0, document.getElementById('cours').offsetTop + (document.getElementById('cours').offsetHeight - innerHeight) / 2)`);
   await sleep(1200); await shot(`${w}-cours`);
   await ev(`scrollTo(0, document.getElementById('planning').offsetTop)`); await sleep(600); await shot(`${w}-planning`);
+  const viol = await ev(`JSON.stringify(window.__csp || ['écouteur absent'])`);
+  ok(`[${w}px] Aucune violation de la CSP (securitypolicyviolation)`, viol === '[]', viol);
+  const fonc = JSON.parse(await ev(`JSON.stringify({
+    csp: !!document.querySelector('meta[http-equiv="Content-Security-Policy"]'),
+    lenis: typeof Lenis === 'function',
+    brouillard: document.getElementById('fog').classList.contains('on'),
+    grain: getComputedStyle(document.getElementById('grain')).backgroundImage.startsWith('url("data:image'),
+    planning: document.querySelectorAll('#planning .chip').length > 0 && document.getElementById('plFacts').children.length > 0,
+    polices: [...document.fonts].some(f => f.status === 'loaded') })`));
+  ok(`[${w}px] Fonctions sous CSP : ${Object.keys(fonc).join(', ')}`, Object.values(fonc).every(Boolean), Object.entries(fonc).filter(([, v]) => !v).map(([k]) => k).join(', '));
   ok(`[${w}px] Aucune erreur JavaScript`, errors.length === 0, errors.slice(0, 3).join(' | '));
 }
 // prefers-reduced-motion : image fixe, pas de déchirure
@@ -110,7 +148,7 @@ await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-m
 await send('Page.navigate', { url: BASE }); await sleep(2500);
 ok('Mouvement réduit : image fixe, aucune vidéo', await ev(`document.querySelector('.samurai-stage').classList.contains('is-static') && !document.querySelector('.samurai-video')`) === true);
 
-ws.close(); chrome.kill(); try { rmSync(prof, { recursive: true, force: true }); } catch {}
+ws.close(); chrome.kill(); try { rmSync(prof, { recursive: true, force: true }); rmSync(BUILD, { recursive: true, force: true }); } catch {}
 finish();
 
 function finish() {

@@ -3,6 +3,9 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
+### Sécurité
+- Politique de contenu (CSP) injectée dans la page publiée par `scripts/construire.sh` (`scripts/injecter-csp.mjs`), avec empreintes sha256 des scripts inline recalculées à chaque construction ; testée sur la sortie réelle (tests/run.mjs, tests/securite.sh). Ferme #7.
+
 ### Chaîne CI/CD
 - Déploiement continu : chaque fusion crée une version « ceinture », la met en ligne, la vérifie et revient en arrière si besoin.
 - Surveillance quotidienne du site en ligne, analyse CodeQL, fusion automatique des mises à jour Dependabot.

@@ -14,4 +14,5 @@ for f in "" css/samurai-scroll.css js/samurai-scroll.js video/samurai.mp4 video/
 done
 page=$(curl -fsSL --max-time 30 "$URL" 2>/dev/null || true)
 grep -q 'samurai-stage' <<< "$page" && echo "OK    page complète (boucle samouraï présente)" || { echo "ÉCHEC contenu de la page"; fail=1; }
+grep -q 'http-equiv="Content-Security-Policy"' <<< "$page" && echo "OK    politique de contenu (CSP) présente" || { echo "ÉCHEC CSP absente de la page en ligne"; fail=1; }
 exit $fail
