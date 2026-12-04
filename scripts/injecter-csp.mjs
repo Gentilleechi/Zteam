@@ -15,7 +15,7 @@ if (/http-equiv\s*=\s*["']?content-security-policy/i.test(html)) stop('index.htm
 
 // Scripts : inline exécutables (-> empreinte) et externes (-> adresse exacte autorisée)
 const inline = [], externes = [];
-for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
   const [, attrs, corps] = m;
   const src = attrs.match(/\ssrc\s*=\s*"([^"]+)"/i);
   const type = attrs.match(/\stype\s*=\s*"([^"]+)"/i)?.[1].toLowerCase();
@@ -25,7 +25,9 @@ for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
 }
 
 // Les gestionnaires onclick="..." et les adresses javascript: seraient bloqués par la CSP : on échoue plutôt que de casser le site.
-const sansCode = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
+let sansCode = html, avant;
+do { avant = sansCode; sansCode = sansCode.replace(/<(script|style)\b[\s\S]*?<\/\1\b[^>]*>/gi, ''); } while (sansCode !== avant);
+if (/<(script|style)\b/i.test(sansCode)) stop('balise <script> ou <style> non fermée ou mal formée.');
 const interdit = sansCode.match(/<[^>]*\son[a-z]+\s*=|\b(?:href|src|action)\s*=\s*["']\s*javascript:/i);
 if (interdit) stop('gestionnaire d’événement en ligne ou adresse javascript: trouvé : ' + interdit[0].slice(0, 80));
 

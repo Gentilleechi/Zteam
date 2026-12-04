@@ -60,7 +60,7 @@ const dir = n => (csp.split(';').map(x => x.trim()).find(x => x.startsWith(n + '
 ok('CSP présente dans la page publiée (une seule balise, avant tout script)', cspMetas.length === 1 && pub.indexOf('Content-Security-Policy') < pub.search(/<script\b/i));
 ok('CSP absente du index.html source (injectée seulement à la construction, aperçu claude.ai préservé)', !/Content-Security-Policy/i.test(html));
 // empreintes recalculées indépendamment de l'injecteur : une empreinte par script inline exécutable
-const inlines = [...pub.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m => !/\ssrc\s*=/.test(m[1]) && !/type\s*=\s*"application\/ld\+json"/i.test(m[1]));
+const inlines = [...pub.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)].filter(m => !/\ssrc\s*=/.test(m[1]) && !/type\s*=\s*"application\/ld\+json"/i.test(m[1]));
 const absentes = inlines.map(m => `'sha256-${createHash('sha256').update(m[2], 'utf8').digest('base64')}'`).filter(h => !dir('script-src').includes(h));
 ok(`CSP : empreinte sha256 de chacun des ${inlines.length} scripts inline`, inlines.length > 0 && absentes.length === 0, absentes.length ? 'manquantes : ' + absentes.join(' ') : '');
 ok("CSP : script-src sans 'unsafe-inline', 'unsafe-eval', joker ni schéma nu", dir('script-src').length > 0 && !dir('script-src').some(v => /^'unsafe-(inline|eval)'$|^\*$|^https?:$|^data:$|^blob:$/.test(v)), dir('script-src').join(' ').slice(0, 120));
