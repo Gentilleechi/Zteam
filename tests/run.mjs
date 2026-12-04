@@ -150,14 +150,56 @@ const menuEtat = () => ev(`JSON.stringify({ exp: menuBtn.getAttribute('aria-expa
 await ev(`menuBtn.click()`); await sleep(700);
 const m1 = JSON.parse(await menuEtat());
 ok('Menu mobile : ouvert, aria-expanded, scroll verrouillé, focus dans le menu', m1.exp === 'true' && m1.vis === 'visible' && m1.lock === 'hidden' && m1.foc, JSON.stringify(m1));
-ok('Menu mobile : 9 liens vers les sections, cibles ≥ 44 px, bouton ≥ 44 px', m1.liens === 9 && m1.bad === 0 && m1.btn >= 44);
+// 11 sections numérotées (01 à 11), identiques à l'index latéral et à la barre mobile
+ok('Menu mobile : 11 liens vers les sections, cibles ≥ 44 px, bouton ≥ 44 px', m1.liens === 11 && m1.bad === 0 && m1.btn >= 44,
+  m1.liens === 11 ? '' : `${m1.liens} liens`);
+ok('Navigation numérotée cohérente : menu, index latéral et sections data-sec (même nombre, mêmes cibles)', await ev(`(() => {
+  const m = [...document.querySelectorAll('#menu ol a')].map(a => a.getAttribute('href'));
+  const x = [...document.querySelectorAll('.index a')].map(a => a.getAttribute('href'));
+  const s = [...document.querySelectorAll('[data-sec]')].map(e => '#' + e.id);
+  return JSON.stringify(m) === JSON.stringify(x) && JSON.stringify(m) === JSON.stringify(s); })()`) === true);
 await ev(`window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`); await sleep(500);
 const m2 = JSON.parse(await menuEtat());
 ok('Menu mobile : Échap le ferme et rend le défilement', m2.exp === 'false' && m2.vis === 'hidden' && m2.lock !== 'hidden', JSON.stringify(m2));
 await ev(`menuBtn.click()`); await sleep(500); await ev(`document.querySelector('#menu a[href="#contact"]').click()`); await sleep(2500);
 ok('Menu mobile : un clic sur un lien ferme le menu et mène à la section', await ev(`menuBtn.getAttribute('aria-expanded') === 'false' && scrollY > innerHeight * 3`) === true);
 
+// Cartes disciplines, rail à glisser, barre d'action mobile, accès rapide au planning filtré (téléphone)
+await send('Page.navigate', { url: BASE }); await sleep(1500);
+const tel = JSON.parse(await ev(`JSON.stringify((() => { const c = document.querySelectorAll('#cards .card'), r = c[0].getBoundingClientRect(), rail = document.getElementById('cards');
+  return { n: c.length, ratio: +(r.width / r.height).toFixed(2), rail: rail.scrollWidth > rail.clientWidth, mbarCache: !document.getElementById('mbar').classList.contains('on') }; })())`));
+ok('Téléphone : 4 cartes disciplines au format 4:5 dans un rail à glisser', tel.n === 4 && Math.abs(tel.ratio - .8) < .03 && tel.rail, JSON.stringify(tel));
+await ev(`scrollTo(0, document.getElementById('planning').offsetTop + 10)`); await sleep(700);
+const bar = JSON.parse(await ev(`JSON.stringify({ on: document.getElementById('mbar').classList.contains('on'), n: document.getElementById('mbarN').textContent, t: document.getElementById('mbarT').textContent, h: Math.round(document.getElementById('mbar').getBoundingClientRect().height) })`));
+ok('Téléphone : barre d’action persistante masquée sur l’accueil, visible ensuite, section 09 Planning', tel.mbarCache && bar.on && bar.n === '09' && bar.t === 'Planning', JSON.stringify(bar));
+await ev(`document.querySelector('.card-link[data-filtre="femmes"]').click()`); await sleep(1500);
+ok('Carte « Féminines » : ouvre le planning filtré sur les créneaux femmes', await ev(`document.querySelector('#plChips [data-k="femmes"]').getAttribute('aria-pressed') === 'true' && document.querySelectorAll('#week .ss:not(.off)').length === 1`) === true);
+ok('Téléphone : galerie en rail natif (non épinglée)', await ev(`!document.getElementById('galerie').classList.contains('is-pinned') && document.getElementById('galTrack').scrollWidth > innerWidth`) === true);
+
+// Ordinateur : méga-menu, cartes 3:4, galerie épinglée à défilement horizontal, visionneuse plein cadre
+await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+await send('Page.navigate', { url: BASE }); await sleep(1800);
+await ev(`document.querySelector('.dd-btn').click()`); await sleep(500);
+const dd = JSON.parse(await ev(`JSON.stringify({ exp: document.querySelector('.dd-btn').getAttribute('aria-expanded'), vis: getComputedStyle(document.getElementById('ddPanel')).visibility, imgs: [...document.querySelectorAll('#ddPanel img')].filter(i => i.getAttribute('src')).length })`));
+await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await sleep(400);
+const dd2 = await ev(`document.querySelector('.dd-btn').getAttribute('aria-expanded')`);
+ok('Méga-menu « Les cours » : s’ouvre au clic (4 vignettes chargées), Échap le ferme', dd.exp === 'true' && dd.vis === 'visible' && dd.imgs === 4 && dd2 === 'false', JSON.stringify(dd) + ' ' + dd2);
+ok('Ordinateur : 4 cartes disciplines au format 3:4 sur une ligne', await ev(`(() => { const r = [...document.querySelectorAll('#cards .card')].map(c => c.getBoundingClientRect()); return r.length === 4 && r.every(x => Math.abs(x.width / x.height - .75) < .03 && Math.abs(x.top - r[0].top) < 1); })()`) === true);
+const g0 = await ev(`(() => { const g = document.getElementById('galerie'); scrollTo(0, g.offsetTop + (g.offsetHeight - innerHeight) / 2); return g.classList.contains('is-pinned'); })()`); await sleep(900);
+const gx = await ev(`new DOMMatrix(getComputedStyle(document.getElementById('galTrack')).transform).m41`);
+ok('Galerie épinglée : le défilement vertical fait glisser les photos horizontalement', g0 === true && gx < -100, `translateX ${Math.round(gx)} px`);
+await shot('1440-galerie');
+await ev(`document.querySelector('.gal-open').click()`); await sleep(600);
+const lb1 = JSON.parse(await ev(`JSON.stringify({ open: document.getElementById('lb').open, src: document.getElementById('lbImg').getAttribute('src'), n: document.getElementById('lbN').textContent })`));
+await ev(`document.getElementById('lbNext').click()`); await sleep(200);
+const lb2 = await ev(`document.getElementById('lbN').textContent`);
+await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await sleep(400);
+const lb3 = await ev(`document.getElementById('lb').open || document.documentElement.classList.contains('lb-open')`);
+ok('Visionneuse plein cadre : ouverture sur la photo cliquée, photo suivante, Échap ferme', lb1.open && /zteam-3\.webp$/.test(lb1.src) && lb1.n === '01 / 06' && lb2 === '02 / 06' && lb3 === false, JSON.stringify(lb1) + ' ' + lb2 + ' ' + lb3);
+ok('Ordinateur : barre d’action mobile masquée', await ev(`getComputedStyle(document.getElementById('mbar')).display === 'none'`) === true);
+
 // Déchirure : une seule fois, jamais rejouée au retour (2 moitiés de canvas = 1 déchirure)
+await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 await send('Page.navigate', { url: BASE }); await sleep(1200);
 await ev(`window.__t = 0; new MutationObserver(m => m.forEach(x => x.addedNodes.forEach(n => { if (n.classList && n.classList.contains('samurai-tear')) window.__t++; }))).observe(document.querySelector('.samurai-stage'), { childList: true })`);
 await sleep(6500); await ev(`scrollTo(0, innerHeight * 2)`); await sleep(800); await ev(`scrollTo(0, 0)`); await sleep(800); await ev(`scrollTo(0, innerHeight * 2)`); await sleep(800); await ev(`scrollTo(0, 0)`); await sleep(1500);
