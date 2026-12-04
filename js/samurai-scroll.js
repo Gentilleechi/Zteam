@@ -162,7 +162,7 @@
   }
 
   function run() {
-    if (started || document.hidden) return;
+    if (started || torn || document.hidden) return;
     started = true;
     if (twoClips) {
       if (base.paused) safePlay(base);
@@ -201,7 +201,17 @@
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) pauseAll(); else resumeAll(); });
 
+  // Appelé quand le visiteur quitte l'accueil : le samouraï doit avoir disparu (déchirure une seule fois, jamais rejouée)
+  function finish() {
+    if (torn) return;
+    if (twoClips && sam.readyState >= 2 && started) { fireTear(sam); return; }
+    torn = true;
+    if (sam) { sam.classList.remove('is-visible'); sam.pause(); }
+    if (twoClips && !document.hidden && active) safePlay(base);
+  }
+
   window.SamuraiScroll = {
+    finish: finish,
     // appelé par la page : false quand une section opaque recouvre tout l'écran
     setActive: function (on) { active = !!on; if (active) resumeAll(); else pauseAll(); }
   };

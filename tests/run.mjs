@@ -142,6 +142,28 @@ for (const [w, h, mob] of VIEWPORTS) {
   ok(`[${w}px] Fonctions sous CSP : ${Object.keys(fonc).join(', ')}`, Object.values(fonc).every(Boolean), Object.entries(fonc).filter(([, v]) => !v).map(([k]) => k).join(', '));
   ok(`[${w}px] Aucune erreur JavaScript`, errors.length === 0, errors.slice(0, 3).join(' | '));
 }
+// Menu plein écran (téléphone) : ouverture, aria-expanded, verrouillage du défilement, focus, Échap, lien
+await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+await send('Page.navigate', { url: BASE }); await sleep(1500);
+const menuEtat = () => ev(`JSON.stringify({ exp: menuBtn.getAttribute('aria-expanded'), vis: getComputedStyle(menu).visibility, lock: getComputedStyle(document.documentElement).overflow, foc: !!document.activeElement.closest('#menu'), liens: document.querySelectorAll('#menu ol a').length, bad: [...document.querySelectorAll('#menu a')].filter(a => a.getBoundingClientRect().height < 44).length, btn: Math.round(menuBtn.getBoundingClientRect().height) })`);
+await ev(`menuBtn.click()`); await sleep(700);
+const m1 = JSON.parse(await menuEtat());
+ok('Menu mobile : ouvert, aria-expanded, scroll verrouillé, focus dans le menu', m1.exp === 'true' && m1.vis === 'visible' && m1.lock === 'hidden' && m1.foc, JSON.stringify(m1));
+ok('Menu mobile : 9 liens vers les sections, cibles ≥ 44 px, bouton ≥ 44 px', m1.liens === 9 && m1.bad === 0 && m1.btn >= 44);
+await ev(`window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`); await sleep(500);
+const m2 = JSON.parse(await menuEtat());
+ok('Menu mobile : Échap le ferme et rend le défilement', m2.exp === 'false' && m2.vis === 'hidden' && m2.lock !== 'hidden', JSON.stringify(m2));
+await ev(`menuBtn.click()`); await sleep(500); await ev(`document.querySelector('#menu a[href="#contact"]').click()`); await sleep(2500);
+ok('Menu mobile : un clic sur un lien ferme le menu et mène à la section', await ev(`menuBtn.getAttribute('aria-expanded') === 'false' && scrollY > innerHeight * 3`) === true);
+
+// Déchirure : une seule fois, jamais rejouée au retour (2 moitiés de canvas = 1 déchirure)
+await send('Page.navigate', { url: BASE }); await sleep(1200);
+await ev(`window.__t = 0; new MutationObserver(m => m.forEach(x => x.addedNodes.forEach(n => { if (n.classList && n.classList.contains('samurai-tear')) window.__t++; }))).observe(document.querySelector('.samurai-stage'), { childList: true })`);
+await sleep(6500); await ev(`scrollTo(0, innerHeight * 2)`); await sleep(800); await ev(`scrollTo(0, 0)`); await sleep(800); await ev(`scrollTo(0, innerHeight * 2)`); await sleep(800); await ev(`scrollTo(0, 0)`); await sleep(1500);
+ok('Déchirure : une seule fois (2 moitiés), pas de rejeu en remontant puis redescendant', await ev(`window.__t`) === 2, String(await ev(`window.__t`)));
+ok('Samouraï disparu après la déchirure (clip masqué)', await ev(`!document.querySelector('.samurai-video.is-samurai').classList.contains('is-visible')`) === true);
+
 // prefers-reduced-motion : image fixe, pas de déchirure
 await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
