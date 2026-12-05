@@ -104,7 +104,7 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .menu.open ol li:nth-child(2){transition-delay:.04s}.menu.open ol li:nth-child(3){transition-delay:.08s}.menu.open ol li:nth-child(4){transition-delay:.12s}
 .menu.open ol li:nth-child(5){transition-delay:.16s}.menu.open ol li:nth-child(6){transition-delay:.2s}.menu.open ol li:nth-child(7){transition-delay:.24s}
 .menu.open ol li:nth-child(8){transition-delay:.28s}.menu.open ol li:nth-child(9){transition-delay:.32s}
-.menu.open ol li:nth-child(10){transition-delay:.36s}.menu.open ol li:nth-child(11){transition-delay:.4s}.menu.open ol li:nth-child(12){transition-delay:.44s}
+.menu.open ol li:nth-child(10){transition-delay:.36s}.menu.open ol li:nth-child(11){transition-delay:.4s}.menu.open ol li:nth-child(12){transition-delay:.44s}.menu.open ol li:nth-child(13){transition-delay:.48s}
 .menu aside{display:grid;gap:22px;align-content:start;padding-top:6px}
 .menu .slogan-m{font:400 clamp(22px,2.4vw,34px)/1.1 var(--f-display);letter-spacing:.14em;color:var(--lacquer);text-transform:uppercase}
 .menu aside p{color:var(--paper-dim);font-size:16px;line-height:1.6}
@@ -311,9 +311,9 @@ footer .brand img{width:32px}
 @media (max-width:420px){.day{grid-template-columns:minmax(0,1fr)}.day h3{grid-row:auto;padding:4px 0 6px}}
 
 /* ---------- l'équipe ---------- */
-.team-grid{list-style:none;margin:0;padding:0;display:grid;gap:clamp(14px,1.8vw,26px)}
+.team-grid{--tg:clamp(14px,1.8vw,26px);list-style:none;margin:0;padding:0;display:grid;gap:var(--tg)}
 .team-grid.profs{grid-template-columns:repeat(5,minmax(0,1fr))}
-.team-grid.stars{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-top:clamp(36px,5vw,72px)}
+.team-grid.stars{grid-template-columns:repeat(3,minmax(0,1fr));max-width:calc((100% - 4*var(--tg))*.6 + 2*var(--tg));margin-top:clamp(36px,5vw,72px)}
 .team-grid figure{margin:0;overflow:hidden;border:1px solid rgba(192,192,192,.18);aspect-ratio:4/5;background:var(--ink-2)}
 .team-grid img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform .6s}
 .team-grid li:hover img{transform:scale(1.04)}
@@ -326,9 +326,15 @@ footer .brand img{width:32px}
 .team-wide img{width:100%;height:auto;display:block}
 .team-note{margin-top:18px;color:var(--paper-dim);font-size:16px;line-height:1.6}.team-note strong{color:var(--paper);font-weight:600}
 .team-wide figcaption{padding:12px 16px;font:500 11px/1.4 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--paper-dim)}
+.team-laurie{list-style:none;margin:clamp(22px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
+.team-laurie figure{margin:0;overflow:hidden;border:1px solid rgba(192,192,192,.18);aspect-ratio:4/5;background:var(--ink-2)}
+.team-laurie img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform .6s}
+.team-laurie li:hover img{transform:scale(1.04)}
+@media (max-width:1099px){.team-grid.stars{max-width:none}}
+@media (max-width:699px){.team-laurie{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1099px){.team-grid.profs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:599px){.team-grid.profs{grid-template-columns:repeat(2,minmax(0,1fr))}.team-grid.stars{max-width:none}.team-grid b{font-size:19px}}
-@media (prefers-reduced-motion:reduce){.team-grid img{transition:none}}
+@media (max-width:599px){.team-grid.profs,.team-grid.stars{grid-template-columns:repeat(2,minmax(0,1fr))}.team-grid b{font-size:19px}.team-grid small{font-size:9px;letter-spacing:.12em}}
+@media (prefers-reduced-motion:reduce){.team-grid img,.team-laurie img{transition:none}}
 
 /* ---------- en-tête : état plein + barre de progression ---------- */
 .site-header{transition:background .35s,box-shadow .35s}
@@ -366,6 +372,31 @@ footer .brand img{width:32px}
 .quick ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .menu aside .quick a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;color:var(--paper)}
 .menu aside .quick a:hover,.menu aside .quick a:focus-visible{border-color:var(--lacquer);color:var(--paper)}
+
+
+/* ---------- tarifs ---------- */
+.tarifs-bloc{margin-top:clamp(36px,5vw,64px)}
+.tarifs-bloc>h3{font-size:clamp(22px,2.4vw,32px);line-height:1.1;margin-bottom:6px}
+.tarifs-bloc>.sous{color:var(--paper-dim);font-size:15px;line-height:1.6;margin-bottom:20px;max-width:64ch}
+.tarifs-grille{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.tarif{display:flex;flex-direction:column;gap:10px;padding:20px 18px 18px;border:1px solid var(--line);background:var(--ink-2);position:relative}
+.tarif.on{border-color:rgba(192,192,192,.4)}
+.tarif h4{font:600 15px/1.35 var(--f-body);margin:0;letter-spacing:.02em}
+.tarif .detail{color:var(--paper-dim);font-size:14px;line-height:1.5;margin:0}
+.tarif .prix{font:400 clamp(40px,4.4vw,56px)/1 var(--f-display);color:var(--paper);letter-spacing:.02em;margin-top:auto}
+.tarif .prix small{font:500 12px/1 var(--f-mono);letter-spacing:.14em;color:var(--brass);margin-left:6px}
+.tarif .trois{font:500 12px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin:-4px 0 0}
+.tarif .btn{justify-content:center;min-height:48px;box-sizing:border-box;margin-top:6px;width:100%;text-align:center}
+.tarif .bientot{font:500 11px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lacquer);margin:0}
+.tarif.off .prix{color:var(--paper-dim)}
+.tarifs-avis{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px;padding:14px 16px;border-left:3px solid var(--lacquer);background:rgba(184,29,44,.1);color:var(--paper);font-size:15px;line-height:1.5}
+.tarifs-avis a{color:var(--paper);font-weight:600;display:inline-block;min-height:44px;line-height:44px}
+.tarifs-foot{margin-top:clamp(28px,4vw,48px);padding-top:18px;border-top:1px solid var(--line);color:var(--paper-dim);font-size:14px;line-height:1.6;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+.tarifs-foot b{color:var(--paper);font-weight:600}
+.tarifs-nojs{color:var(--paper-dim);font-size:15px;line-height:1.7}
+.tarifs-nojs a{color:var(--paper);font-weight:600}
+@media (min-width:900px){.tarifs-bloc[data-groupe="annuel"] .tarifs-grille{grid-template-columns:repeat(3,minmax(0,1fr))}.tarifs-bloc[data-groupe="formule"] .tarifs-grille{grid-template-columns:repeat(4,minmax(0,1fr))}.tarifs-bloc[data-groupe="licence"] .tarifs-grille{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.tarifs-grille{grid-template-columns:minmax(0,1fr)}.tarif{padding:18px 16px 16px}}
 
 /* ---------- sections pleine largeur (rythme : grille, planning, galerie, bandeau) ---------- */
 .sec{position:relative;z-index:2;background:var(--ink);border-top:1px solid var(--line)}
@@ -514,6 +545,7 @@ html.menu-open .mbar{transform:translateY(110%)}
       </div>
     </div>
     <a href="#planning">Planning</a>
+    <a href="#tarifs">Tarifs</a>
     <a href="#premiere">Première séance</a>
     <a href="#proteam">Pro team</a>
     <a href="#contact">Contact</a>
@@ -541,8 +573,9 @@ html.menu-open .mbar{transform:translateY(110%)}
         <li><a href="#disciplines" data-preview-src="media/vignettes/nogi.webp" data-cap="Gi, No-Gi, jeunes, féminines"><span class="n">08</span>Disciplines</a></li>
         <li><a href="#equipe" data-preview-src="media/equipe/filles.webp" data-cap="Les professeurs et l’équipe"><span class="n">09</span>L’équipe</a></li>
         <li><a href="#planning" data-preview-src="media/vignettes/gi.webp" data-cap="Sept jours sur sept"><span class="n">10</span>Planning</a></li>
-        <li><a href="#galerie" data-preview-src="media/vignettes/zteam-1.webp" data-cap="Photographies · Clément Adou"><span class="n">11</span>Galerie</a></li>
-        <li><a href="#faq" data-preview-src="media/vignettes/jeunes.webp" data-cap="Avant de venir"><span class="n">12</span>Questions</a></li>
+        <li><a href="#tarifs" data-preview-src="media/vignettes/zteam-2.webp" data-cap="Cotisations 2026–2027"><span class="n">11</span>Tarifs</a></li>
+        <li><a href="#galerie" data-preview-src="media/vignettes/zteam-1.webp" data-cap="Photographies · Clément Adou"><span class="n">12</span>Galerie</a></li>
+        <li><a href="#faq" data-preview-src="media/vignettes/jeunes.webp" data-cap="Avant de venir"><span class="n">13</span>Questions</a></li>
       </ol>
     </nav>
     <figure class="menu-prev" aria-hidden="true"><img id="menuPrevImg" alt="" width="720" height="960"><figcaption id="menuPrevCap"></figcaption></figure>
@@ -560,6 +593,7 @@ html.menu-open .mbar{transform:translateY(110%)}
       </div>
       <p>Brazilian Jiu-Jitsu · Boulogne-Billancourt<br>Espace Forum, 92100 · 7 jours sur 7</p>
       <a class="btn" href="#contact">Nous rejoindre</a>
+      <a class="btn ghost" href="#tarifs">Payer ma cotisation</a>
       <p><a href="mailto:zteam.boulogne@gmail.com">zteam.boulogne@gmail.com</a><br><a href="https://www.instagram.com/zteambjj/" target="_blank" rel="noreferrer">@zteambjj ↗</a></p>
     </aside>
   </div>
@@ -596,8 +630,9 @@ html.menu-open .mbar{transform:translateY(110%)}
   <li><a href="#disciplines"><span class="t">Disciplines</span><b>08</b></a></li>
   <li><a href="#equipe"><span class="t">L’équipe</span><b>09</b></a></li>
   <li><a href="#planning"><span class="t">Planning</span><b>10</b></a></li>
-  <li><a href="#galerie"><span class="t">Galerie</span><b>11</b></a></li>
-  <li><a href="#faq"><span class="t">Questions</span><b>12</b></a></li>
+  <li><a href="#tarifs"><span class="t">Tarifs</span><b>11</b></a></li>
+  <li><a href="#galerie"><span class="t">Galerie</span><b>12</b></a></li>
+  <li><a href="#faq"><span class="t">Questions</span><b>13</b></a></li>
 </ul>
 
 <main>
@@ -661,7 +696,7 @@ html.menu-open .mbar{transform:translateY(110%)}
         <li><div><b>Écrivez au club</b><span>Confirmez l’horaire, l’équipement et les modalités d’accueil.</span></div></li>
         <li><div><b>Rejoignez-nous sur le tatami</b><span>Entraînements 7 jours sur 7 : choisissez votre créneau dans le planning.</span></div></li>
       </ol>
-      <p>Tarifs et adhésion : à confirmer directement auprès du club.</p>
+      <p>Tarifs et adhésion : <a href="#tarifs">voir les tarifs 2026–2027</a>.</p>
     </div></div>
   </section>
 
@@ -735,10 +770,17 @@ html.menu-open .mbar{transform:translateY(110%)}
     <ul class="team-grid stars" aria-label="Champions et équipe">
       <li><figure><img src="media/equipe/seif.webp" alt="Seif, champion du monde de jiu-jitsu, médaille au cou et bouquet à la main" width="720" height="900" loading="lazy" decoding="async"></figure><small>Champion du monde</small><b>Seif</b></li>
       <li><figure><img src="media/equipe/camille.webp" alt="Camille, championne de la ZTEAM, montrant sa médaille d’or" width="720" height="900" loading="lazy" decoding="async"></figure><small>Championne · ZTEAM</small><b>Camille</b></li>
+      <li><figure><img src="media/equipe/laurie.webp" alt="Laurie, ceinture noire, sourit en kimono noir au bord du tatami" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeure · cours des filles</small><b>Laurie</b></li>
     </ul>
     <div class="team-sub"><h3>L’équipe des <em>filles</em></h3><a class="textlink" href="#planning" data-filtre="femmes">Voir le créneau féminin ↓</a></div>
     <figure class="team-wide"><img src="media/equipe/filles.webp" alt="Photo de groupe de l’équipe féminine de la ZTEAM, en kimono sur le tatami" width="1600" height="1437" loading="lazy" decoding="async"><figcaption>L’équipe féminine · ZTEAM</figcaption></figure>
     <p class="team-note">Le cours des filles est animé par <strong>Laurie</strong>, ceinture noire, chaque dimanche de 17:00 à 18:30.</p>
+    <ul class="team-laurie" aria-label="Laurie, professeure du cours des filles">
+      <li><figure><img src="media/equipe/laurie-competition-1.webp" alt="Laurie en kimono blanc et ceinture noire, concentrée, les mains sur les hanches avant un combat" width="720" height="900" loading="lazy" decoding="async"></figure></li>
+      <li><figure><img src="media/equipe/laurie-competition-2.webp" alt="Laurie en kimono blanc et ceinture noire, pieds nus sur le tatami d’une compétition" width="720" height="900" loading="lazy" decoding="async"></figure></li>
+      <li><figure><img src="media/equipe/laurie-competition-3.webp" alt="Portrait de profil de Laurie en kimono blanc, la natte tressée, lors d’un open" width="720" height="900" loading="lazy" decoding="async"></figure></li>
+      <li><figure><img src="media/equipe/laurie-entrainement.webp" alt="Laurie, attentive, à quatre pattes sur le tatami pendant un entraînement" width="720" height="900" loading="lazy" decoding="async"></figure></li>
+    </ul>
   </div>
 </section>
 
@@ -776,12 +818,31 @@ html.menu-open .mbar{transform:translateY(110%)}
   </div>
 </section>
 
+<section class="sec" id="tarifs" aria-labelledby="tarTitle" data-sec="Tarifs">
+  <div class="sec-in">
+    <div class="sec-head">
+      <div><p class="label"><span class="secn">11</span>Tarifs · saison 2026–2027</p><h2 id="tarTitle">Votre place sur le <em>tatami.</em></h2></div>
+      <p class="meta">Choisissez votre formule, puis réglez en ligne : le bouton ouvre la page d’adhésion de l’association sur HelloAsso, paiement sécurisé.</p>
+    </div>
+    <div id="tarifsRacine">
+      <noscript>
+        <div class="tarifs-nojs">
+          <p><b>Formules sans engagement</b> (accès à tous les cours et créneaux de pratique libre, hors cours compétition) : 1 semaine 30 € · 1 mois 70 € · 2 mois 120 € · 1 semestre 250 €.</p>
+          <p><b>Licences et passeport</b> : Licence CFJJB 41 € · Licence France JJ 46 € · Passeport CFJJB (valable 10 ans) 25 €.</p>
+          <p><a href="https://www.helloasso.com/associations/a-m-j-boulogne-billancourt/adhesions/z-team-boulogne-adhesion-saison-2026-2027-2" target="_blank" rel="noopener">Payer sur HelloAsso ↗</a> (paiement sécurisé via HelloAsso).</p>
+          <p><b>Cotisations annuelles 2026–2027</b> : adulte résident boulonnais 440 € (ou 3 × 147 €) · adulte 490 € (ou 3 × 164 €) · étudiant 400 € (ou 3 × 134 €) · enfant / ados 240 € (ou 3 × 80 €) · femmes (cours femmes du dimanche) 190 € · pack compétition (1 kimono exclusif + cours compétition) 150 €. Inscriptions annuelles bientôt ouvertes : <a href="#contact">contactez le club</a>.</p>
+        </div>
+      </noscript>
+    </div>
+  </div>
+</section>
+
 <section class="gal" id="galerie" aria-labelledby="galTitle" data-sec="Galerie">
   <div class="gal-pin" id="galPin">
     <div class="gal-sticky">
       <div class="gal-track" id="galTrack">
         <div class="gal-intro">
-          <p class="label"><span class="secn">11</span>Galerie</p>
+          <p class="label"><span class="secn">12</span>Galerie</p>
           <h2 id="galTitle">Le dojo, en noir et <em>blanc.</em></h2>
           <p>Cinq images de l’entraînement à la ZTEAM. Touchez une photo pour l’ouvrir en plein cadre.</p>
           <span class="gal-hint"><i></i>Défilez</span>
@@ -813,18 +874,18 @@ html.menu-open .mbar{transform:translateY(110%)}
 <section class="closing" id="faq" aria-labelledby="faqTitle" data-sec="Questions">
   <div class="closing-inner">
     <div>
-      <p class="label"><span class="secn">11</span>Avant de venir</p>
+      <p class="label"><span class="secn">13</span>Avant de venir</p>
       <h2 id="faqTitle" style="margin-top:16px">Avant de pousser la porte du dojo.</h2>
     </div>
     <div class="faq">
       <details><summary>Puis-je commencer sans aucune expérience ?</summary><p>Oui, le club accueille tous les niveaux. Écrivez à l’équipe pour choisir le cours adapté à votre première séance.</p></details>
       <details><summary>Quelle différence entre Gi et No-Gi ?</summary><p>Le Gi se pratique en kimono, dont les saisies font partie de la technique. Le No-Gi, ou grappling, se pratique sans kimono, avec des contrôles directs sur le corps.</p></details>
-      <details><summary>Quels sont les horaires et les tarifs ?</summary><p>Le planning de la saison 2026/2027 est sur cette page, plus haut, avec des cours 7 jours sur 7. Pour les tarifs et l’adhésion, contactez le club.</p></details>
+      <details><summary>Quels sont les horaires et les tarifs ?</summary><p>Le planning de la saison 2026/2027 est sur cette page, plus haut, avec des cours 7 jours sur 7. Les tarifs 2026–2027 et le paiement en ligne sont dans la section <a href="#tarifs">Tarifs</a>.</p></details>
       <details><summary>Comment préparer ma première séance ?</summary><p>Envoyez un message en précisant votre expérience et la discipline souhaitée. L’équipe vous indiquera le créneau et l’équipement nécessaire. Aucune réservation ne se fait sur ce site.</p></details>
     </div>
     <nav class="sitemap" aria-label="Plan du site">
       <div><p class="label">Le club</p><a href="#club">Le club</a><a href="#proteam">Pro team</a><a href="#tatami">Le tatami</a><a href="#galerie">Galerie</a></div>
-      <div><p class="label">S’entraîner</p><a href="#disciplines">Disciplines</a><a href="#planning">Planning</a><a href="#premiere">Première séance</a><a href="#faq">Questions</a></div>
+      <div><p class="label">S’entraîner</p><a href="#disciplines">Disciplines</a><a href="#planning">Planning</a><a href="#tarifs">Tarifs</a><a href="#premiere">Première séance</a><a href="#faq">Questions</a></div>
       <div><p class="label">Nous trouver</p><a href="https://maps.app.goo.gl/yin25PdWNdTi6LxL8" target="_blank" rel="noreferrer">Itinéraire ↗</a><a href="mailto:zteam.boulogne@gmail.com">E-mail</a><a href="https://www.instagram.com/zteambjj/" target="_blank" rel="noreferrer">@zteambjj ↗</a><a href="#accueil">Haut de page ↑</a></div>
     </nav>
     <footer>
@@ -836,7 +897,7 @@ html.menu-open .mbar{transform:translateY(110%)}
 </section>
 
 <nav class="mbar" id="mbar" aria-label="Accès rapide">
-  <button class="mbar-sec" id="mbarSec" type="button" aria-label="Ouvrir le menu des sections"><b id="mbarN">01</b><small>/12</small><em id="mbarT">Accueil</em></button>
+  <button class="mbar-sec" id="mbarSec" type="button" aria-label="Ouvrir le menu des sections"><b id="mbarN">01</b><small>/13</small><em id="mbarT">Accueil</em></button>
   <a class="btn ghost" href="#planning">Planning</a>
   <a class="btn" href="#contact">Nous rejoindre</a>
 </nav>
@@ -1154,6 +1215,54 @@ html.menu-open .mbar{transform:translateY(110%)}
 })();
 </script>
 
+<script>
+(() => {
+  // ====== TARIFS 2026-2027 : seule source de vérité (voir LISEZMOI.md, « Tarifs et paiement HelloAsso ») ======
+  // Pour ouvrir les cotisations annuelles à la vente quand elles sont actives dans HelloAsso : passer ce booléen à true.
+  const COTISATIONS_ANNUELLES_OUVERTES = false;
+  const HELLOASSO = 'https://www.helloasso.com/associations/a-m-j-boulogne-billancourt/adhesions/z-team-boulogne-adhesion-saison-2026-2027-2';
+  const GROUPES = {
+    annuel: ['Cotisation annuelle 2026–2027', 'Choisissez l’offre qui vous correspond. Paiement en une fois, ou en trois fois pour les offres qui le permettent.'],
+    formule: ['Formules sans engagement', 'Accès à tous les cours et créneaux de pratique libre, hors cours compétition.'],
+    licence: ['Licences et passeport', 'Licences fédérales et passeport.'],
+  };
+  const TARIFS = [
+    { groupe: 'annuel', nom: 'Adulte résident boulonnais', prix: 440, troisFois: 147, enVente: COTISATIONS_ANNUELLES_OUVERTES },
+    { groupe: 'annuel', nom: 'Adulte', prix: 490, troisFois: 164, enVente: COTISATIONS_ANNUELLES_OUVERTES },
+    { groupe: 'annuel', nom: 'Étudiant', prix: 400, troisFois: 134, enVente: COTISATIONS_ANNUELLES_OUVERTES },
+    { groupe: 'annuel', nom: 'Enfant / Ados', prix: 240, troisFois: 80, enVente: COTISATIONS_ANNUELLES_OUVERTES },
+    { groupe: 'annuel', nom: 'Femmes', detail: 'Cours femmes du dimanche', prix: 190, enVente: COTISATIONS_ANNUELLES_OUVERTES },
+    { groupe: 'annuel', nom: 'Pack Compétition', detail: '1 kimono exclusif + cours compétition', prix: 150, enVente: COTISATIONS_ANNUELLES_OUVERTES },
+    { groupe: 'formule', nom: '1 semaine', prix: 30, enVente: true },
+    { groupe: 'formule', nom: '1 mois', prix: 70, enVente: true },
+    { groupe: 'formule', nom: '2 mois', prix: 120, enVente: true },
+    { groupe: 'formule', nom: '1 semestre', prix: 250, enVente: true },
+    { groupe: 'licence', nom: 'Licence CFJJB', prix: 41, enVente: true },
+    { groupe: 'licence', nom: 'Licence France JJ', prix: 46, enVente: true },
+    { groupe: 'licence', nom: 'Passeport CFJJB', detail: 'Valable 10 ans', prix: 25, enVente: true },
+  ];
+  const E = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const carte = t => {
+    const cta = t.enVente
+      ? `<a class="btn" href='${HELLOASSO}' target="_blank" rel="noopener" aria-label="Payer ${E(t.nom)} sur HelloAsso (s’ouvre dans un nouvel onglet)">Payer sur HelloAsso <span aria-hidden="true">↗</span></a>`
+      : `<p class="bientot">Bientôt ouvert</p><a class="btn ghost" href="#contact" aria-label="Contacter le club pour ${E(t.nom)}">Contactez le club</a>`;
+    return `<li class="tarif ${t.enVente ? 'on' : 'off'}" data-en-vente="${t.enVente}"><h4>${E(t.nom)}</h4>`
+      + (t.detail ? `<p class="detail">${E(t.detail)}</p>` : '')
+      + `<p class="prix">${t.prix} €</p>`
+      + (t.troisFois ? `<p class="trois">ou 3 × ${t.troisFois} €</p>` : '') + cta + '</li>';
+  };
+  const racine = document.getElementById('tarifsRacine');
+  const blocs = Object.entries(GROUPES).map(([g, [titre, sous]]) => {
+    const l = TARIFS.filter(t => t.groupe === g); if (!l.length) return '';
+    const avis = g === 'annuel' && l.some(t => !t.enVente)
+      ? '<p class="tarifs-avis" role="note"><span><b>Inscriptions annuelles bientôt ouvertes</b> — <a href="#contact">contactez le club</a> pour vous inscrire en attendant.</span></p>' : '';
+    return `<div class="tarifs-bloc" data-groupe="${g}"><h3>${titre}</h3><p class="sous">${sous}</p>${avis}<ul class="tarifs-grille">${l.map(carte).join('')}</ul></div>`;
+  });
+  racine.innerHTML = blocs.join('')
+    + '<div class="tarifs-foot"><span><b>Paiement sécurisé via HelloAsso.</b> Tous les boutons ouvrent la même page d’adhésion de l’association A.M.J Boulogne-Billancourt, dans un nouvel onglet.</span><span>Une question ? <a href="#contact">Contactez le club</a></span></div>';
+  window.ZTarifs = { TARIFS, HELLOASSO };
+})();
+</script>
 <script>
 (() => {
   // [day 0=lundi, start, end, tenue, public]

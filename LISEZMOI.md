@@ -100,6 +100,26 @@ L'exercice (`-f exercice=true`) redéploie la version en ligne, simule un échec
 finit en rouge **par construction** (étape « Exercice — échec simulé ») ; ce qui compte est le job `retour-arriere` vert.
 En local, `bash tests/chaine.sh` simule tout cela en quelques secondes (lancé aussi par la CI).
 
+## 6 bis. Envoi vers l'hébergement OVH (SFTP)
+
+Le workflow `ovh.yml` envoie vers OVH (dossier `www`) **exactement** le site que « Livraison et déploiement continus » vient
+de publier et de vérifier sur GitHub Pages : fichiers publics seulement (`index.html`, `css`, `js`, `video`, `media`,
+`version.txt`). **Rien n'est jamais supprimé sur le serveur** : seuls les fichiers nouveaux ou modifiés sont envoyés.
+
+**État de départ : inactif.** Pour l'activer :
+1. Secrets (déjà en place) : `OVH_FTP_HOST`, `OVH_FTP_USER`, `OVH_FTP_PASSWORD`.
+2. Variable `OVH_SFTP_EMPREINTE` (obligatoire) : l'empreinte de la clé du serveur SFTP, vue dans l'espace client OVH
+   ou obtenue avec `ssh-keyscan <serveur> 2>/dev/null | ssh-keygen -lf -` (valeur `SHA256:…`). Sans elle, ou si le serveur
+   présente une autre clé, l'envoi est refusé.
+3. Facultatif : variable `OVH_SFTP_PORT` (22 par défaut).
+4. Essai : Actions → « Envoi vers OVH (SFTP) » → *Run workflow*, case « Mode test » cochée. Le workflow se connecte, vérifie
+   l'empreinte et le dossier `www`, et liste ce qui serait envoyé sans rien écrire.
+5. Variable `DEPLOIEMENT_OVH` = `true` : l'envoi devient automatique après chaque fusion dans `main`.
+
+Interrupteurs : `DEPLOIEMENT_AUTO=false` arrête tout envoi réel, comme pour GitHub Pages. `DEPLOIEMENT_OVH` absente ou différente
+de `true` arrête l'envoi OVH seul. Le mode test reste toujours possible. Lancement manuel d'une version précise : champ « version »
+(ex. `v1.0.5`, à partir des versions qui ont une archive `site-vX.Y.Z.tar` dans leur release).
+
 ## 7. Clé GitHub des agents (GitHub App)
 
 Les agents n'utilisent jamais ton compte. Depuis le 5 déc. 2026, ils passent par une **GitHub App privée « ZTEAM agents »**
@@ -175,3 +195,13 @@ et les mêmes commandes `git clone` que ci-dessus sur le fichier `.bundle`.
 
 **Remettre en ligne une version précise sans GitHub Actions** : télécharge `site-vX.Y.Z.tar` depuis la release,
 `tar -xf site-vX.Y.Z.tar -C dossier/` : c'est le site complet, prêt à être servi tel quel.
+
+## 9. Tarifs et paiement HelloAsso (section #tarifs)
+
+La section **Tarifs** est rendue par JavaScript depuis une donnée unique, dans `index.html` (bloc `<script>` commençant par « TARIFS 2026-2027 »).
+
+- **Ouvrir les cotisations annuelles** (quand elles sont actives dans HelloAsso) : passer `COTISATIONS_ANNUELLES_OUVERTES` de `false` à `true`. Les six offres annuelles passent alors de « Contactez le club » (lien vers `#contact`) à « Payer sur HelloAsso ». Une offre peut aussi être pilotée seule via son champ `enVente`.
+- **Changer un prix ou une offre** : modifier le tableau `TARIFS` (champs `nom`, `prix`, `troisFois`, `detail`, `enVente`).
+- Tous les boutons actifs pointent vers la même page d'adhésion (constante `HELLOASSO`), en simple lien `target="_blank" rel="noopener"` : aucun script ni iframe HelloAsso n'est chargé (CSP).
+- **Sans JavaScript**, un bloc `<noscript>` de la section reprend les prix. Il est à tenir à la main en parallèle ; `node tests/run.mjs` vérifie que chaque prix du tableau y figure.
+- Seuls les tarifs 2026-2027 sont affichés (pas d'anciens tarifs, ni inscription compétition Villebon, ni Pack NoGi).

@@ -24,6 +24,25 @@ ok('Zoom autorisé (pas de maximum-scale / user-scalable=no)', !/maximum-scale|u
 ok('Balises de partage og:title, og:image', /og:title/.test(html) && /og:image/.test(html));
 ok('Données structurées SportsActivityLocation', /"@type":"SportsActivityLocation"/.test(html));
 
+
+// ---- Tarifs 2026-2027 (section #tarifs, paiement HelloAsso par simples liens)
+const HELLOASSO_URL = 'https://www.helloasso.com/associations/a-m-j-boulogne-billancourt/adhesions/z-team-boulogne-adhesion-saison-2026-2027-2';
+ok('Tarifs : section #tarifs présente, dans le menu plein écran, le menu du header et l’index', /<section[^>]*id="tarifs"/.test(html) && /<nav class="nav"[\s\S]*?href="#tarifs"[\s\S]*?<\/nav>/.test(html) && /id="menu"[\s\S]*?<ol>[\s\S]*?href="#tarifs"[\s\S]*?<\/ol>/.test(html) && /class="index"[\s\S]*?href="#tarifs"/.test(html));
+ok('Tarifs : bouton « Payer ma cotisation » dans le menu vers #tarifs', /<a class="btn ghost" href="#tarifs">Payer ma cotisation<\/a>/.test(html));
+ok('Tarifs : plus de « tarifs à confirmer auprès du club »', !/à confirmer directement auprès du club/.test(html));
+const helloLiens = [...html.matchAll(/<a\b[^>]*href="(https?:\/\/[^"]*helloasso[^"]*)"[^>]*>/gi)];
+ok('Tarifs : tout lien HelloAsso est l’URL officielle exacte, en https, target=_blank rel="noopener"', helloLiens.length > 0 && helloLiens.every(m => m[1] === HELLOASSO_URL && /target="_blank"/.test(m[0]) && /rel="noopener"/.test(m[0])), helloLiens.map(m => m[1]).join(' '));
+ok('Tarifs : aucun script ni iframe HelloAsso (CSP)', !/<(script|iframe)\b[^>]*helloasso/i.test(html));
+ok('Tarifs : aucun ancien tarif 2025-26, Villebon ni Pack NoGi', !/villebon|pack\s*no-?gi/i.test(html));
+ok('Tarifs : les licences ne sont pas présentées comme obligatoires', !/obligatoire/i.test(html.slice(html.indexOf('id="tarifs"'), html.indexOf('id="galerie"'))));
+{ // le contenu sans JavaScript (noscript) reprend tous les prix de la donnée unique
+  const data = (html.match(/const TARIFS = \[([\s\S]*?)\n  \];/) || [])[1] || '';
+  const prix = [...data.matchAll(/prix: (\d+)/g)].map(m => m[1]), trois = [...data.matchAll(/troisFois: (\d+)/g)].map(m => m[1]);
+  const ns = (html.match(/<noscript>\s*<div class="tarifs-nojs">([\s\S]*?)<\/noscript>/) || [])[1] || '';
+  const manque = [...prix.map(p => p + ' €'), ...trois.map(p => '3 × ' + p + ' €')].filter(t => !ns.includes(t));
+  ok(`Tarifs : ${prix.length} offres dans la donnée unique, toutes reprises dans le rendu sans JavaScript`, prix.length === 13 && manque.length === 0, manque.join(', '));
+}
+
 const refs = [...html.matchAll(/(?:src|href|data-[a-z-]*src(?:-mobile)?|data-poster(?:-mobile)?)="([^"#][^"]*)"/g)].map(m => m[1])
   .filter(u => !/^(https?:|mailto:|tel:|data:)/.test(u)).map(u => u.split('?')[0]);
 const missing = [...new Set(refs)].filter(u => !existsSync(join(ROOT, u)));
@@ -100,8 +119,9 @@ const ev = async x => (await send('Runtime.evaluate', { expression: x, returnByV
 await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable');
 // écoute des violations CSP dès le début de chaque page (événement securitypolicyviolation)
 await send('Page.addScriptToEvaluateOnNewDocument', { source: `window.__csp = []; document.addEventListener('securitypolicyviolation', e => window.__csp.push(e.violatedDirective + ' ' + (e.blockedURI || 'inline')));` });
-if (CAPTURES) mkdirSync(join(ROOT, 'rapports/captures'), { recursive: true });
-const shot = async name => { if (!CAPTURES) return; const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70 }); writeFileSync(join(ROOT, 'rapports/captures', name + '.jpg'), Buffer.from(r.result.data, 'base64')); };
+const CAP_DIR = process.env.CAPTURES_DIR || join(ROOT, 'rapports/captures');
+if (CAPTURES) mkdirSync(CAP_DIR, { recursive: true });
+const shot = async name => { if (!CAPTURES) return; const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70 }); writeFileSync(join(CAP_DIR, name + '.jpg'), Buffer.from(r.result.data, 'base64')); };
 
 // Témoin : la CSP bloque bien un script inline non déclaré et le détecteur le voit (sinon « zéro violation » ne prouverait rien)
 await send('Page.navigate', { url: BASE }); await sleep(1500);
@@ -150,9 +170,9 @@ const menuEtat = () => ev(`JSON.stringify({ exp: menuBtn.getAttribute('aria-expa
 await ev(`menuBtn.click()`); await sleep(700);
 const m1 = JSON.parse(await menuEtat());
 ok('Menu mobile : ouvert, aria-expanded, scroll verrouillé, focus dans le menu', m1.exp === 'true' && m1.vis === 'visible' && m1.lock === 'hidden' && m1.foc, JSON.stringify(m1));
-// 12 sections numérotées (01 à 12), identiques à l'index latéral et à la barre mobile
-ok('Menu mobile : 12 liens vers les sections, cibles ≥ 44 px, bouton ≥ 44 px', m1.liens === 12 && m1.bad === 0 && m1.btn >= 44,
-  m1.liens === 12 ? '' : `${m1.liens} liens`);
+// 13 sections numérotées (01 à 13), identiques à l'index latéral et à la barre mobile
+ok('Menu mobile : 13 liens vers les sections, cibles ≥ 44 px, bouton ≥ 44 px', m1.liens === 13 && m1.bad === 0 && m1.btn >= 44,
+  m1.liens === 13 ? '' : `${m1.liens} liens`);
 ok('Navigation numérotée cohérente : menu, index latéral et sections data-sec (même nombre, mêmes cibles)', await ev(`(() => {
   const m = [...document.querySelectorAll('#menu ol a')].map(a => a.getAttribute('href'));
   const x = [...document.querySelectorAll('.index a')].map(a => a.getAttribute('href'));
@@ -163,6 +183,32 @@ const m2 = JSON.parse(await menuEtat());
 ok('Menu mobile : Échap le ferme et rend le défilement', m2.exp === 'false' && m2.vis === 'hidden' && m2.lock !== 'hidden', JSON.stringify(m2));
 await ev(`menuBtn.click()`); await sleep(500); await ev(`document.querySelector('#menu a[href="#contact"]').click()`); await sleep(2500);
 ok('Menu mobile : un clic sur un lien ferme le menu et mène à la section', await ev(`menuBtn.getAttribute('aria-expanded') === 'false' && scrollY > innerHeight * 3`) === true);
+
+
+// Tarifs (téléphone puis ordinateur) : rendu depuis la donnée unique, liens et cibles tactiles
+await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+await send('Page.navigate', { url: BASE }); await sleep(1500);
+const tar = JSON.parse(await ev(`JSON.stringify((() => { const H = ZTarifs.HELLOASSO, cartes = [...document.querySelectorAll('#tarifs .tarif')];
+  const vente = cartes.filter(c => c.dataset.enVente === 'true'), hors = cartes.filter(c => c.dataset.enVente === 'false');
+  const btns = [...document.querySelectorAll('#tarifs a.btn')];
+  return { n: cartes.length, tableau: ZTarifs.TARIFS.length, vente: vente.length, hors: hors.length,
+    venteOk: vente.every(c => { const a = c.querySelector('a.btn'); return a && a.href === H && a.rel === 'noopener' && a.target === '_blank'; }),
+    horsOk: hors.every(c => !c.querySelector('a[href*="helloasso"]') && c.querySelector('a.btn').getAttribute('href') === '#contact'),
+    horsSansLienDirect: !hors.some(c => c.innerHTML.includes('helloasso')),
+    coherent: ZTarifs.TARIFS.filter(t => t.enVente).length === vente.length,
+    petits: btns.filter(b => b.getBoundingClientRect().height < 44).length, nbtn: btns.length,
+    overflow: document.documentElement.scrollWidth - innerWidth, avis: !!document.querySelector('#tarifs .tarifs-avis') === (hors.length > 0) }; })())`));
+ok('Tarifs : 13 cartes rendues depuis le tableau TARIFS', tar.n === 13 && tar.tableau === 13, JSON.stringify(tar));
+ok('Tarifs : offres enVente:true = bouton HelloAsso (URL exacte, https, noopener)', tar.vente === 7 && tar.venteOk && tar.coherent, JSON.stringify(tar));
+ok('Tarifs : offres enVente:false = aucun lien HelloAsso, bouton vers #contact, mention « bientôt ouvertes »', tar.hors === 6 && tar.horsOk && tar.horsSansLienDirect && tar.avis, JSON.stringify(tar));
+ok('Tarifs : boutons ≥ 44 px de haut (390 px), pas de défilement horizontal', tar.nbtn === 13 && tar.petits === 0 && tar.overflow <= 0, `${tar.petits} petits sur ${tar.nbtn}, débordement ${tar.overflow}`);
+await ev(`scrollTo(0, document.getElementById('tarifs').offsetTop)`); await sleep(800); await shot('390-tarifs');
+await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+await send('Page.navigate', { url: BASE }); await sleep(1800);
+const tar2 = JSON.parse(await ev(`JSON.stringify({ btn: [...document.querySelectorAll('#tarifs a.btn')].filter(b => b.getBoundingClientRect().height < 44).length, overflow: document.documentElement.scrollWidth - innerWidth, nav: !!document.querySelector('.nav a[href="#tarifs"]') })`));
+ok('Tarifs : ordinateur 1440 px, boutons ≥ 44 px, pas de débordement', tar2.btn === 0 && tar2.overflow <= 0 && tar2.nav, JSON.stringify(tar2));
+await ev(`scrollTo(0, document.getElementById('tarifs').offsetTop)`); await sleep(800); await shot('1440-tarifs');
+await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 
 // Cartes disciplines, rail à glisser, barre d'action mobile, accès rapide au planning filtré (téléphone)
 await send('Page.navigate', { url: BASE }); await sleep(1500);
