@@ -61,8 +61,15 @@ ok('Poids de la page d’accueil < 5 Mo (ordinateur, hors photos)', poids < 5e6,
 if (EXTERNES) {
   // seulement les liens cliquables (<a href>), pas les <link rel="preconnect"> qui ne sont pas des pages
   const ext = [...new Set([...html.matchAll(/<a\s[^>]*href="(https?:[^"]+)"/g)].map(m => m[1]))];
+  // Sites qui refusent les robots (403) depuis les serveurs de GitHub alors que la page existe pour un visiteur :
+  // 403 accepté pour eux uniquement ; un 404 ou une erreur reste un échec.
+  const ANTI_ROBOT = /(^|\.)(helloasso\.com|instagram\.com)$/;
   for (const u of ext) {
-    try { const r = await fetch(u, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(10000) }); ok(`Lien externe ${u}`, r.status < 400 || r.status === 429, String(r.status)); }
+    try {
+      const r = await fetch(u, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(10000) });
+      const robot = r.status === 403 && ANTI_ROBOT.test(new URL(u).hostname);
+      ok(`Lien externe ${u}`, r.status < 400 || r.status === 429 || robot, robot ? '403 (protection anti-robot du site, non bloquant)' : String(r.status));
+    }
     catch (e) { ok(`Lien externe ${u}`, false, e.message); }
   }
 }
