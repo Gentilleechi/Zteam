@@ -136,3 +136,13 @@ et les mêmes commandes `git clone` que ci-dessus sur le fichier `.bundle`.
 
 **Remettre en ligne une version précise sans GitHub Actions** : télécharge `site-vX.Y.Z.tar` depuis la release,
 `tar -xf site-vX.Y.Z.tar -C dossier/` : c'est le site complet, prêt à être servi tel quel.
+
+## 8. Tarifs et paiement HelloAsso (section #tarifs)
+
+La section **Tarifs** est rendue par JavaScript depuis une donnée unique, dans `index.html` (bloc `<script>` commençant par « TARIFS 2026-2027 »).
+
+- **Ouvrir les cotisations annuelles** (quand elles sont actives dans HelloAsso) : passer `COTISATIONS_ANNUELLES_OUVERTES` de `false` à `true`. Les six offres annuelles passent alors de « Contactez le club » (lien vers `#contact`) à « Payer sur HelloAsso ». Une offre peut aussi être pilotée seule via son champ `enVente`.
+- **Changer un prix ou une offre** : modifier le tableau `TARIFS` (champs `nom`, `prix`, `troisFois`, `detail`, `enVente`).
+- Tous les boutons actifs pointent vers la même page d'adhésion (constante `HELLOASSO`), en simple lien `target="_blank" rel="noopener"` : aucun script ni iframe HelloAsso n'est chargé (CSP).
+- **Sans JavaScript**, un bloc `<noscript>` de la section reprend les prix. Il est à tenir à la main en parallèle ; `node tests/run.mjs` vérifie que chaque prix du tableau y figure.
+- Seuls les tarifs 2026-2027 sont affichés (pas d'anciens tarifs, ni inscription compétition Villebon, ni Pack NoGi).
