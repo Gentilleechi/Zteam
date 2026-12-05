@@ -1,0 +1,118 @@
+name: Envoi vers OVH (SFTP)
+
+# Après chaque fusion dans main, quand « Livraison et déploiement continus » a réussi (tests, version, mise en ligne
+# GitHub Pages et vérification), envoie EXACTEMENT le site qu'il a assemblé (artefact github-pages : fichiers publics
+# seulement, sans scripts, tests, rapports ni dossiers de travail) vers l'hébergement OVH, dossier www, en SFTP.
+# Rien n'est jamais supprimé sur le serveur (scripts/envoyer-ovh.sh).
+#
+# Interrupteurs (Settings > Secrets and variables > Actions > Variables) :
+#   DEPLOIEMENT_AUTO = false  → aucun envoi (comme pour GitHub Pages)
+#   DEPLOIEMENT_OVH  = true   → envoi automatique actif ; absente ou autre valeur → inactif (état de départ)
+# Réglages : secrets OVH_FTP_HOST, OVH_FTP_USER, OVH_FTP_PASSWORD ; variable OVH_SFTP_EMPREINTE (empreinte SHA256
+# de la clé du serveur, obligatoire) ; variable OVH_SFTP_PORT (facultative, 22 par défaut).
+# Lancement manuel : Actions > Envoi vers OVH (SFTP) > Run workflow (mode test coché par défaut : rien n'est écrit).
+on:
+  workflow_run:
+    workflows: ["Livraison et déploiement continus"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version à envoyer (ex. v1.0.5) ; vide = dernière version publiée"
+        required: false
+      essai:
+        description: "Mode test : vérifie la connexion et liste ce qui serait envoyé, sans rien écrire"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ovh
+  cancel-in-progress: false
+
+jobs:
+  envoi:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' &&
+       vars.DEPLOIEMENT_AUTO != 'false' && vars.DEPLOIEMENT_OVH == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Choisir le mode (test ou envoi réel)
+        shell: bash
+        env:
+          EVENEMENT: ${{ github.event_name }}
+          ESSAI_DEMANDE: ${{ inputs.essai }}
+          AUTO: ${{ vars.DEPLOIEMENT_AUTO }}
+          OVH: ${{ vars.DEPLOIEMENT_OVH }}
+        run: |
+          if [ "$EVENEMENT" = workflow_dispatch ] && [ "$ESSAI_DEMANDE" = true ]; then
+            essai=true
+          else
+            essai=false
+            # un envoi réel, même lancé à la main, respecte les deux interrupteurs
+            [ "$AUTO" != false ] || { echo "::error::DEPLOIEMENT_AUTO = false : envoi réel refusé (le mode test reste possible)."; exit 1; }
+            [ "$OVH" = true ]    || { echo "::error::DEPLOIEMENT_OVH n'est pas à true : envoi réel refusé (le mode test reste possible)."; exit 1; }
+          fi
+          echo "ESSAI=$essai" >> "$GITHUB_ENV"
+          echo "Mode test : $essai"
+
+      - name: Récupérer le site assemblé par la livraison
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENEMENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          TAG_DEMANDE: ${{ inputs.version }}
+        run: |
+          mkdir -p artefact site
+          if [ "$EVENEMENT" = workflow_run ]; then
+            # l'artefact exact publié et vérifié sur GitHub Pages par cette exécution
+            gh run download "$RUN_ID" -n github-pages -D artefact
+            mv artefact/artifact.tar artefact/site.tar
+          else
+            tag=${TAG_DEMANDE:-$(gh release view --json tagName --jq .tagName)}
+            [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Version invalide : $tag"; exit 1; }
+            # l'archive du site vérifié en ligne, jointe à la release par « Livraison et déploiement continus »
+            gh release download "$tag" -p "site-$tag.tar" -D artefact \
+              || { echo "::error::site-$tag.tar absent de la release $tag (version antérieure à l'archivage ?)"; exit 1; }
+            mv "artefact/site-$tag.tar" artefact/site.tar
+          fi
+          tar -xf artefact/site.tar -C site
+          echo "Version récupérée : $(cat site/version.txt)"
+
+      - name: Envoyer vers OVH (dossier www, sans suppression)
+        shell: bash
+        env:
+          OVH_HOTE: ${{ secrets.OVH_FTP_HOST }}
+          OVH_UTILISATEUR: ${{ secrets.OVH_FTP_USER }}
+          OVH_MOT_DE_PASSE: ${{ secrets.OVH_FTP_PASSWORD }}
+          OVH_EMPREINTE: ${{ vars.OVH_SFTP_EMPREINTE }}
+          OVH_PORT: ${{ vars.OVH_SFTP_PORT }}
+          OVH_DOSSIER: www
+        run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y lftp >/dev/null
+          bash scripts/envoyer-ovh.sh site | tee envoi.txt
+
+      - name: Compte rendu
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### Envoi vers OVH : $(cat site/version.txt 2>/dev/null || echo 'version inconnue')"
+            echo
+            [ "${ESSAI:-}" = true ] && echo "**Mode test** : rien n'a été écrit sur le serveur." || echo "**Envoi réel** vers www (aucune suppression)."
+            echo; echo '```'; tail -n 40 envoi.txt 2>/dev/null; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -58,7 +58,8 @@ Ils délèguent aux sous-agents de `.claude/agents/` :
 - `tests/run.mjs` : les tests automatiques (Node 22 + Google Chrome, sans installation).
 - `.github/workflows/` : `ci.yml` (tests + sécurité + simulation de la chaîne), `cd.yml` (release + GitHub Pages
   + vérification + archivage du site vérifié + retour arrière), `surveillance.yml` (chaque jour, clôt l'alerte une fois rétabli),
-  `codeql.yml`, `dependabot-fusion.yml`, `sauvegarde.yml` (chaque lundi, bundle + issues/PR en artefact 90 jours).
+  `codeql.yml`, `dependabot-fusion.yml`, `sauvegarde.yml` (chaque lundi, bundle + issues/PR en artefact 90 jours),
+  `ovh.yml` (envoi SFTP vers OVH `www` après chaque livraison réussie, sans suppression ; inactif tant que `DEPLOIEMENT_OVH` ≠ `true`).
 - `scripts/` : `release.sh` (versions « ceintures », point de retour = version servie), `construire.sh`,
   `preparer-version.sh` (archive vérifiée de la release, sinon reconstruction), `attendre-artefact.sh` (avant deploy-pages), `verifier-en-ligne.sh`,
   `autopilote.sh` (cycle planifié), `sauvegarde.sh` (sauvegarde locale, minuteur `scripts/systemd/zteam-sauvegarde.timer`).

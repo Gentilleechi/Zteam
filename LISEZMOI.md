@@ -92,6 +92,26 @@ L'exercice (`-f exercice=true`) redéploie la version en ligne, simule un échec
 finit en rouge **par construction** (étape « Exercice — échec simulé ») ; ce qui compte est le job `retour-arriere` vert.
 En local, `bash tests/chaine.sh` simule tout cela en quelques secondes (lancé aussi par la CI).
 
+## 6 bis. Envoi vers l'hébergement OVH (SFTP)
+
+Le workflow `ovh.yml` envoie vers OVH (dossier `www`) **exactement** le site que « Livraison et déploiement continus » vient
+de publier et de vérifier sur GitHub Pages : fichiers publics seulement (`index.html`, `css`, `js`, `video`, `media`,
+`version.txt`). **Rien n'est jamais supprimé sur le serveur** : seuls les fichiers nouveaux ou modifiés sont envoyés.
+
+**État de départ : inactif.** Pour l'activer :
+1. Secrets (déjà en place) : `OVH_FTP_HOST`, `OVH_FTP_USER`, `OVH_FTP_PASSWORD`.
+2. Variable `OVH_SFTP_EMPREINTE` (obligatoire) : l'empreinte de la clé du serveur SFTP, vue dans l'espace client OVH
+   ou obtenue avec `ssh-keyscan <serveur> 2>/dev/null | ssh-keygen -lf -` (valeur `SHA256:…`). Sans elle, ou si le serveur
+   présente une autre clé, l'envoi est refusé.
+3. Facultatif : variable `OVH_SFTP_PORT` (22 par défaut).
+4. Essai : Actions → « Envoi vers OVH (SFTP) » → *Run workflow*, case « Mode test » cochée. Le workflow se connecte, vérifie
+   l'empreinte et le dossier `www`, et liste ce qui serait envoyé sans rien écrire.
+5. Variable `DEPLOIEMENT_OVH` = `true` : l'envoi devient automatique après chaque fusion dans `main`.
+
+Interrupteurs : `DEPLOIEMENT_AUTO=false` arrête tout envoi réel, comme pour GitHub Pages. `DEPLOIEMENT_OVH` absente ou différente
+de `true` arrête l'envoi OVH seul. Le mode test reste toujours possible. Lancement manuel d'une version précise : champ « version »
+(ex. `v1.0.5`, à partir des versions qui ont une archive `site-vX.Y.Z.tar` dans leur release).
+
 ## 7. Sauvegardes et restauration
 
 Trois copies indépendantes (GitHub suspend les workflows planifiés d'un dépôt public après 60 jours sans activité :
