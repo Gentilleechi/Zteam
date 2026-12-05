@@ -43,6 +43,19 @@ ok('Tarifs : les licences ne sont pas présentées comme obligatoires', !/obliga
   ok(`Tarifs : ${prix.length} offres dans la donnée unique, toutes reprises dans le rendu sans JavaScript`, prix.length === 13 && manque.length === 0, manque.join(', '));
 }
 
+// ---- Équipe : professeurs, champions, menus
+{
+  const bloc = id => (html.match(new RegExp(`<div class="team-cat" id="${id}"[\\s\\S]*?</ul>`)) || [''])[0];
+  const profsB = bloc('professeurs'), champB = bloc('champions');
+  ok('Équipe : plus de « Professeur 1 à 5 » ni de « Championne · ZTEAM »', !/professeur\s*[1-5]\b/i.test(html) && !/Championne\s*·\s*ZTEAM/i.test(html));
+  const noms = [...profsB.matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]);
+  ok('Équipe : #professeurs contient 6 cartes (Mehdi, Basil, Ilyes, Momen, Hadi, Laurie), toutes « de la Z-Team »', noms.join() === 'Mehdi,Basil,Ilyes,Momen,Hadi,Laurie' && (profsB.match(/Professeure? de la Z-Team<\/small>/g) || []).length === 6 && (profsB.match(/alt="[^"]*professeure? de la Z-Team/g) || []).length === 6, noms.join());
+  const champN = [...champB.matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]);
+  ok('Équipe : #champions contient Seif et Camille seulement (pas Laurie)', champN.join() === 'Seif,Camille' && /Champion du monde/.test(champB) && /<small>Championne<\/small>/.test(champB), champN.join());
+  ok('Équipe : liens #professeurs dans le menu du header, le menu plein écran et le plan du pied de page ; #champions dans le menu plein écran',
+    /<nav class="nav"[\s\S]*?href="#professeurs"[\s\S]*?<\/nav>/.test(html) && /id="menu"[\s\S]*?href="#professeurs"[\s\S]*?href="#champions"/.test(html) && /<nav class="sitemap"[\s\S]*?href="#professeurs"/.test(html));
+}
+
 const refs = [...html.matchAll(/(?:src|href|data-[a-z-]*src(?:-mobile)?|data-poster(?:-mobile)?)="([^"#][^"]*)"/g)].map(m => m[1])
   .filter(u => !/^(https?:|mailto:|tel:|data:)/.test(u)).map(u => u.split('?')[0]);
 const missing = [...new Set(refs)].filter(u => !existsSync(join(ROOT, u)));
@@ -170,11 +183,11 @@ const menuEtat = () => ev(`JSON.stringify({ exp: menuBtn.getAttribute('aria-expa
 await ev(`menuBtn.click()`); await sleep(700);
 const m1 = JSON.parse(await menuEtat());
 ok('Menu mobile : ouvert, aria-expanded, scroll verrouillé, focus dans le menu', m1.exp === 'true' && m1.vis === 'visible' && m1.lock === 'hidden' && m1.foc, JSON.stringify(m1));
-// 13 sections numérotées (01 à 13), identiques à l'index latéral et à la barre mobile
-ok('Menu mobile : 13 liens vers les sections, cibles ≥ 44 px, bouton ≥ 44 px', m1.liens === 13 && m1.bad === 0 && m1.btn >= 44,
-  m1.liens === 13 ? '' : `${m1.liens} liens`);
+// 13 sections numérotées (01 à 13) + sous-entrées non numérotées (li.sub), identiques à l'index latéral et à la barre mobile
+ok('Menu mobile : 13 sections numérotées + 2 sous-entrées (Professeurs, Champions), cibles ≥ 44 px, bouton ≥ 44 px', m1.liens === 15 && m1.bad === 0 && m1.btn >= 44,
+  m1.liens === 15 ? '' : `${m1.liens} liens`);
 ok('Navigation numérotée cohérente : menu, index latéral et sections data-sec (même nombre, mêmes cibles)', await ev(`(() => {
-  const m = [...document.querySelectorAll('#menu ol a')].map(a => a.getAttribute('href'));
+  const m = [...document.querySelectorAll('#menu ol li:not(.sub) a')].map(a => a.getAttribute('href'));
   const x = [...document.querySelectorAll('.index a')].map(a => a.getAttribute('href'));
   const s = [...document.querySelectorAll('[data-sec]')].map(e => '#' + e.id);
   return JSON.stringify(m) === JSON.stringify(x) && JSON.stringify(m) === JSON.stringify(s); })()`) === true);
