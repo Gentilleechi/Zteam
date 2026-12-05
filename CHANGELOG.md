@@ -11,6 +11,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [Sem
   galerie à défilement horizontal épinglé avec visionneuse plein cadre ; bandeau plein écran avec parallaxe légère ; plan du site en pied de page.
 - Vignettes calibrées `media/vignettes/` (cartes 720×960, galerie 800×1200, WebP).
 
+### Ajouté (déploiement)
+- Envoi du site vers l'hébergement OVH en SFTP (`.github/workflows/ovh.yml`, `scripts/envoyer-ovh.sh`) : après chaque livraison réussie sur `main`, sans suppression distante, empreinte du serveur épinglée, mode test et lancement manuel ; inactif tant que `DEPLOIEMENT_OVH` n'est pas à `true`.
+
 ### Sécurité
 - Politique de contenu (CSP) injectée dans la page publiée par `scripts/construire.sh` (`scripts/injecter-csp.mjs`), avec empreintes sha256 des scripts inline recalculées à chaque construction ; testée sur la sortie réelle (tests/run.mjs, tests/securite.sh). Ferme #7.
 
