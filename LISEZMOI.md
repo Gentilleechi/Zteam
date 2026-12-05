@@ -67,15 +67,23 @@ Dépôt : https://github.com/Gentilleechi/Zteam · Site : https://gentilleechi.g
 `main` protégée (pull request + contrôles `tests` et `securite` obligatoires, pas de force push), fusion automatique activée.
 
 **Comment ça tourne tout seul**
-1. Mercredi et dimanche à 20 h 07, `scripts/autopilote.sh` (minuteur systemd) lance `/pipeline`, `/ameliorer-site`, `/publier-site`.
-2. Les agents travaillent sur une branche, testent, contrôlent, ouvrent une PR en fusion automatique.
-3. Tests et sécurité verts → fusion → `cd.yml` crée la version (ceinture), met en ligne, vérifie, revient en arrière si besoin.
-4. Chaque matin, `surveillance.yml` vérifie le site et ouvre une issue en cas de problème ; le prochain `/pipeline` la traite.
+1. Mercredi et dimanche à 20 h 07, `scripts/autopilote.sh` (minuteur systemd) lance `/pipeline`, `/ameliorer-site`, `/publier-site`, `/verifier-pr`.
+2. Les agents travaillent sur une branche, testent, contrôlent, ouvrent une PR **sans** fusion automatique.
+3. `/verifier-pr` (agent `revue-pr`) relit chaque PR d'agent : tout est bon → il active la fusion automatique ;
+   petit défaut → il corrige sur la branche, relance les tests, puis active la fusion ; problème non corrigeable ou dangereux
+   → **PR bloquée** : label `bloquee`, issue « Anomalie PR #N » qui t'est assignée (e-mail), notification sur le PC.
+   Le site en ligne ne change pas. Pour débloquer : corrige ou décide, retire le label `bloquee` (revue au prochain passage),
+   ou fusionne toi-même (`gh pr merge --squash N`), ou ferme la PR.
+4. Tests et sécurité verts → fusion → `cd.yml` crée la version (ceinture), met en ligne, vérifie, revient en arrière si besoin.
+5. Chaque matin, `surveillance.yml` vérifie le site et ouvre une issue en cas de problème ; le prochain `/pipeline` la traite.
 
 **Tes commandes utiles**
 | Pour… | Commande |
 |---|---|
 | Voir l'état de tout | `/pipeline` dans Claude Code ouvert dans `~/zteambjj` |
+| Faire relire les PR ouvertes | `/verifier-pr` |
+| Voir les PR bloquées | `gh pr list --label bloquee` |
+| Contrôler les clés des agents | `bash scripts/verifier-cles.sh` |
 | Lancer un cycle maintenant | `systemctl --user start zteam-agents.service` |
 | Couper la mise en ligne auto | `gh variable set DEPLOIEMENT_AUTO --body false` (remettre : `--body true`) |
 | Revenir à une version | `gh workflow run cd.yml -f tag=v1.0.1` |
@@ -112,7 +120,38 @@ Interrupteurs : `DEPLOIEMENT_AUTO=false` arrête tout envoi réel, comme pour Gi
 de `true` arrête l'envoi OVH seul. Le mode test reste toujours possible. Lancement manuel d'une version précise : champ « version »
 (ex. `v1.0.5`, à partir des versions qui ont une archive `site-vX.Y.Z.tar` dans leur release).
 
-## 7. Sauvegardes et restauration
+## 7. Clé GitHub des agents (GitHub App)
+
+Les agents n'utilisent jamais ton compte. Depuis le 5 déc. 2026, ils passent par une **GitHub App privée « ZTEAM agents »**
+installée sur le seul dépôt Zteam : ses jetons durent 1 h et se régénèrent tout seuls (`scripts/jeton-app.sh`), il n'y a
+plus d'échéance à surveiller. Droits : contenu, pull requests, issues (écriture) ; contrôles, statuts (lecture) ;
+Actions (relance). **Pas** de droit sur les workflows, pas de webhook, pas d'administration. La protection de `main`
+(PR + `tests` + `securite`) et la règle des tags `v*` s'appliquent à l'App comme à tout le monde.
+
+**Créer et installer l'App (une fois, dans un terminal normal)** :
+```bash
+cd ~/zteambjj && bash scripts/creer-app-github.sh
+```
+Le navigateur s'ouvre : clic sur « 1. Créer l'App sur GitHub », puis « Create GitHub App » sur GitHub ; puis
+« 2. Installer l'App » → « Only select repositories » → Zteam → « Install ». Le script vérifie tout et écrit la clé
+dans `~/.config/zteam/app/` (jamais dans le dépôt ; ne la copie nulle part). Il est relançable : il reprend où il s'est arrêté.
+
+Tant que l'App n'est pas configurée, l'autopilote utilise l'ancien jeton `~/.config/zteam/token` (échéance 4 mars 2027).
+Quand l'App a fait un cycle sans erreur : supprime ce jeton sur https://github.com/settings/personal-access-tokens puis
+`rm ~/.config/zteam/token`.
+
+**Contrôle quotidien des clés** (agent `cles`) : l'App fournit-elle un jeton valide ? l'ancien jeton arrive-t-il à échéance
+(alerte à J-7) ? En cas de souci : notification sur le PC, issue `cles` qui t'est assignée, journal `rapports/cles-AAAA-MM-JJ.log`.
+Installer le minuteur (une fois) :
+```bash
+cp ~/zteambjj/scripts/systemd/zteam-cles.* ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now zteam-cles.timer
+systemctl --user list-timers 'zteam-*'
+```
+Essai sans rien envoyer : `ZTEAM_SIMULATION=1 ZTEAM_TEST_MAINTENANT="2027-02-25 09:00" bash scripts/verifier-cles.sh`.
+
+## 8. Sauvegardes et restauration
 
 Trois copies indépendantes (GitHub suspend les workflows planifiés d'un dépôt public après 60 jours sans activité :
 s'il ne se passe plus rien sur le dépôt, vérifie l'onglet Actions) :
@@ -157,7 +196,7 @@ et les mêmes commandes `git clone` que ci-dessus sur le fichier `.bundle`.
 **Remettre en ligne une version précise sans GitHub Actions** : télécharge `site-vX.Y.Z.tar` depuis la release,
 `tar -xf site-vX.Y.Z.tar -C dossier/` : c'est le site complet, prêt à être servi tel quel.
 
-## 8. Tarifs et paiement HelloAsso (section #tarifs)
+## 9. Tarifs et paiement HelloAsso (section #tarifs)
 
 La section **Tarifs** est rendue par JavaScript depuis une donnée unique, dans `index.html` (bloc `<script>` commençant par « TARIFS 2026-2027 »).
 

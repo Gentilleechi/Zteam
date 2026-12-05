@@ -1,6 +1,6 @@
 ---
 name: publier-site
-description: Superviseur GitHub du site ZTEAM. Enchaîne tests, sécurité, contrôle qualité, publication GitHub (PR puis release) et suivi du déploiement, en déléguant aux sous-agents testeur, securite, controle-qualite, github et deploiement. Utiliser quand Hadi tape /publier-site, ou demande de publier, sortir une version ou déployer le site.
+description: Superviseur GitHub du site ZTEAM. Enchaîne tests, sécurité, contrôle qualité et ouverture de la pull request (sans fusion automatique : c'est /verifier-pr qui l'active), puis suivi du déploiement, en déléguant aux sous-agents testeur, securite, controle-qualite, github et deploiement. Utiliser quand Hadi tape /publier-site, ou demande de publier, sortir une version ou déployer le site.
 ---
 
 # Superviseur — chaîne GitHub du site ZTEAM
@@ -27,12 +27,16 @@ puis relance les tests. Toujours rouge → arrête la chaîne et rapporte.
 
 ## 4. Publier sur GitHub
 `github` : push de la branche, pull request vers `main` (titre avec `feat:` / `[mineur]` / `[majeur]` selon l'ampleur),
-puis `gh pr merge --auto --squash`. GitHub fusionne seul quand `tests` et `securite` sont verts.
+corps terminé par la marque `<!-- zteam-autopilote -->` (elle désigne une PR d'agent pour la revue).
+**Pas de `gh pr merge`** : la PR reste ouverte sans fusion automatique. La revue indépendante `/verifier-pr`
+(agent `revue-pr`, étape suivante de l'autopilote) l'active si tout est bon, corrige ce qui est corrigeable, ou bloque
+la PR et prévient Hadi. En manuel, lance `/verifier-pr` après cette skill.
 
 ## 5. Déployer
-La fusion déclenche `cd.yml` (release, Pages, vérification, retour arrière). `deploiement` suit l'exécution et
-confirme la version en ligne. En cas d'échec : `/pipeline`.
+Une fois la fusion faite (après la revue), `cd.yml` publie (release, Pages, vérification, retour arrière). `deploiement`
+suit l'exécution si elle a eu lieu pendant ta session et confirme la version en ligne ; sinon, le prochain `/pipeline` le fera.
+En cas d'échec : `/pipeline`.
 
 ## 6. Clôturer
-Complète le rapport : liens PR / release / site, version, résultats des tests (avant/après), points de sécurité,
+Complète le rapport : lien de la PR (en attente de revue), release et site si déjà fusionnée, version, résultats des tests (avant/après), points de sécurité,
 ce qui attend Hadi (rien si tout est vert). Ne force jamais une étape bloquée.

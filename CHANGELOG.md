@@ -18,6 +18,16 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [Sem
 - Politique de contenu (CSP) injectée dans la page publiée par `scripts/construire.sh` (`scripts/injecter-csp.mjs`), avec empreintes sha256 des scripts inline recalculées à chaque construction ; testée sur la sortie réelle (tests/run.mjs, tests/securite.sh). Ferme #7.
 
 ### Chaîne CI/CD
+- **Revue avant fusion** : nouvelle skill `/verifier-pr` et agent `revue-pr`, dernière étape de l'autopilote. `/publier-site`
+  et `/pipeline` ouvrent les PR **sans** fusion automatique ; la revue relit chaque PR d'agent (diff, CI, tests, secrets, CSP,
+  droit à l'image, zones interdites `.github/`, `scripts/`, `.claude/`), corrige ce qui est sûr, active la fusion automatique
+  si tout est bon, sinon **bloque** (fusion désactivée, label `bloquee`, issue « Anomalie PR #N » assignée à Hadi, notification).
+- **Clé des agents : GitHub App** (`scripts/creer-app-github.sh`, flux « manifest », 2 clics) ; `scripts/jeton-app.sh` fournit
+  des jetons d'installation d'1 h limités au dépôt (JWT RS256 signé par openssl), utilisés en priorité par `autopilote.sh`
+  (régénérés à chaque appel de `gh` et de `git`) ; l'ancien jeton fine-grained ne sert plus que si l'App n'est pas configurée.
+- Contrôle quotidien des clés : agent `cles`, `scripts/verifier-cles.sh`, minuteur `scripts/systemd/zteam-cles.timer`
+  (alerte à J-7 de l'échéance de l'ancien jeton, panne de l'App ; jamais de secret affiché).
+- `autopilote.sh` : outils autorisés réduits étape par étape (seule la revue peut activer ou désactiver une fusion).
 - Retour arrière fiable : il revient à la version **servie avant** le déploiement (lue dans `version.txt`), et non plus au tag
   précédent (qui pouvait être une version déjà retirée) ; un redéploiement manuel revient aussi à la version servie.
 - Chaque version vérifiée en ligne est archivée dans sa release (`site-vX.Y.Z.tar`) ; le retour arrière remet ces fichiers

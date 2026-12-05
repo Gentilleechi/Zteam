@@ -1,0 +1,11 @@
+[Unit]
+Description=Contrôle des clés GitHub des agents ZTEAM (GitHub App, échéance de l'ancien jeton)
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Remplace le chemin par celui de ton site
+ExecStart=%h/zteambjj/scripts/verifier-cles.sh
+WorkingDirectory=%h/zteambjj
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+TimeoutStartSec=5min
