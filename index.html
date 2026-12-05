@@ -63,7 +63,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav>a,.nav-dd>a{position:relative;white-space:nowrap;font:600 clamp(13px,1vw,15px)/1 var(--f-body);letter-spacing:.11em;text-transform:uppercase;text-decoration:none;color:var(--paper);padding:14px 2px;transition:color .2s}
 .nav>a::after,.nav-dd>a::after{content:"";position:absolute;left:2px;right:2px;bottom:6px;height:2px;background:var(--lacquer);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .nav>a:hover::after,.nav>a:focus-visible::after,.nav-dd>a:hover::after,.nav-dd>a:focus-visible::after,.nav-dd.open>a::after{transform:scaleX(1)}
-@media (min-width:1280px){.nav{display:flex}}
+@media (min-width:1400px){.nav{display:flex}}
 .hd-right{grid-column:3;align-self:center;display:flex;align-items:center;gap:12px}
 .menu-btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;min-width:48px;padding:0 14px;justify-content:center;cursor:pointer;background:rgba(11,11,13,.5);color:var(--paper);border:1px solid rgba(244,244,244,.3);font:600 14px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;transition:border-color .2s,background .2s}
 .menu-btn:hover{border-color:var(--paper)}
@@ -312,15 +312,17 @@ footer .brand img{width:32px}
 
 /* ---------- l'équipe ---------- */
 .team-grid{--tg:clamp(14px,1.8vw,26px);list-style:none;margin:0;padding:0;display:grid;gap:var(--tg)}
-.team-grid.profs{grid-template-columns:repeat(5,minmax(0,1fr))}
-.team-grid.stars{grid-template-columns:repeat(3,minmax(0,1fr));max-width:calc((100% - 4*var(--tg))*.6 + 2*var(--tg));margin-top:clamp(36px,5vw,72px)}
+.team-grid.profs{grid-template-columns:repeat(6,minmax(0,1fr))}
+.team-grid.stars{grid-template-columns:repeat(2,minmax(0,1fr));max-width:50%}
+.team-grid.profs small{font-size:9.5px;letter-spacing:.1em}.team-grid li>p{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--paper-dim)}
+.team-role{margin:14px 0 0;font:500 11px/1.4 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--lacquer)}
 .team-grid figure{margin:0;overflow:hidden;border:1px solid rgba(192,192,192,.18);aspect-ratio:4/5;background:var(--ink-2)}
 .team-grid img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform .6s}
 .team-grid li:hover img{transform:scale(1.04)}
 .team-grid small{display:block;margin-top:12px;font:500 10px/1.2 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--lacquer)}
 .team-grid b{display:block;margin-top:4px;font:400 clamp(20px,2vw,30px)/1.1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
 .team-sub{margin-top:clamp(36px,5vw,72px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
-.team-sub h3{font-size:clamp(26px,3vw,44px)}
+.team-cat{margin-top:clamp(44px,6vw,88px)}#professeurs.team-cat{margin-top:0}.team-cat .team-sub{margin-top:0;margin-bottom:clamp(20px,2.6vw,34px)}.team-sub.first{border-top:0;padding-top:0}.team-sub h3{font-size:clamp(26px,3vw,44px);line-height:1.05}
 .team-sub h3 em{font-style:normal;color:var(--lacquer)}
 .team-wide{margin:22px 0 0;overflow:hidden;border:1px solid rgba(192,192,192,.18)}
 .team-wide img{width:100%;height:auto;display:block}
@@ -330,9 +332,10 @@ footer .brand img{width:32px}
 .team-laurie figure{margin:0;overflow:hidden;border:1px solid rgba(192,192,192,.18);aspect-ratio:4/5;background:var(--ink-2)}
 .team-laurie img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform .6s}
 .team-laurie li:hover img{transform:scale(1.04)}
-@media (max-width:1099px){.team-grid.stars{max-width:none}}
+@media (max-width:1099px){.team-grid.stars{max-width:min(100%,560px)}}
 @media (max-width:699px){.team-laurie{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1099px){.team-grid.profs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.menu ol li.sub a{min-height:44px;padding:0 0 0 2.4em;font:500 clamp(14px,3.8vw,17px)/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;align-items:center;color:var(--paper-dim)}.menu ol li.sub a::before{content:"—";color:var(--lacquer);margin-right:.5em}
 @media (max-width:599px){.team-grid.profs,.team-grid.stars{grid-template-columns:repeat(2,minmax(0,1fr))}.team-grid b{font-size:19px}.team-grid small{font-size:9px;letter-spacing:.12em}}
 @media (prefers-reduced-motion:reduce){.team-grid img,.team-laurie img{transition:none}}
 
@@ -544,6 +547,7 @@ html.menu-open .mbar{transform:translateY(110%)}
         </div>
       </div>
     </div>
+    <a href="#professeurs">Professeurs</a>
     <a href="#planning">Planning</a>
     <a href="#tarifs">Tarifs</a>
     <a href="#premiere">Première séance</a>
@@ -572,6 +576,8 @@ html.menu-open .mbar{transform:translateY(110%)}
         <li><a href="#contact" data-preview-src="media/vignettes/femmes.webp" data-cap="Le dojo vous attend"><span class="n">07</span>Contact</a></li>
         <li><a href="#disciplines" data-preview-src="media/vignettes/nogi.webp" data-cap="Gi, No-Gi, jeunes, féminines"><span class="n">08</span>Disciplines</a></li>
         <li><a href="#equipe" data-preview-src="media/equipe/filles.webp" data-cap="Les professeurs et l’équipe"><span class="n">09</span>L’équipe</a></li>
+        <li class="sub"><a href="#professeurs" data-preview-src="media/equipe/laurie.webp" data-cap="Les professeurs de la Z-Team">Professeurs</a></li>
+        <li class="sub"><a href="#champions" data-preview-src="media/equipe/seif.webp" data-cap="Nos champions">Champions</a></li>
         <li><a href="#planning" data-preview-src="media/vignettes/gi.webp" data-cap="Sept jours sur sept"><span class="n">10</span>Planning</a></li>
         <li><a href="#tarifs" data-preview-src="media/vignettes/zteam-2.webp" data-cap="Cotisations 2026–2027"><span class="n">11</span>Tarifs</a></li>
         <li><a href="#galerie" data-preview-src="media/vignettes/zteam-1.webp" data-cap="Photographies · Clément Adou"><span class="n">12</span>Galerie</a></li>
@@ -760,19 +766,27 @@ html.menu-open .mbar{transform:translateY(110%)}
       <div><p class="label"><span class="secn">09</span>L’équipe</p><h2 id="eqTitle">Ceux qui vous <em>transmettent.</em></h2></div>
       <p class="meta">Les professeurs de la ZTEAM, et celles et ceux qui portent ses couleurs sur les tatamis du monde.</p>
     </div>
-    <ul class="team-grid profs" aria-label="Les professeurs">
-      <li><figure><img src="media/equipe/mehdi.webp" alt="Mehdi, professeur 1 à la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur 1</small><b>Mehdi</b></li>
-      <li><figure><img src="media/equipe/basil.webp" alt="Basil, professeur 2 à la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur 2</small><b>Basil</b></li>
-      <li><figure><img src="media/equipe/ilyes.webp" alt="Ilyes, professeur 3 à la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur 3</small><b>Ilyes</b></li>
-      <li><figure><img src="media/equipe/momen.webp" alt="Momen, professeur 4 à la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur 4</small><b>Momen</b></li>
-      <li><figure><img src="media/equipe/hadi.webp" alt="Hadi, professeur 5 à la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur 5</small><b>Hadi</b></li>
-    </ul>
-    <ul class="team-grid stars" aria-label="Champions et équipe">
-      <li><figure><img src="media/equipe/seif.webp" alt="Seif, champion du monde de jiu-jitsu, médaille au cou et bouquet à la main" width="720" height="900" loading="lazy" decoding="async"></figure><small>Champion du monde</small><b>Seif</b></li>
-      <li><figure><img src="media/equipe/camille.webp" alt="Camille, championne de la ZTEAM, montrant sa médaille d’or" width="720" height="900" loading="lazy" decoding="async"></figure><small>Championne · ZTEAM</small><b>Camille</b></li>
-      <li><figure><img src="media/equipe/laurie.webp" alt="Laurie, ceinture noire, sourit en kimono noir au bord du tatami" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeure · cours des filles</small><b>Laurie</b></li>
-    </ul>
-    <div class="team-sub"><h3>L’équipe des <em>filles</em></h3><a class="textlink" href="#planning" data-filtre="femmes">Voir le créneau féminin ↓</a></div>
+    <div class="team-cat" id="professeurs" role="group" aria-labelledby="profTitle">
+      <div class="team-sub first"><h3 id="profTitle">Nos <em>professeurs</em></h3></div>
+      <ul class="team-grid profs" aria-label="Nos professeurs">
+        <li><figure><img src="media/equipe/mehdi.webp" alt="Mehdi, professeur de la Z-Team" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur de la Z-Team</small><b>Mehdi</b></li>
+        <li><figure><img src="media/equipe/basil.webp" alt="Basil, professeur de la Z-Team" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur de la Z-Team</small><b>Basil</b></li>
+        <li><figure><img src="media/equipe/ilyes.webp" alt="Ilyes, professeur de la Z-Team" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur de la Z-Team</small><b>Ilyes</b></li>
+        <li><figure><img src="media/equipe/momen.webp" alt="Momen, professeur de la Z-Team" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur de la Z-Team</small><b>Momen</b></li>
+        <li><figure><img src="media/equipe/hadi.webp" alt="Hadi, professeur de la Z-Team" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur de la Z-Team</small><b>Hadi</b></li>
+        <li><figure><img src="media/equipe/laurie.webp" alt="Laurie, professeure de la Z-Team, ceinture noire, sourit en kimono noir au bord du tatami" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeure de la Z-Team</small><b>Laurie</b></li>
+      </ul>
+    </div>
+    <div class="team-cat" id="champions" role="group" aria-labelledby="champTitle">
+      <div class="team-sub"><h3 id="champTitle">Nos <em>champions</em></h3></div>
+      <ul class="team-grid stars" aria-label="Nos champions">
+        <li><figure><img src="media/equipe/seif.webp" alt="Seif, champion du monde de jiu-jitsu, médaille au cou et bouquet à la main" width="720" height="900" loading="lazy" decoding="async"></figure><small>Champion du monde</small><b>Seif</b></li>
+        <li><figure><img src="media/equipe/camille.webp" alt="Camille, championne, montrant sa médaille d’or" width="720" height="900" loading="lazy" decoding="async"></figure><small>Championne</small><b>Camille</b><p>Titrée sur plusieurs fédérations.</p></li>
+      </ul>
+    </div>
+    <div class="team-cat" id="filles" role="group" aria-labelledby="fillesTitle">
+    <div class="team-sub"><h3 id="fillesTitle">L’équipe des <em>filles</em></h3><a class="textlink" href="#planning" data-filtre="femmes">Voir le créneau féminin ↓</a></div>
+    <p class="team-role">Laurie · Professeure du cours des filles</p>
     <figure class="team-wide"><img src="media/equipe/filles.webp" alt="Photo de groupe de l’équipe féminine de la ZTEAM, en kimono sur le tatami" width="1600" height="1437" loading="lazy" decoding="async"><figcaption>L’équipe féminine · ZTEAM</figcaption></figure>
     <p class="team-note">Le cours des filles est animé par <strong>Laurie</strong>, ceinture noire, chaque dimanche de 17:00 à 18:30.</p>
     <ul class="team-laurie" aria-label="Laurie, professeure du cours des filles">
@@ -781,6 +795,7 @@ html.menu-open .mbar{transform:translateY(110%)}
       <li><figure><img src="media/equipe/laurie-competition-3.webp" alt="Portrait de profil de Laurie en kimono blanc, la natte tressée, lors d’un open" width="720" height="900" loading="lazy" decoding="async"></figure></li>
       <li><figure><img src="media/equipe/laurie-entrainement.webp" alt="Laurie, attentive, à quatre pattes sur le tatami pendant un entraînement" width="720" height="900" loading="lazy" decoding="async"></figure></li>
     </ul>
+    </div>
   </div>
 </section>
 
@@ -884,7 +899,7 @@ html.menu-open .mbar{transform:translateY(110%)}
       <details><summary>Comment préparer ma première séance ?</summary><p>Envoyez un message en précisant votre expérience et la discipline souhaitée. L’équipe vous indiquera le créneau et l’équipement nécessaire. Aucune réservation ne se fait sur ce site.</p></details>
     </div>
     <nav class="sitemap" aria-label="Plan du site">
-      <div><p class="label">Le club</p><a href="#club">Le club</a><a href="#proteam">Pro team</a><a href="#tatami">Le tatami</a><a href="#galerie">Galerie</a></div>
+      <div><p class="label">Le club</p><a href="#club">Le club</a><a href="#professeurs">Professeurs</a><a href="#proteam">Pro team</a><a href="#tatami">Le tatami</a><a href="#galerie">Galerie</a></div>
       <div><p class="label">S’entraîner</p><a href="#disciplines">Disciplines</a><a href="#planning">Planning</a><a href="#tarifs">Tarifs</a><a href="#premiere">Première séance</a><a href="#faq">Questions</a></div>
       <div><p class="label">Nous trouver</p><a href="https://maps.app.goo.gl/yin25PdWNdTi6LxL8" target="_blank" rel="noreferrer">Itinéraire ↗</a><a href="mailto:zteam.boulogne@gmail.com">E-mail</a><a href="https://www.instagram.com/zteambjj/" target="_blank" rel="noreferrer">@zteambjj ↗</a><a href="#accueil">Haut de page ↑</a></div>
     </nav>
