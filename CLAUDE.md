@@ -5,10 +5,11 @@ Domaine : zteambjj.com. Instagram : @zteambjj. Adhésions : HelloAsso.
 
 ## Organisation des agents
 
-Trois superviseurs, lancés par une commande (ou par l'autopilote planifié, `scripts/autopilote.sh`) :
-- `/ameliorer-site` : le **chef de projet** (contenu, photos, vidéo, design).
-- `/publier-site` : le **superviseur de publication** (tests, sécurité, contrôle, pull request).
+Quatre superviseurs, lancés par une commande (ou par l'autopilote planifié, `scripts/autopilote.sh`, dans cet ordre) :
 - `/pipeline` : le **superviseur CI/CD** (état de la chaîne GitHub, corrections, déploiement, incidents).
+- `/ameliorer-site` : le **chef de projet** (contenu, photos, vidéo, design).
+- `/publier-site` : le **superviseur de publication** (tests, sécurité, contrôle, pull request **sans** fusion automatique).
+- `/verifier-pr` : le **superviseur de revue** (relecture indépendante de chaque PR d'agent ; seul à activer la fusion automatique).
 
 Ils délèguent aux sous-agents de `.claude/agents/` :
 
@@ -25,13 +26,19 @@ Ils délèguent aux sous-agents de `.claude/agents/` :
 | `github` | Push, pull requests, CHANGELOG, tags et releases GitHub |
 | `cicd` | Workflows GitHub Actions : intégration continue, livraison, surveillance, CodeQL, Dependabot ; corrige les échecs |
 | `deploiement` | Suivi du déploiement GitHub Pages après approbation d'Hadi, vérification en ligne, retour arrière |
+| `revue-pr` | Relecture indépendante d'une PR (diff, CI, tests, secrets, CSP, droit à l'image, règles) : OK, corrigée ou bloquée |
+| `cles` | Clés GitHub des agents (GitHub App, ancien jeton) : contrôle quotidien, alertes, sans jamais révéler un secret |
 
 ## Règles absolues
 
 1. **Livraison continue encadrée** (choix d'Hadi, 3 déc. 2026 : chaîne autonome).
    Tout le travail se fait sur une branche (`agents/AAAA-MM-JJ`, `ci/…`), jamais directement sur `main` (protégée).
    Une PR n'est fusionnée qu'en **fusion automatique** (`gh pr merge --auto --squash`), donc seulement quand les
-   contrôles requis `tests` et `securite` sont verts, et après le verdict « Prêt » de `controle-qualite`.
+   contrôles requis `tests` et `securite` sont verts, après le verdict « Prêt » de `controle-qualite`, **et seulement
+   si la revue `/verifier-pr` (agent `revue-pr`) l'a activée** : aucun autre agent n'active la fusion (choix d'Hadi, 5 déc. 2026).
+   PR qu'un agent ne sait pas corriger, ou dangereuse : **bloquée** (fusion désactivée, label `bloquee`, issue
+   « Anomalie PR #N » assignée à Hadi, notification sur le PC) ; le site en ligne ne change pas.
+   Un agent automatique ne modifie jamais seul `.github/`, `scripts/`, `.claude/`, `CLAUDE.md` : la revue bloque, Hadi relit.
    La fusion déclenche `cd.yml` : release, mise en ligne, vérification, retour arrière automatique si besoin.
    Interrupteur d'Hadi : variable `DEPLOIEMENT_AUTO=false` ; s'il est posé, aucun déploiement automatique.
 2. **Budget Runway** : 150 crédits maximum par exécution, sauf accord écrit d'Hadi dans `BRIEF.md`.
@@ -46,6 +53,9 @@ Ils délèguent aux sous-agents de `.claude/agents/` :
    Toute information manquante est listée dans le rapport, jamais devinée.
 7. **Tests verts avant toute pull request ou release** : `node tests/run.mjs`. On corrige le site, pas le test.
 8. **Aucun secret** dans le dépôt, jamais de `git push --force`, jamais de suppression distante sans accord écrit.
+   Les agents utilisent la **GitHub App « ZTEAM agents »** (jetons d'1 h régénérés par `scripts/jeton-app.sh`, dépôt Zteam
+   seulement, sans droit sur les workflows), jamais le compte de Hadi. Clé privée dans `~/.config/zteam/app/`, hors du dépôt ;
+   aucun jeton ni clé n'est affiché, journalisé ou écrit dans une issue.
 9. **Fluidité d'abord** : 60 images/s au défilement sur mobile moyen de gamme, LCP < 2,5 s,
    respect de `prefers-reduced-motion`.
 
@@ -61,7 +71,9 @@ Ils délèguent aux sous-agents de `.claude/agents/` :
   `codeql.yml`, `dependabot-fusion.yml`, `sauvegarde.yml` (chaque lundi, bundle + issues/PR en artefact 90 jours).
 - `scripts/` : `release.sh` (versions « ceintures », point de retour = version servie), `construire.sh`,
   `preparer-version.sh` (archive vérifiée de la release, sinon reconstruction), `attendre-artefact.sh` (avant deploy-pages), `verifier-en-ligne.sh`,
-  `autopilote.sh` (cycle planifié), `sauvegarde.sh` (sauvegarde locale, minuteur `scripts/systemd/zteam-sauvegarde.timer`).
+  `autopilote.sh` (cycle planifié), `sauvegarde.sh` (sauvegarde locale, minuteur `scripts/systemd/zteam-sauvegarde.timer`),
+  `creer-app-github.sh` (création de la GitHub App des agents, une fois, par Hadi), `jeton-app.sh` (jeton d'1 h de l'App),
+  `verifier-cles.sh` (contrôle quotidien des clés, minuteur `scripts/systemd/zteam-cles.timer`).
 - `tests/chaine.sh` : simulation locale du retour arrière et du choix du point de retour (`bash tests/chaine.sh`).
 - Retour arrière : vers la version **servie avant** le déploiement (pas forcément le tag précédent), vérifié après coup.
   Exercice sans effet en ligne : `gh workflow run cd.yml -f exercice=true` (exécution rouge par construction, `retour-arriere` vert).

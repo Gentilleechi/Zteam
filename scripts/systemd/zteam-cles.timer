@@ -1,0 +1,10 @@
+[Unit]
+Description=Contrôle des clés GitHub des agents ZTEAM chaque jour à 9 h 17 (rattrapé à l'allumage si le PC était éteint)
+
+[Timer]
+OnCalendar=*-*-* 09:17
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

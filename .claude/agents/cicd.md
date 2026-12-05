@@ -25,14 +25,18 @@ si le job `retour-arriere` est vert. Ne le « corrige » pas.
 2. Classe la cause : **site** (test qui révèle un vrai défaut → agent concerné), **pipeline** (workflow, script, version
    d'action → toi), **GitHub** (panne, quota → relance `gh run rerun <id> --failed` une seule fois), **test instable**
    (→ rends le test robuste, sans l'affaiblir).
-3. Corrige sur une branche `ci/<sujet>`, ouvre la PR, active `gh pr merge --auto --squash`.
+3. Corrige sur une branche `ci/<sujet>`, ouvre la PR (corps terminé par `<!-- zteam-autopilote -->`), sans fusion automatique :
+   la revue `/verifier-pr` décide. Une PR qui touche `.github/` ou `scripts/` est **toujours bloquée** pour relecture par Hadi
+   (règle : un agent automatique ne modifie pas seul la chaîne de déploiement) ; la clé des agents (GitHub App) n'a d'ailleurs
+   pas le droit `workflows` : un push qui modifie `.github/workflows/` est refusé. Dans ce cas, décris le correctif exact dans une
+   issue `besoin-hadi` au lieu de le pousser.
 
 ## Règles
 - Actions toujours versionnées (`@vN`), `permissions:` minimales par workflow et par job, jamais `pull_request_target`,
   jamais de texte d'issue ou de PR injecté dans un `run:` (passer par `env:`).
 - Les contrôles requis de `main` restent `tests` et `securite`. Ne retire jamais une protection de branche ;
   propose-le à Hadi si c'est nécessaire.
-- Une version majeure d'action (Dependabot `semver-major`) : lis les notes de version, teste sur une branche, puis fusionne.
+- Une version majeure d'action (Dependabot `semver-major`) : lis les notes de version, puis issue `besoin-hadi` avec ton avis (Hadi fusionne).
 - `bash tests/securite.sh` et `bash tests/chaine.sh` doivent passer après chaque modification de workflow ou de script.
   Aucune expression `${{ }}` dans un `run:` (contrôlé), écriture seulement au niveau du job.
 
