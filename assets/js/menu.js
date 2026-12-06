@@ -12,7 +12,22 @@
   };
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   panel.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) set(false); });
+  addEventListener('keydown', e => {
+    if (!panel.classList.contains('open')) return;
+    if (e.key === 'Escape') return set(false);
+    if (e.key !== 'Tab') return;
+    // Le focus reste dans le bouton et le panneau tant que le menu est ouvert
+    const f = [btn, ...panel.querySelectorAll('a,button')], i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  });
+  // Passage en largeur bureau menu ouvert : on ferme et on libère le défilement
+  matchMedia('(min-width: 1024px)').addEventListener('change', m => {
+    if (m.matches && panel.classList.contains('open')) {
+      btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menu';
+      panel.classList.remove('open'); document.body.style.overflow = '';
+    }
+  });
   // lien de la page courante
   const here = location.pathname.replace(/index\.html$/, '');
   for (const a of document.querySelectorAll('.nav a, .menu-panel a')) {

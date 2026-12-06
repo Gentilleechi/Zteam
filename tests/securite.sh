@@ -52,6 +52,7 @@ if SORTIE="$tmp" bash scripts/construire.sh controle >/dev/null 2>"$tmp.err"; th
     csp=$(grep -o 'http-equiv="Content-Security-Policy" content="[^"]*"' "$page" || true)
     ss=$(sed -n 's/.*[ "]\(script-src [^;"]*\).*/\1/p' <<< "$csp")
     [ -n "$csp" ] && ok "CSP présente : ${page#$tmp/}" || bad "CSP absente : ${page#$tmp/}"
+    [ -n "$ss" ] || bad "script-src absent de la CSP : ${page#$tmp/}"
     grep -qE "unsafe-inline|unsafe-eval" <<< "$ss" && bad "script-src contient unsafe-inline ou unsafe-eval" || { [ -n "$ss" ] && ok "script-src sans unsafe-inline ni unsafe-eval : ${page#$tmp/}"; }
     manque=0
     while IFS= read -r h; do grep -qF "'$h'" <<< "$ss" || { bad "Empreinte absente de la CSP : $h"; manque=1; }; done < <(

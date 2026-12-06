@@ -10,6 +10,7 @@
   --paper-dim:#bdb8b1;      /* gris chaud, contraste AA sur --ink */
   --paper-mute:#8f8a83;     /* textes secondaires, ≥ 4.5:1 sur --ink */
   --accent:#e0293a;         /* rouge ZTEAM, plus net */
+  --accent-text:#ec4a58; /* rouge des petits textes : contraste ≥ 4,5:1 sur fond sombre */
   --accent-deep:#a3121f;
   --silver:#c9c6c1;
   --line:rgba(243,241,238,.14);

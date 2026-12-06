@@ -89,3 +89,4 @@ html:not(.js) .reveal,html:not(.js) .reveal-mask{opacity:1;transform:none;clip-p
 .back:hover{color:var(--paper)}
 .todo{background:rgba(224,41,58,.12);border-bottom:1px dashed var(--accent);color:var(--paper)}
 @media (max-width:479px){.brand small{display:none}}
+picture{display:contents}

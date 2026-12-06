@@ -67,6 +67,7 @@
   <section class="hero" id="accueil" aria-labelledby="heroTitre">
     <video class="hero-video" data-src="video/jiujitsu.mp4" data-src-mobile="video/jiujitsu-mobile.mp4" poster="video/poster.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
     <div class="hero-veil" aria-hidden="true"></div>
+    <button class="hero-pause" type="button" aria-pressed="false" aria-label="Mettre la vidéo de fond en pause" hidden>Pause</button>
     <div class="wrap hero-in">
       <p class="kicker hero-k">ZTEAM · Boulogne-Billancourt · depuis 2002</p>
       <h1 id="heroTitre">La technique<br>avant la <em>force.</em></h1>
@@ -96,12 +97,12 @@
 
   <section class="section histoire" id="histoire" aria-labelledby="histTitre">
     <div class="wrap histoire-grid">
-      <figure class="histoire-ph reveal-mask"><img src="media/zteam-5.webp" alt="Un professeur de la ZTEAM montre un geste à un élève sur le tatami" width="1600" height="2400" loading="lazy" decoding="async"></figure>
+      <figure class="histoire-ph reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/zteam-5-480.avif 480w, assets/img/opt/zteam-5-960.avif 960w, assets/img/opt/zteam-5-1267.avif 1267w" sizes="(min-width:900px) 45vw, 100vw"><img srcset="assets/img/opt/zteam-5-480.webp 480w, assets/img/opt/zteam-5-960.webp 960w, assets/img/opt/zteam-5-1267.webp 1267w" sizes="(min-width:900px) 45vw, 100vw" src="media/zteam-5.webp" alt="Un professeur de la ZTEAM montre un geste à un élève sur le tatami" width="1600" height="2400" loading="lazy" decoding="async"></picture></figure>
       <div class="histoire-txt">
         <p class="kicker reveal">Notre histoire</p>
-        <h2 class="reveal">Plus de vingt ans de <em>tatami.</em></h2>
-        <p class="lead reveal">Le club est né en 2002, autour du grappling, avec Flavio Peroba. Il est ensuite passé au jiu-jitsu brésilien avec Hakim, puis Zakaria Arabe l’a mené pendant de longues années.</p>
-        <p class="reveal">Une cinquantaine de ceintures noires ont commencé chez nous en ceinture de couleur. Plusieurs ont ensuite ouvert leur propre club. Aujourd’hui, la ZTEAM est affiliée à la GF Team et menée par ses professeurs ceintures noires.</p>
+        <h2 id="histTitre" class="reveal">Plus de vingt ans de <em>tatami.</em></h2>
+        <p class="lead reveal">Le club est né en 2002, autour du grappling, avec Flavio Peroba. Il est ensuite passé au jiu-jitsu brésilien avec Hakim, puis Zakaria Arabe <span class="todo">[À VÉRIFIER : orthographe]</span> l’a mené pendant de longues années.</p>
+        <p class="reveal">Une cinquantaine de ceintures noires ont commencé chez nous en ceinture de couleur. Plusieurs ont ensuite ouvert leur propre club. Aujourd’hui, la ZTEAM est affiliée à la GF Team et menée par son équipe de professeurs.</p>
         <dl class="histoire-chiffres reveal">
           <div><dt>Depuis</dt><dd>2002</dd></div>
           <div><dt>Ceintures noires formées</dt><dd>≈ 50</dd></div>
@@ -130,6 +131,7 @@
       <noscript><p class="lead">Le planning s’affiche avec JavaScript. Il est aussi publié sur Instagram : <a href="https://www.instagram.com/zteambjj/" target="_blank" rel="noreferrer">@zteambjj</a>.</p></noscript>
       <div class="pl-note">
         <span>Libre encadré : entraînement libre, en Gi ou No-Gi, sous l’œil d’un encadrant.</span>
+        <span>Dojo de Paris (Porte de Châtillon) : accès du lundi au jeudi avec l’adhésion ZTEAM <span class="todo">[À COMPLÉTER : horaires]</span></span>
         <span>Les cours : <a href="club/#cours">Gi, No-Gi, Kidz, Girlz et Z Pro Team</a></span>
       </div>
     </div>
@@ -142,12 +144,12 @@
         <h2 id="profTitre">Ceux qui vous <em>transmettent.</em></h2>
       </div>
       <ul class="profs-grid">
-        <li class="reveal"><a href="professeurs/#hadi"><figure class="reveal-mask"><img src="media/equipe/hadi.webp" alt="Hadi, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><b>Hadi</b><small>Ceinture noire</small></a></li>
-        <li class="reveal" data-delay="60"><a href="professeurs/#momen"><figure class="reveal-mask"><img src="media/equipe/momen.webp" alt="Momen, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><b>Momen</b><small>Ceinture noire</small></a></li>
-        <li class="reveal" data-delay="120"><a href="professeurs/#ilyes"><figure class="reveal-mask"><img src="media/equipe/ilyes.webp" alt="Ilyes, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><b>Ilyes</b><small>Ceinture noire</small></a></li>
-        <li class="reveal" data-delay="180"><a href="professeurs/#mehdi"><figure class="reveal-mask"><img src="media/equipe/mehdi.webp" alt="Mehdi, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><b>Mehdi</b><small>Ceinture noire</small></a></li>
-        <li class="reveal" data-delay="240"><a href="professeurs/#laurie"><figure class="reveal-mask"><img src="media/equipe/laurie.webp" alt="Laurie, professeure du cours féminin de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><b>Laurie</b><small>Ceinture noire · cours féminin</small></a></li>
-        <li class="reveal" data-delay="300"><a href="professeurs/#basil"><figure class="reveal-mask"><img src="media/equipe/basil.webp" alt="Basil, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></figure><b>Basil</b><small>Équipe de France</small></a></li>
+        <li class="reveal"><a href="professeurs/#hadi"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/hadi-480.avif 480w, assets/img/opt/hadi-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/hadi-480.webp 480w, assets/img/opt/hadi-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/hadi.webp" alt="Hadi, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Hadi</b><small>Ceinture noire</small></a></li>
+        <li class="reveal" data-delay="60"><a href="professeurs/#momen"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/momen-480.avif 480w, assets/img/opt/momen-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/momen-480.webp 480w, assets/img/opt/momen-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/momen.webp" alt="Momen, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Momen</b><small>Ceinture noire</small></a></li>
+        <li class="reveal" data-delay="120"><a href="professeurs/#ilyes"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/ilyes-480.avif 480w, assets/img/opt/ilyes-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/ilyes-480.webp 480w, assets/img/opt/ilyes-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/ilyes.webp" alt="Ilyes, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Ilyes</b><small>Ceinture noire</small></a></li>
+        <li class="reveal" data-delay="180"><a href="professeurs/#mehdi"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/mehdi-480.avif 480w, assets/img/opt/mehdi-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/mehdi-480.webp 480w, assets/img/opt/mehdi-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/mehdi.webp" alt="Mehdi, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Mehdi</b><small>Ceinture noire</small></a></li>
+        <li class="reveal" data-delay="240"><a href="professeurs/#laurie"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/laurie-480.avif 480w, assets/img/opt/laurie-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/laurie-480.webp 480w, assets/img/opt/laurie-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/laurie.webp" alt="Laurie, professeure du cours féminin de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Laurie</b><small>Ceinture noire · cours féminin</small></a></li>
+        <li class="reveal" data-delay="300"><a href="professeurs/#basil"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/basil-480.avif 480w, assets/img/opt/basil-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/basil-480.webp 480w, assets/img/opt/basil-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/basil.webp" alt="Basil, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Basil</b><small>Équipe de France</small></a></li>
       </ul>
       <a class="textlink" href="professeurs/">Parcours et grades des professeurs <span aria-hidden="true">→</span></a>
     </div>
@@ -160,8 +162,8 @@
         <h2 id="champTitre">Nos couleurs, sur les tatamis du <em>monde.</em></h2>
       </div>
       <ul class="champs-grid">
-        <li class="reveal"><a href="champions/#seif"><figure class="reveal-mask"><img src="media/equipe/seif.webp" alt="Seif-Eddine Houmine, médaille au cou" width="720" height="900" loading="lazy" decoding="async"></figure><div><b>Seif-Eddine Houmine</b><small>Double champion du monde, ceinture noire adulte</small></div></a></li>
-        <li class="reveal" data-delay="100"><a href="champions/#camille"><figure class="reveal-mask"><img src="media/equipe/camille.webp" alt="Camille Mai-Tam Coué, médaille d’or à la main" width="720" height="900" loading="lazy" decoding="async"></figure><div><b>Camille Mai-Tam Coué</b><small>Championne Open Class IBJJF Paris Fall 2026 · Équipe de France</small></div></a></li>
+        <li class="reveal"><a href="champions/#seif"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/seif-480.avif 480w, assets/img/opt/seif-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/seif-480.webp 480w, assets/img/opt/seif-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/seif.webp" alt="Seif-Eddine Houmine, médaille au cou" width="720" height="900" loading="lazy" decoding="async"></picture></figure><div><b>Seif-Eddine Houmine</b><small>Double champion du monde, ceinture noire adulte</small></div></a></li>
+        <li class="reveal" data-delay="100"><a href="champions/#camille"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/camille-480.avif 480w, assets/img/opt/camille-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/camille-480.webp 480w, assets/img/opt/camille-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/camille.webp" alt="Camille Mai-Tam Coué, médaille d’or à la main" width="720" height="900" loading="lazy" decoding="async"></picture></figure><div><b>Camille Mai-Tam Coué</b><small>Championne Open Class IBJJF Paris Fall 2026 · Équipe de France</small></div></a></li>
       </ul>
       <a class="textlink" href="champions/">Tous les palmarès <span aria-hidden="true">→</span></a>
     </div>
@@ -172,10 +174,10 @@
       <div>
         <p class="kicker">Tarifs et inscription · 2026–2027</p>
         <h2 id="tarTitre">À partir de <em>30&nbsp;€</em> la semaine.</h2>
-        <p class="lead">Formules sans engagement d’une semaine à un semestre, cotisations annuelles pour les adultes, étudiants, enfants et féminines. Le paiement se fait en ligne sur HelloAsso.</p>
+        <p class="lead">Formules sans engagement d’une semaine à un semestre, Les cotisations annuelles (adultes, étudiants, enfants, féminines) ouvrent bientôt. Les formules courtes se paient dès maintenant en ligne sur HelloAsso.</p>
       </div>
       <div class="tarifs-cta">
-        <a class="btn" href="https://www.helloasso.com/associations/a-m-j-boulogne-billancourt/adhesions/z-team-boulogne-adhesion-saison-2026-2027-2" target="_blank" rel="noopener">Payer sur HelloAsso <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.helloasso.com/associations/a-m-j-boulogne-billancourt/adhesions/z-team-boulogne-adhesion-saison-2026-2027-2" target="_blank" rel="noopener">Payer une formule sur HelloAsso <span aria-hidden="true">↗</span></a>
         <a class="btn ghost" href="tarifs/">Toutes les formules</a>
       </div>
     </div>

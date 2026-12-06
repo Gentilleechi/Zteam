@@ -1,5 +1,5 @@
 /* Accueil (lot Claude) */
-.accueil .site-header{position:fixed;inset:0 0 auto;background:linear-gradient(to bottom,rgba(8,8,10,.85),rgba(8,8,10,0));border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;transition:background .3s}
+.accueil .site-header{position:fixed;inset:0 0 auto;background:linear-gradient(to bottom,rgba(8,8,10,.85),rgba(8,8,10,0));border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .accueil.scrolled .site-header{background:rgba(8,8,10,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--line)}
 
 /* 1. Héros */
@@ -86,7 +86,7 @@
 @media (min-width:1200px){.profs-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .profs-grid a,.champs-grid a{display:grid;gap:6px;text-decoration:none}
 .profs-grid figure,.champs-grid figure{margin:0 0 8px;aspect-ratio:4/5;overflow:hidden;background:var(--ink-2)}
-.profs-grid img,.champs-grid img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .5s,transform .8s var(--ease-out)}
+.profs-grid img,.champs-grid img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .8s var(--ease-out)}
 .profs-grid a:hover img,.champs-grid a:hover img{filter:none}
 .profs-grid b{font:400 var(--t-lg)/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase}
 .profs-grid small,.champs-grid small{color:var(--paper-dim);font-size:var(--t-sm)}
@@ -113,3 +113,16 @@
   .ss b{font-size:var(--t-sm)}
   .ss .age{font-size:var(--t-xs)}
 }
+
+/* Filtres du planning : un créneau ou un jour masqué reste masqué, quelle que soit la largeur */
+.ss[hidden],.day[hidden]{display:none !important}
+
+/* En-tête opaque au défilement : fond porté par un calque animé en opacité seulement */
+.accueil .site-header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(8,8,10,.92);opacity:0;transition:opacity .3s}
+.accueil.scrolled .site-header::before{opacity:1}
+.accueil.scrolled .site-header{background:transparent}
+/* Contraste AA des petits libellés rouges sur fond sombre (5,2:1) */
+.day h3 small{color:var(--accent-text)}
+/* Bouton pause de la vidéo du héros */
+.hero-pause{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:3;min-height:44px;padding:0 14px;background:rgba(8,8,10,.6);color:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius);font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.hero-pause:hover{background:rgba(8,8,10,.85)}
