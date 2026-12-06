@@ -44,6 +44,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # tags nécessaires pour simuler un retour arrière par reconstruction
+      - name: Aucune mention provisoire sur le site (À COMPLÉTER, À VÉRIFIER…)
+        run: bash tests/mentions.sh
       - name: Contrôles de sécurité (secrets, workflows, liens)
         run: bash tests/securite.sh
       - name: Simulation de la chaîne (point de retour, version cassée détectée, retour arrière)
