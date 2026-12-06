@@ -211,3 +211,4 @@ body.accueil{background:transparent}
 .hero-bas{position:relative}
 .hero-bas::before{content:"";position:absolute;inset:-24px -40px;z-index:-1;background:radial-gradient(closest-side,rgba(8,8,10,.62),rgba(8,8,10,0));pointer-events:none}
 .hero-k{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.7)}
+.hero{overflow-x:clip}
