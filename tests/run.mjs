@@ -5,7 +5,7 @@
 import { spawn, execSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
-import { readFileSync, existsSync, mkdirSync, writeFileSync, statSync, rmSync, mkdtempSync } from 'node:fs';
+import { readFileSync, existsSync, mkdirSync, writeFileSync, statSync, rmSync, mkdtempSync, readdirSync, lstatSync } from 'node:fs';
 import { join, extname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -16,6 +16,32 @@ const EXTERNES = args.has('--liens-externes');
 const results = [];
 const ok = (name, pass, detail = '') => { results.push({ name, pass, detail }); console.log(`${pass ? 'OK   ' : 'ÉCHEC'} ${name}${detail ? ' — ' + detail : ''}`); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ---------- 0. Fichiers temporaires : toujours supprimés (succès, échec, erreur, Ctrl-C, arrêt par un agent) ----------
+const TEMP = [];      // dossiers créés par ce test dans /tmp
+let chrome = null;    // Chrome lancé par ce test (groupe de processus à part, pour tout arrêter d'un coup)
+const chromeVivant = () => chrome && chrome.exitCode === null && chrome.signalCode === null;
+function tuerChrome(sig) { if (!chromeVivant()) return; try { process.kill(-chrome.pid, sig); } catch { try { chrome.kill(sig); } catch {} } }
+function nettoyer() {
+  tuerChrome('SIGKILL');
+  for (const d of TEMP.splice(0)) { try { rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {} }
+}
+process.on('exit', nettoyer);
+for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(s === 'SIGINT' ? 130 : 143));
+process.on('uncaughtException', e => { console.error('ERREUR inattendue :', e); process.exit(1); });
+process.on('unhandledRejection', e => { console.error('ERREUR inattendue :', e); process.exit(1); });
+// Restes d'anciens lancements (avant ce correctif, ou après un arrêt brutal du PC) : profils Chrome de test
+// et constructions de test de plus de 2 h. Jamais rien d'autre.
+for (const n of (() => { try { return readdirSync(tmpdir()); } catch { return []; } })()) {
+  const p = join(tmpdir(), n);
+  try {
+    const st = lstatSync(p);
+    if (!st.isDirectory() || st.uid !== process.getuid?.() || Date.now() - st.mtimeMs < 2 * 3600e3) continue;
+    const profilChrome = /^(zteam-(test|cap)-|zc-|ztc|ztq)/.test(n) && existsSync(join(p, 'Local State'));
+    const constructionTest = /^zteam-site-/.test(n) && existsSync(join(p, 'version.txt')) && readFileSync(join(p, 'version.txt'), 'utf8').trim() === 'test';
+    if (profilChrome || constructionTest) rmSync(p, { recursive: true, force: true });
+  } catch {}
+}
 
 // ---------- 1. Tests statiques ----------
 const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
@@ -82,7 +108,7 @@ if (EXTERNES) {
 
 // ---------- 1 bis. Politique de contenu (CSP) sur la version PUBLIÉE ----------
 // On construit le site exactement comme la mise en ligne (scripts/construire.sh) et on teste cette sortie.
-const BUILD = mkdtempSync(join(tmpdir(), 'zteam-site-'));
+const BUILD = mkdtempSync(join(tmpdir(), 'zteam-site-')); TEMP.push(BUILD);
 let buildOk = true;
 try { execSync('bash scripts/construire.sh test', { cwd: ROOT, env: { ...process.env, SORTIE: BUILD }, stdio: 'pipe' }); } catch (e) { buildOk = false; ok('Construction du site (scripts/construire.sh)', false, String(e.stderr || e.message).trim().slice(0, 300)); }
 const pub = buildOk ? readFileSync(join(BUILD, 'index.html'), 'utf8') : '';
@@ -116,11 +142,11 @@ const BASE = `http://127.0.0.1:${server.address().port}/`;
 
 // ---------- 3. Tests dans Chrome ----------
 const CHROME = process.env.CHROME_BIN || ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'].find(b => { try { execSync(`command -v ${b}`, { stdio: 'ignore' }); return true; } catch { return false; } });
-const port = 9400 + Math.floor(Math.random() * 400), prof = join(tmpdir(), 'zteam-test-' + port);
-const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, '--autoplay-policy=no-user-gesture-required', '--no-first-run', '--no-sandbox', `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
+const port = 9400 + Math.floor(Math.random() * 400), prof = mkdtempSync(join(tmpdir(), `zteam-test-${port}-`)); TEMP.push(prof);
+chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, '--autoplay-policy=no-user-gesture-required', '--no-first-run', '--no-sandbox', `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore', detached: true });
 // jusqu'à 60 s : Chrome démarre lentement sur les machines de CI
 let ws; for (let i = 0; i < 240 && !ws; i++) { try { const t = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x => x.type === 'page'); ws = new WebSocket(t.webSocketDebuggerUrl); } catch { await sleep(250); } }
-if (!ws) { ok('Lancement de Chrome', false, 'Chrome introuvable (variable CHROME_BIN ?)'); finish(); }
+if (!ws) { ok('Lancement de Chrome', false, 'Chrome introuvable (variable CHROME_BIN ?)'); await finish(); }
 await new Promise(r => ws.onopen = r);
 let id = 0; const pend = new Map(); let errors = [];
 ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); }
@@ -271,13 +297,16 @@ await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-m
 await send('Page.navigate', { url: BASE }); await sleep(2500);
 ok('Mouvement réduit : image fixe, aucune vidéo', await ev(`document.querySelector('.samurai-stage').classList.contains('is-static') && !document.querySelector('.samurai-video')`) === true);
 
-ws.close(); chrome.kill(); try { rmSync(prof, { recursive: true, force: true }); rmSync(BUILD, { recursive: true, force: true }); } catch {}
-finish();
+ws.close();
+await finish();
 
-function finish() {
+async function finish() {
   server.close();
   const fails = results.filter(r => !r.pass);
   console.log(`\n${results.length - fails.length}/${results.length} tests réussis.`);
   writeFileSync(join(ROOT, 'rapports/derniers-tests.json'), JSON.stringify({ date: new Date().toISOString(), results }, null, 2));
+  // Chrome d'abord (fermeture propre, 3 s max), puis suppression des dossiers temporaires
+  if (chromeVivant()) { const fin = new Promise(r => chrome.once('exit', r)); tuerChrome('SIGTERM'); await Promise.race([fin, sleep(3000)]); }
+  nettoyer();
   process.exit(fails.length ? 1 : 0);
 }

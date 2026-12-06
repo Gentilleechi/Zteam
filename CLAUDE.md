@@ -73,7 +73,11 @@ Le contexte produit (public, but n°1 = séance d'essai) est dans `PRODUCT.md`. 
 - `prompts/runway-samurai.md` : le script vidéo de référence.
 - `js/samurai-scroll.js`, `css/samurai-scroll.css` : la boucle samouraï au défilement.
 - `rapports/` : un rapport par exécution, écrit par le chef de projet.
-- `tests/run.mjs` : les tests automatiques (Node 22 + Google Chrome, sans installation).
+- `tests/run.mjs` : les tests automatiques (Node 22 + Google Chrome, sans installation). Supprime toujours son profil Chrome
+  et sa construction dans `/tmp`, même en cas d'échec ou d'arrêt, et efface les restes de plus de 2 h des anciens lancements.
+  **Captures ponctuelles** : passe par `node tests/run.mjs --captures`. Si un script à part est vraiment nécessaire, crée le profil
+  Chrome avec `mktemp -d` / `mkdtempSync` et supprime-le à la fin, même en cas d'erreur (`trap ... EXIT` / `finally`).
+  Jamais de profil laissé dans `/tmp` (quota de 6 Go, il a déjà bloqué des installations).
 - `.github/workflows/` : `ci.yml` (tests + sécurité + simulation de la chaîne), `cd.yml` (release + GitHub Pages
   + vérification + archivage du site vérifié + retour arrière), `surveillance.yml` (chaque jour, clôt l'alerte une fois rétabli),
   `codeql.yml`, `dependabot-fusion.yml`, `sauvegarde.yml` (chaque lundi, bundle + issues/PR en artefact 90 jours),
