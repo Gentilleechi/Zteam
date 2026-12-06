@@ -5,7 +5,7 @@
 .frise{list-style:none;display:grid;border-left:1px solid var(--line-strong)}
 .frise li{position:relative;display:grid;gap:8px;padding:0 0 clamp(28px,4vw,44px) clamp(20px,3vw,36px)}
 .frise li::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;background:var(--accent);border-radius:50%}
-.frise .an{font:400 var(--t-lg)/1 var(--f-display);color:var(--accent);letter-spacing:.04em}
+.frise .an{font:400 var(--t-lg)/1 var(--f-display);color:var(--accent-text);letter-spacing:.04em}
 .frise h3{font-size:var(--t-lg);margin-bottom:8px}
 .frise p{color:var(--paper-dim);max-width:62ch}
 .gf{background:var(--ink-1)}
@@ -49,3 +49,4 @@
 .gal-insta{margin-top:24px}
 
 .cours-grid .tag{color:var(--accent-text)}
+.page-hero h1{font-size:min(var(--t-3xl),6rem)}

@@ -94,3 +94,7 @@ html:not(.js) .reveal,html:not(.js) .reveal-mask{opacity:1;transform:none;clip-p
 picture{display:contents}
 .lieu-liens{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin-top:var(--s-2)}
 .lieu-liens a{display:inline-flex;align-items:center;min-height:44px}
+/* Revue design V2 : marque plus lisible, gestes tactiles sans délai */
+.brand small{font-size:11px;letter-spacing:.16em}
+@media (min-width:1024px){.brand img{width:60px}.site-header .brand b{font-size:26px}}
+.btn,.chip{touch-action:manipulation}
