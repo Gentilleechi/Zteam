@@ -1,0 +1,352 @@
+/* Mise en page des fiches, du palmarès et des tarifs. */
+.detail-page {
+  padding-bottom: var(--s-8);
+}
+
+.detail-page .page-hero {
+  padding-block: clamp(var(--s-6), 5vw, var(--s-8)) var(--s-6);
+}
+
+.detail-page .page-hero h1 {
+  font-size: min(var(--t-3xl), 6rem);
+}
+
+.detail-block {
+  padding-top: clamp(var(--s-7), 5vw, var(--s-8));
+}
+
+.detail-block + .detail-block {
+  margin-top: clamp(var(--s-7), 5vw, var(--s-8));
+  border-top: 1px solid var(--line);
+}
+
+.detail-intro {
+  max-width: 66ch;
+  margin-top: var(--s-4);
+  color: var(--paper-dim);
+}
+
+.detail-roster {
+  margin-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+.detail-profile {
+  display: grid;
+  grid-template-areas: "titre" "portrait" "texte";
+  gap: var(--s-4);
+  padding-block: clamp(var(--s-5), 4.5vw, var(--s-8));
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-profile-heading {
+  grid-area: titre;
+  min-width: 0;
+}
+
+.detail-profile-heading p {
+  margin-top: var(--s-2);
+  color: var(--paper-dim);
+}
+
+.detail-profile-story {
+  grid-area: texte;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+  gap: var(--s-3);
+}
+
+.detail-profile-story p {
+  max-width: 68ch;
+}
+
+.detail-profile-story .todo {
+  justify-self: start;
+}
+
+.detail-portrait {
+  grid-area: portrait;
+  display: block;
+  width: min(100%, 360px);
+}
+
+.detail-portrait img,
+.detail-gallery img,
+.detail-team img {
+  width: 100%;
+  border-radius: var(--radius);
+  background: var(--ink-2);
+}
+
+.detail-page picture.reveal {
+  transition-duration: 280ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .detail-page picture.reveal:not(.is-in) {
+    transform: translateY(8px);
+  }
+
+  html:not(.js) .detail-page picture.reveal {
+    transform: none;
+  }
+}
+
+.detail-honours {
+  padding-left: 1.15em;
+  color: var(--paper-dim);
+}
+
+.detail-honours li + li {
+  margin-top: var(--s-1);
+}
+
+.detail-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--paper);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.detail-action:hover {
+  background: var(--ink-3);
+  border-color: var(--paper);
+}
+
+.detail-team {
+  max-width: 760px;
+  margin: var(--s-5) 0;
+}
+
+.detail-team figcaption {
+  margin-top: var(--s-2);
+  color: var(--paper-dim);
+  font-size: var(--t-sm);
+}
+
+.detail-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+  list-style: none;
+}
+
+.detail-gallery-photo,
+.detail-team-photo {
+  display: block;
+}
+
+.detail-champions {
+  padding-top: var(--s-5);
+}
+
+.detail-champion .detail-portrait {
+  width: min(100%, 440px);
+}
+
+.detail-results {
+  width: 100%;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.detail-results li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--s-3);
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-results time {
+  color: var(--silver);
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-jump,
+.detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.detail-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--t-sm);
+  font-weight: 700;
+}
+
+.detail-fee-group {
+  margin-top: var(--s-6);
+}
+
+.detail-fee-group + .detail-fee-group {
+  margin-top: var(--s-7);
+}
+
+.detail-fee-group .detail-intro {
+  margin-top: var(--s-2);
+}
+
+.detail-notice {
+  max-width: 66ch;
+  margin-top: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--ink-2);
+}
+
+.detail-fees {
+  max-width: 60rem;
+  margin-top: var(--s-3);
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.detail-fee {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 8rem);
+  gap: var(--s-2) var(--s-3);
+  align-items: center;
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-fee h4,
+.detail-steps h3 {
+  margin: 0;
+  color: var(--paper);
+  font: 700 var(--t-md)/1.4 var(--f-body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.detail-fee-name p,
+.detail-fee-amount {
+  color: var(--paper-dim);
+  font-size: var(--t-sm);
+}
+
+.detail-fee-amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-fee-amount strong {
+  color: var(--paper);
+  font-size: var(--t-lg);
+}
+
+.detail-fee .detail-action {
+  justify-self: start;
+  grid-column: 1 / -1;
+}
+
+.detail-payment-note {
+  max-width: 66ch;
+  margin-top: var(--s-5);
+  color: var(--paper-dim);
+  font-size: var(--t-sm);
+}
+
+.detail-steps {
+  display: grid;
+  gap: var(--s-4) var(--s-7);
+  margin-top: var(--s-5);
+  padding-left: 1.5em;
+}
+
+.detail-steps li::marker {
+  font-weight: 700;
+}
+
+.detail-steps p {
+  margin-top: var(--s-1);
+  color: var(--paper-dim);
+}
+
+.detail-links {
+  margin-top: var(--s-5);
+}
+
+.detail-faq {
+  max-width: 60rem;
+  margin-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+.detail-faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-faq summary {
+  min-height: 44px;
+  padding-block: var(--s-3);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.detail-faq details p {
+  max-width: 66ch;
+  padding: 0 0 var(--s-4) 1.2em;
+  color: var(--paper-dim);
+}
+
+@media (min-width: 46rem) {
+  .detail-profile {
+    grid-template-columns: min(34%, 260px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "portrait titre" "portrait texte";
+    column-gap: clamp(var(--s-6), 5vw, var(--s-8));
+    align-items: start;
+  }
+
+  .detail-champion {
+    grid-template-columns: min(38%, 450px) minmax(0, 1fr);
+  }
+
+  .detail-champion .detail-portrait {
+    width: 100%;
+  }
+
+  .detail-gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .detail-fee {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 8rem);
+    gap: var(--s-4);
+    min-height: 64px;
+  }
+
+  .detail-fee[data-en-vente="true"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 8rem) minmax(11rem, 22%);
+  }
+
+  .detail-fee .detail-action {
+    justify-self: end;
+    grid-column: auto;
+  }
+
+  .detail-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
