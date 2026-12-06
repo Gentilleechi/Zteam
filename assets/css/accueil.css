@@ -160,3 +160,7 @@ body.accueil{background:transparent}
   .profs-grid > li:first-child{grid-column:auto}
   .profs-grid > li:first-child figure{aspect-ratio:4/5}
 }
+/* Invitations à agir en fin de bloc (textes V2) */
+.liens{display:flex;flex-wrap:wrap;gap:8px 28px}
+.jjb-cta{margin-top:24px;justify-self:start}
+.pl-cta{margin-top:28px}
