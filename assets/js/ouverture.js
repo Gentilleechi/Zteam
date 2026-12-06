@@ -8,13 +8,20 @@
   'use strict';
   var html = document.documentElement;
   var ouvrir = function () { html.classList.add('ouvert'); };
+  // Termine la séquence du samouraï (déchirure si la vidéo joue, sinon il disparaît) : jamais de titre sur le samouraï
+  var finir = function () {
+    if (window.SamuraiScroll && window.SamuraiScroll.finish) window.SamuraiScroll.finish();
+    ouvrir();
+  };
   document.addEventListener('samurai:coupe', ouvrir, { once: true });
-  setTimeout(ouvrir, 5000);
+  setTimeout(finir, 5000);
 
   var hero = document.getElementById('accueil');
   if (hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entrees) {
-      html.classList.toggle('apres-hero', !entrees[0].isIntersecting);
+      var apres = !entrees[0].isIntersecting;
+      html.classList.toggle('apres-hero', apres);
+      if (apres) finir();
     }, { rootMargin: '-45% 0px 0px 0px' }).observe(hero);
   }
 

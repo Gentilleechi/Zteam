@@ -87,7 +87,7 @@ body.accueil{background:transparent}
 .day{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding:14px 0}
 .day h3{font-size:var(--t-md);letter-spacing:.1em;padding-top:4px}
 .day h3 small{display:block;margin-top:6px;font:700 10px/1 var(--f-body);letter-spacing:.14em;color:var(--accent);min-height:10px}
-.day.today h3{color:var(--accent)}
+.day.today h3{color:var(--accent-text)}
 .day.empty{display:none}
 .slots{display:grid;gap:8px}
 @media (min-width:600px){.slots{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
@@ -175,10 +175,6 @@ body.accueil{background:transparent}
 @keyframes zt-entree-coupe{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 .ouvert .zt{animation-duration:.55s;animation-delay:.42s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
 .ouvert .hero-motto{animation-duration:.5s;animation-delay:.8s}
-@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
-  .hero-bas{opacity:.55;transition:opacity .5s var(--ease-out)}
-  .ouvert .hero-bas{opacity:1;transition-delay:.9s}
-}
 @media (prefers-reduced-motion:no-preference){.reveal:not(.is-in){transform:translateY(12px)}.reveal{transition-duration:.5s}}
 /* 3. Professeurs : Mehdi sur sa propre ligne (photo + texte), les cinq autres alignés par le haut */
 .profs-grid{align-items:start}
