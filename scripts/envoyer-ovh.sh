@@ -32,7 +32,7 @@ done
 shopt -s dotglob nullglob
 for e in "$SITE"/*; do
   case "$(basename "$e")" in
-    index.html|css|js|video|media|version.txt|CNAME|.nojekyll) ;;
+    index.html|css|js|video|media|assets|club|professeurs|champions|tarifs|planning|sitemap.xml|robots.txt|version.txt|CNAME|.nojekyll) ;;
     *) erreur "Élément inattendu dans le site à envoyer : $(basename "$e") (seuls les fichiers publics sont autorisés)." ;;
   esac
 done

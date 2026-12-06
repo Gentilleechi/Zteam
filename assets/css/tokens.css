@@ -1,0 +1,36 @@
+/* Jetons de design ZTEAM — seule source des couleurs, polices et espacements (lot Claude). */
+:root{
+  color-scheme:dark;
+  /* Noirs profonds, gris chauds, un seul accent rouge laque plus net */
+  --ink:#08080a;
+  --ink-1:#0f0f12;
+  --ink-2:#17171b;
+  --ink-3:#222228;
+  --paper:#f3f1ee;          /* blanc chaud */
+  --paper-dim:#bdb8b1;      /* gris chaud, contraste AA sur --ink */
+  --paper-mute:#8f8a83;     /* textes secondaires, ≥ 4.5:1 sur --ink */
+  --accent:#e0293a;         /* rouge ZTEAM, plus net */
+  --accent-deep:#a3121f;
+  --silver:#c9c6c1;
+  --line:rgba(243,241,238,.14);
+  --line-strong:rgba(243,241,238,.32);
+
+  --f-display:"Anton","Impact","Arial Narrow",sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* Échelle typographique fluide */
+  --t-xs:clamp(.75rem,.72rem + .15vw,.8125rem);
+  --t-sm:clamp(.875rem,.85rem + .15vw,.9375rem);
+  --t-md:clamp(1rem,.96rem + .2vw,1.0625rem);
+  --t-lg:clamp(1.125rem,1.05rem + .4vw,1.375rem);
+  --t-xl:clamp(1.75rem,1.4rem + 1.6vw,2.75rem);
+  --t-2xl:clamp(2.5rem,1.8rem + 3.4vw,4.75rem);
+  --t-3xl:clamp(3.25rem,2rem + 6.5vw,8.5rem);
+
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:72px;--s-9:112px;
+  --radius:4px;
+  --header-h:68px;
+  --wrap:min(1240px, 100% - 2*max(20px, env(safe-area-inset-left,0px)));
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+}
