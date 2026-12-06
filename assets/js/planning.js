@@ -38,8 +38,8 @@
 
   const cards = [];
   DAYS.forEach((name, d) => {
-    const day = document.createElement('section'); day.className = 'day' + (d === today ? ' today' : '');
-    day.setAttribute('aria-label', name);
+    const day = document.createElement('div'); day.className = 'day' + (d === today ? ' today' : '');
+    day.setAttribute('role', 'group'); day.setAttribute('aria-label', name);
     day.innerHTML = `<h3>${name}<small>${d === today ? 'Aujourd’hui' : ''}</small></h3>`;
     const list = document.createElement('div'); list.className = 'slots';
     S.filter(s => s[0] === d).sort((a, b) => h(a[1]) - h(b[1])).forEach(s => {

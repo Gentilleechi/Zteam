@@ -78,7 +78,7 @@ ul,ol{margin:0;padding:0}
 html:not(.js) .reveal,html:not(.js) .reveal-mask{opacity:1;transform:none;clip-path:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
-  .reveal,.reveal-mask,.reveal-mask img{opacity:1;transform:none;clip-path:none}
+  .reveal,.reveal.is-in,.reveal-mask,.reveal-mask.is-in,.reveal-mask img,.reveal-mask.is-in img{opacity:1;transform:none;clip-path:none}
 }
 
 /* Pages intérieures : en-tête de page commun */

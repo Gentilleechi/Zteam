@@ -25,7 +25,12 @@ if [ -n "${EMPREINTE:-}" ]; then
   [ "$e" = "$EMPREINTE" ] && echo "OK    page servie identique à la page construite" \
     || { echo "ÉCHEC page servie différente de la page construite (cache ou mauvais déploiement)"; fail=1; }
 fi
-grep -q 'samurai-stage' <<< "$page" && echo "OK    page complète (boucle samouraï présente)" || { echo "ÉCHEC contenu de la page"; fail=1; }
+grep -q 'id="accueil"' <<< "$page" && grep -q 'class="site-footer"' <<< "$page" && echo "OK    page complète (accueil et pied de page présents)" || { echo "ÉCHEC contenu de la page"; fail=1; }
+# Pages intérieures liées depuis l'accueil (club/, professeurs/…) : chacune doit répondre et porter sa CSP.
+for p in $(grep -oE 'href="[a-z-]+/"' <<< "$page" | sed -E 's/href="(.*)"/\1/' | sort -u); do
+  sp=$(curl -fsSL --max-time 30 "${URL}${p}?$(frais)" 2>/dev/null || true)
+  grep -q 'http-equiv="Content-Security-Policy"' <<< "$sp" && echo "OK    /${p} en ligne (CSP présente)" || { echo "ÉCHEC page /${p} absente ou sans CSP"; fail=1; }
+done
 grep -q 'http-equiv="Content-Security-Policy"' <<< "$page" && echo "OK    politique de contenu (CSP) présente" || { echo "ÉCHEC CSP absente de la page en ligne"; fail=1; }
 
 # Fichiers locaux référencés : attributs (src, href, poster, data-*) et url(...) des styles en ligne.
