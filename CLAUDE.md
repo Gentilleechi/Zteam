@@ -28,7 +28,7 @@ Ils délèguent aux sous-agents de `.claude/agents/` :
 
 ## Skills : à utiliser d'office, sans attendre qu'on le demande
 
-Avant une tâche, choisis le ou les skills qui correspondent et invoque-les (outil `Skill`). Sous-agents compris.
+Ces skills sont installés pour tout le PC (`~/.claude/skills`, voir `~/.claude/CLAUDE.md`), pas dans ce dépôt. Avant une tâche, choisis le ou les skills qui correspondent et invoque-les (outil `Skill`). Sous-agents compris.
 
 | Tâche | Skill(s) |
 |---|---|
