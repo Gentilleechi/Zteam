@@ -14,12 +14,12 @@
     for (const e of es) { const v = e.target; if (e.isIntersecting && !arret) v.play().catch(() => {}); else v.pause(); }
   }, { threshold: .1 }) : null;
   const tout = pause => { arret = pause; vids.forEach(v => pause ? v.pause() : v.play().catch(() => {}));
-    if (btn) { btn.setAttribute('aria-pressed', String(pause)); btn.textContent = pause ? 'Lecture' : 'Pause'; btn.setAttribute('aria-label', pause ? 'Relancer la vidéo de fond' : 'Mettre la vidéo de fond en pause'); } };
+    if (btn) { btn.textContent = pause ? 'Lecture' : 'Pause'; btn.setAttribute('aria-label', (pause ? 'Lecture' : 'Pause') + ' de la vidéo de fond'); btn.hidden = mq.matches; } };
   for (const v of vids) {
     v.src = (mobile && v.dataset.srcMobile) || v.dataset.src;
     v.muted = true; v.loop = true; v.playsInline = true;
     if (io) io.observe(v); else v.play().catch(() => {});
   }
-  if (btn) { btn.hidden = false; btn.addEventListener('click', () => tout(!arret)); }
+  if (btn) { btn.hidden = false; btn.addEventListener('click', () => { if (!mq.matches) tout(!arret); }); }
   mq.addEventListener('change', m => { if (m.matches) tout(true); }); // réglage changé en cours de visite
 })();

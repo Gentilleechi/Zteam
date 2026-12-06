@@ -53,7 +53,7 @@
 .pl-bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px 0;border-block:1px solid var(--line);margin-bottom:24px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px;max-width:100%}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);background:transparent;color:var(--paper-dim);border-radius:999px;font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);background:transparent;color:var(--paper-dim);border-radius:999px;font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .chip:hover{color:var(--paper);border-color:var(--paper)}
 .chip[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .pl-count{font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--paper-dim)}
@@ -75,7 +75,6 @@
   .week{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
   .day{grid-template-columns:none;align-content:start;border-top:2px solid var(--line);padding-top:12px}
   .day.today{border-top-color:var(--accent)}
-  .day.empty{display:grid;opacity:.4}
   .slots{grid-template-columns:none}
 }
 .pl-note{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:var(--t-sm);color:var(--paper-dim)}
