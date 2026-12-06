@@ -56,14 +56,60 @@
 </div>
 <!-- /GABARIT:ENTETE -->
 
-<main id="contenu">
+<main class="detail-page" id="contenu">
   <header class="page-hero">
     <div class="wrap">
-      <a class="back" href="../">← Accueil</a>
+      <a class="back" href="../">Retour à l’accueil</a>
       <h1>Champions</h1>
+      <p class="lead">Les titres de Seif-Eddine Houmine et de Camille Mai-Tam Coué, compétiteurs de la ZTEAM.</p>
     </div>
   </header>
-  <!-- Contenu de la page -->
+
+  <div class="wrap detail-champions">
+    <article class="detail-profile detail-champion" id="seif">
+      <header class="detail-profile-heading">
+        <h2>Seif-Eddine Houmine</h2>
+        <p>Double champion du monde en ceinture noire adulte, il combat sous les couleurs du Maroc.</p>
+      </header>
+      <picture class="detail-portrait">
+        <source type="image/avif" srcset="../assets/img/opt/seif-480.avif 480w, ../assets/img/opt/seif-720.avif 720w" sizes="(min-width: 80rem) 450px, (min-width: 46rem) 36vw, (min-width: 30rem) 440px, calc(100vw - 40px)">
+        <img src="../media/equipe/seif.webp" srcset="../assets/img/opt/seif-480.webp 480w, ../assets/img/opt/seif-720.webp 720w" sizes="(min-width: 80rem) 450px, (min-width: 46rem) 36vw, (min-width: 30rem) 440px, calc(100vw - 40px)" alt="Seif-Eddine Houmine, médaille au cou et bouquet à la main." width="720" height="900" loading="lazy" decoding="async">
+      </picture>
+      <div class="detail-profile-story">
+        <h3>Palmarès</h3>
+        <ul class="detail-results">
+          <li><time datetime="2026">2026</time><p>Champion du monde en ceinture noire adulte</p></li>
+          <li><time datetime="2026">2026</time><p>Champion d’Europe IBJJF</p></li>
+          <li><time datetime="2026">2026</time><p>Champion du Pan (Pan-américain) IBJJF</p></li>
+          <li><time datetime="2024">2024</time><p>Champion du monde en ceinture noire adulte</p></li>
+        </ul>
+        <p class="todo">[À COMPLÉTER : fédération des titres mondiaux de 2024 et 2026]</p>
+        <a class="detail-action" href="https://www.instagram.com/seif_bjj/" target="_blank" rel="noopener">Instagram @seif_bjj<span class="sr-only"> (nouvel onglet)</span></a>
+      </div>
+    </article>
+
+    <article class="detail-profile detail-champion" id="camille">
+      <header class="detail-profile-heading">
+        <h2>Camille Mai-Tam Coué</h2>
+        <p>Membre de l’équipe de France, elle a remporté des titres dans plusieurs fédérations.</p>
+      </header>
+      <picture class="detail-portrait reveal">
+        <source type="image/avif" srcset="../assets/img/opt/camille-480.avif 480w, ../assets/img/opt/camille-720.avif 720w" sizes="(min-width: 80rem) 450px, (min-width: 46rem) 36vw, (min-width: 30rem) 440px, calc(100vw - 40px)">
+        <img src="../media/equipe/camille.webp" srcset="../assets/img/opt/camille-480.webp 480w, ../assets/img/opt/camille-720.webp 720w" sizes="(min-width: 80rem) 450px, (min-width: 46rem) 36vw, (min-width: 30rem) 440px, calc(100vw - 40px)" alt="Camille Mai-Tam Coué montre sa médaille d’or." width="720" height="900" loading="lazy" decoding="async">
+      </picture>
+      <div class="detail-profile-story">
+        <h3>Palmarès</h3>
+        <ul class="detail-results">
+          <li><time datetime="2026-11">Nov. 2026</time><p>Championne toutes catégories (Open Class) en ceinture noire adulte à l’IBJJF Paris Fall</p></li>
+          <li><time datetime="2026-07">Juil. 2026</time><p>Médaille d’or en super-lourds lors d’un tournoi IBJJF. <span class="todo">[À COMPLÉTER : nom du tournoi]</span></p></li>
+          <li><time datetime="2026-03">Mars 2026</time><p>Championne d’Europe. <span class="todo">[À COMPLÉTER : fédération]</span></p></li>
+          <li><time datetime="2025-11">Nov. 2025</time><p>Championne du monde JJIF</p></li>
+          <li><time datetime="2025-04">Avr. 2025</time><p>Médaille d’or au Paris Grand Prix avec l’équipe de France</p></li>
+        </ul>
+        <a class="detail-action" href="https://www.instagram.com/bigcamille/" target="_blank" rel="noopener">Instagram @bigcamille<span class="sr-only"> (nouvel onglet)</span></a>
+      </div>
+    </article>
+  </div>
 </main>
 
 <!-- GABARIT:PIED (lot Claude — synchronisé par scripts/synchroniser-gabarit.mjs, ne pas modifier dans les pages) -->

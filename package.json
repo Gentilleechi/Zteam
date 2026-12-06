@@ -1,0 +1,5 @@
+{
+  "scripts": {
+    "check": "node tests/run.mjs && bash tests/securite.sh"
+  }
+}
