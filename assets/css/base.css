@@ -90,3 +90,5 @@ html:not(.js) .reveal,html:not(.js) .reveal-mask{opacity:1;transform:none;clip-p
 .todo{background:rgba(224,41,58,.12);border-bottom:1px dashed var(--accent);color:var(--paper)}
 @media (max-width:479px){.brand small{display:none}}
 picture{display:contents}
+.lieu-liens{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin-top:var(--s-2)}
+.lieu-liens a{display:inline-flex;align-items:center;min-height:44px}

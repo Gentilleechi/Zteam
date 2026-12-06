@@ -1,5 +1,6 @@
 {
   "scripts": {
-    "check": "node tests/run.mjs && bash tests/securite.sh"
+    "check": "bash tests/mentions.sh && node tests/run.mjs && bash tests/securite.sh",
+    "mentions": "bash tests/mentions.sh"
   }
 }
