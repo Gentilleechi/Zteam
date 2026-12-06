@@ -3,1345 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ZTEAM Boulogne · Jiu-jitsu brésilien à Boulogne-Billancourt</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>ZTEAM Boulogne · Jiu-jitsu brésilien à Boulogne-Billancourt depuis 2002</title>
+<meta name="description" content="ZTEAM Boulogne-Billancourt : jiu-jitsu brésilien et grappling depuis 2002, sept jours sur sept. Débutants, enfants, féminines et compétiteurs. Club affilié à la GF Team.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="ZTEAM Boulogne · Jiu-jitsu brésilien depuis 2002">
-<meta property="og:description" content="Jiu-jitsu brésilien et grappling à Boulogne-Billancourt, 7 jours sur 7. Gi, No-Gi, enfants, ados, féminines.">
+<meta property="og:description" content="Jiu-jitsu brésilien et grappling à Boulogne-Billancourt, sept jours sur sept. Gi, No-Gi, enfants, ados, féminines.">
 <meta property="og:image" content="video/poster.webp">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"ZTEAM Boulogne","sport":"Brazilian Jiu-Jitsu","foundingDate":"2002",
- "address":{"@type":"PostalAddress","streetAddress":"1674 rue du Vieux Pont de Sèvres, Espace Forum","postalCode":"92100","addressLocality":"Boulogne-Billancourt","addressCountry":"FR"},
- "email":"zteam.boulogne@gmail.com","sameAs":["https://www.instagram.com/zteambjj/","https://zteambjj.com/"]}
+{"@context":"https://schema.org","@type":"SportsClub","@id":"https://zteambjj.com/#club","name":"ZTEAM","url":"https://zteambjj.com/","foundingDate":"2002","description":"Club de jiu-jitsu brésilien et de grappling affilié à la GF Team.","email":"zteam.boulogne@gmail.com","sameAs":["https://www.instagram.com/zteambjj/","https://linktr.ee/zteamhq"],"location":[{"@type":"SportsActivityLocation","name":"ZTEAM Boulogne-Billancourt","description":"Cours sept jours sur sept. Horaires par cours dans le planning de la saison.","address":{"@type":"PostalAddress","streetAddress":"1674 rue du Vieux Pont de Sèvres, Espace Forum","postalCode":"92100","addressLocality":"Boulogne-Billancourt","addressCountry":"FR"},"hasMap":"https://maps.app.goo.gl/yin25PdWNdTi6LxL8","subjectOf":{"@type":"WebPage","name":"Planning des cours à Boulogne-Billancourt","url":"https://zteambjj.com/#planning"}},{"@type":"SportsActivityLocation","name":"Dojo de Paris","description":"Porte de Châtillon. Accès avec l’adhésion ZTEAM du lundi au jeudi.","address":{"@type":"PostalAddress","addressLocality":"Paris 14ᵉ","addressCountry":"FR"}}]}
 </script>
 <link rel="preload" as="image" href="video/poster.webp" media="(min-width: 769px)">
 <link rel="preload" as="image" href="video/poster-mobile.webp" media="(max-width: 768px)">
-<link rel="stylesheet" href="css/samurai-scroll.css">
-<meta name="description" content="ZTEAM Boulogne-Billancourt : jiu-jitsu brésilien et grappling depuis 2002.">
 <link rel="icon" type="image/png" href="media/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: one fixed cinematic stage (samurai loop + paper tear, js/samurai-scroll.js) under scrolling chapters that crossfade like a slideshow. Single dark world, chosen on purpose. */
-:root{
-  color-scheme:dark;
-  --ink:#0b0b0d;          /* noir carbone */
-  --ink-2:#151518;
-  --paper:#f4f4f4;        /* blanc */
-  --paper-dim:#b4b4b8;
-  --lacquer:#b81d2c;      /* rouge profond : seul accent */
-  --brass:#c0c0c0;        /* argent (nom historique de la variable) */
-  --line:rgba(244,244,244,.16);
-  --f-display:"Anton","Impact","Arial Narrow",sans-serif;
-  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
-  --header-h:76px;
-  --gut-l:max(16px, env(safe-area-inset-left,0px));
-  --gut-r:max(16px, env(safe-area-inset-right,0px));
-}
-html{background:var(--ink)}
-body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:.02em;text-transform:uppercase}
-p{margin:0}
-:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-.label{font:500 11px/1.4 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
-
-/* ---------- header ---------- */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:51;background:var(--ink)}
-.site-header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;height:var(--header-h);
-  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));
-  background:linear-gradient(to bottom,rgba(11,11,13,.92),rgba(11,11,13,0));}
-.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
-.brand img{width:48px;height:auto}
-.brand b{font:400 26px/1 var(--f-display);letter-spacing:.14em}
-.brand small{display:block;margin-top:4px;font:500 10px/1.2 var(--f-mono);letter-spacing:.2em;color:var(--paper-dim)}
-.nav{display:none;justify-content:center;align-items:center;gap:clamp(14px,1.5vw,32px)}
-.nav>a,.nav-dd>a{position:relative;white-space:nowrap;font:600 clamp(13px,1vw,15px)/1 var(--f-body);letter-spacing:.11em;text-transform:uppercase;text-decoration:none;color:var(--paper);padding:14px 2px;transition:color .2s}
-.nav>a::after,.nav-dd>a::after{content:"";position:absolute;left:2px;right:2px;bottom:6px;height:2px;background:var(--lacquer);transform:scaleX(0);transform-origin:left;transition:transform .3s}
-.nav>a:hover::after,.nav>a:focus-visible::after,.nav-dd>a:hover::after,.nav-dd>a:focus-visible::after,.nav-dd.open>a::after{transform:scaleX(1)}
-@media (min-width:1400px){.nav{display:flex}}
-.hd-right{grid-column:3;align-self:center;display:flex;align-items:center;gap:12px}
-.menu-btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;min-width:48px;padding:0 14px;justify-content:center;cursor:pointer;background:rgba(11,11,13,.5);color:var(--paper);border:1px solid rgba(244,244,244,.3);font:600 14px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;transition:border-color .2s,background .2s}
-.menu-btn:hover{border-color:var(--paper)}
-.menu-btn .bars{position:relative;display:block;width:22px;height:14px}
-.menu-btn .bars i{position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .3s,top .3s,opacity .2s}
-.menu-btn .bars i:nth-child(1){top:0}.menu-btn .bars i:nth-child(2){top:6px}.menu-btn .bars i:nth-child(3){top:12px}
-.menu-btn[aria-expanded="true"] .bars i:nth-child(1){top:6px;transform:rotate(45deg)}
-.menu-btn[aria-expanded="true"] .bars i:nth-child(2){opacity:0}
-.menu-btn[aria-expanded="true"] .bars i:nth-child(3){top:6px;transform:rotate(-45deg)}
-.menu-btn .lbl{display:none}
-@media (min-width:600px){.menu-btn .lbl{display:inline}}
-.btn,.menu-btn{box-sizing:border-box}
-.btn{display:inline-flex;align-items:center;gap:10px;font:600 14px/1 var(--f-body);text-decoration:none;cursor:pointer;
-  padding:14px 22px;border:1px solid var(--lacquer);background:var(--lacquer);color:var(--paper);transition:background .2s,color .2s,border-color .2s}
-.btn:hover{background:transparent;color:var(--paper)}
-.btn.ghost{background:transparent;border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--paper)}
-.btn svg{width:16px;height:16px}
-.site-header .btn{padding:0 22px;font-size:14px;height:48px;white-space:nowrap;display:none}
-@media (min-width:760px){.site-header .btn{display:inline-flex}}
-@media (max-width:420px){.brand small{display:none}.brand b{font-size:22px}.brand img{width:40px}}
-
-/* ---------- menu plein écran ---------- */
-html.menu-open,html.menu-open body{overflow:hidden}
-.menu{position:fixed;inset:0;z-index:45;background:var(--ink);visibility:hidden;opacity:0;overflow-y:auto;overscroll-behavior:contain;
-  padding:calc(var(--header-h) + env(safe-area-inset-top,0px) + 8px) var(--gut-r) max(28px,env(safe-area-inset-bottom,0px)) var(--gut-l);
-  transition:opacity .3s,visibility 0s .3s}
-.menu::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 85% 0%,rgba(184,29,44,.28),transparent 55%)}
-.menu.open{visibility:visible;opacity:1;transition-delay:0s}
-.menu-in{position:relative;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
-.menu ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.menu ol a{display:flex;align-items:baseline;gap:18px;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--paper);
-  font:400 clamp(30px,min(8vw,5.3vh),76px)/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;transition:color .2s,padding-left .25s}
-.menu ol a .n{font:500 13px/1 var(--f-mono);letter-spacing:.14em;color:var(--lacquer);min-width:2.4em}
-.menu ol a:hover,.menu ol a:focus-visible{color:var(--lacquer);padding-left:14px}
-.menu ol li{opacity:0;transform:translateY(18px);transition:opacity .4s,transform .4s}
-.menu.open ol li{opacity:1;transform:none}
-.menu.open ol li:nth-child(2){transition-delay:.04s}.menu.open ol li:nth-child(3){transition-delay:.08s}.menu.open ol li:nth-child(4){transition-delay:.12s}
-.menu.open ol li:nth-child(5){transition-delay:.16s}.menu.open ol li:nth-child(6){transition-delay:.2s}.menu.open ol li:nth-child(7){transition-delay:.24s}
-.menu.open ol li:nth-child(8){transition-delay:.28s}.menu.open ol li:nth-child(9){transition-delay:.32s}
-.menu.open ol li:nth-child(10){transition-delay:.36s}.menu.open ol li:nth-child(11){transition-delay:.4s}.menu.open ol li:nth-child(12){transition-delay:.44s}.menu.open ol li:nth-child(13){transition-delay:.48s}
-.menu aside{display:grid;gap:22px;align-content:start;padding-top:6px}
-.menu .slogan-m{font:400 clamp(22px,2.4vw,34px)/1.1 var(--f-display);letter-spacing:.14em;color:var(--lacquer);text-transform:uppercase}
-.menu aside p{color:var(--paper-dim);font-size:16px;line-height:1.6}
-.menu aside a:not(.btn){color:var(--paper);display:inline-block;padding:10px 0;min-height:44px}
-.menu .btn{justify-content:center;min-height:52px;width:100%;font-size:15px}
-@media (max-width:899px){.menu-in{grid-template-columns:minmax(0,1fr)}.menu ol a{font-size:clamp(30px,8.4vw,48px);min-height:54px;padding:2px 0}}
-@media (max-height:700px) and (max-width:899px){.menu ol a{font-size:30px;min-height:48px}}
-
-/* ---------- fixed stage ---------- */
-.stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--ink)}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage .samurai-stage{position:absolute;z-index:0}
-.stage .samurai-stage::after{background:linear-gradient(180deg,rgba(11,11,13,.42) 0%,rgba(11,11,13,.12) 30%,rgba(11,11,13,.2) 62%,rgba(11,11,13,.66) 100%)}
-.stage .samurai-video.is-samurai{transition:opacity .18s}
-.scene{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity}
-.scene{z-index:9}
-.shade{position:absolute;inset:0;z-index:5;background:rgba(11,11,13,.6);opacity:0;pointer-events:none}
-.tatami-still{position:absolute;inset:0;z-index:1;background:#0b0b0d url(video/tatami.webp) center/cover no-repeat;opacity:0;pointer-events:none}
-@media (max-width:768px){.tatami-still{background-image:url(video/tatami-mobile.webp)}}
-/* photos noir et blanc : grandes, centrées, là où se tenait le samouraï */
-.scene .ph{position:absolute;left:50%;top:50%;width:min(72vw,1120px);height:min(76vh,780px);transform:translate(-50%,-46%);overflow:hidden;margin:0;
-  border:1px solid rgba(192,192,192,.22);box-shadow:0 30px 90px rgba(0,0,0,.6)}
-.scene .ph img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 25%);transform-origin:50% 0;display:block;will-change:transform}
-.scene .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,13,.9) 0%,rgba(11,11,13,.5) 36%,rgba(11,11,13,0) 66%),linear-gradient(to top,rgba(11,11,13,.5),transparent 30%)}
-.scene .ph figcaption{position:absolute;right:20px;bottom:16px;z-index:1;font:500 11px/1.4 var(--f-mono);letter-spacing:.2em;color:var(--paper);text-transform:uppercase}
-@media (max-width:899px){
-  /* téléphone : quasi pleine largeur, le texte se pose en bas sur un dégradé */
-  .scene .ph{width:calc(100vw - var(--gut-l) - var(--gut-r));height:min(66svh,640px);top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%)}
-  .scene .ph::after{background:linear-gradient(to top,rgba(11,11,13,.95) 0%,rgba(11,11,13,.55) 45%,rgba(11,11,13,0) 80%)}
-  .scene .ph figcaption{display:none}
-}
-.grain{position:absolute;inset:-50%;opacity:.07;pointer-events:none;mix-blend-mode:overlay;animation:grain 1.2s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
-.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(11,11,13,.75) 100%)}
-#fog{filter:blur(3px);z-index:7;opacity:0;transition:opacity 1.2s}
-#fog.on{opacity:1}
-@media (max-width:899px){#fog{filter:none}.grain{display:none}}
-.vignette{z-index:8}.grain{z-index:10}
-
-/* ---------- scrolling content ---------- */
-main{position:relative;z-index:2}
-.hero{position:relative;height:100svh;min-height:560px}
-.hero-title{position:absolute;left:0;right:0;top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 20svh);text-align:center;pointer-events:none;padding-inline:8px}
-.zt{margin:0 auto;width:min(96vw,540px);line-height:0}
-/* ordinateur : l'écusson se pose bas, sur le hakama, pour que le masque oni reste visible */
-@media (min-width:900px){.hero-title{top:auto;bottom:max(24px,3vh)}.zt{width:min(48vw,800px,88vh)}}
-.zt svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 10px 30px rgba(0,0,0,.75))}
-.slogan{margin-top:clamp(8px,1.2vw,16px);font:400 clamp(20px,5.4vw,44px)/1 var(--f-display);letter-spacing:.26em;padding-left:.26em;color:var(--lacquer);text-transform:uppercase;text-shadow:0 2px 20px rgba(0,0,0,.9)}
-@media (min-width:900px){.slogan{font-size:clamp(26px,2.9vw,46px)}}
-.bjj{font:400 clamp(32px,3.6vw,56px)/1 var(--f-display);letter-spacing:.06em;color:var(--paper);text-transform:uppercase}
-.bjj span{display:block;color:var(--lacquer);font-size:1.12em;margin-top:.1em}
-.hero-foot{position:absolute;left:var(--gut-l);bottom:max(32px,4vh);display:grid;gap:18px;max-width:calc(27vw - 12px);padding-left:clamp(0px,2vw,32px)}
-@media (max-width:1250px) and (min-width:900px){.hero-foot .tag{display:none}}
-.hero-foot .tag{font-size:clamp(15px,1.25vw,18px);color:var(--paper);line-height:1.55}
-.hero-foot .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.hero-loc{position:absolute;right:var(--gut-r);bottom:max(32px,4vh);padding-right:clamp(0px,3vw,48px);text-align:right}
-.hero-loc p{font:500 11px/1.7 var(--f-mono);letter-spacing:.2em;color:var(--paper-dim)}
-.scroll-cue{display:inline-flex;align-items:center;gap:10px;margin-top:10px;font:500 11px/1 var(--f-mono);letter-spacing:.2em;color:var(--paper-dim)}
-.scroll-cue i{display:block;width:1px;height:34px;background:linear-gradient(var(--brass),transparent);animation:cue 2s ease-in-out infinite}
-@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
-@media (max-width:899px){
-  .hero-foot{right:var(--gut-r);max-width:none;padding-left:0;bottom:24px;
-    background:linear-gradient(to top,rgba(11,11,13,.85),transparent);padding-top:40px}
-  .hero-loc{display:none}
-}
-
-
-.chapter{position:relative;height:150vh}
-.chapter-inner{position:sticky;top:0;height:100vh;display:flex;align-items:center;
-  padding-left:max(24px,calc(env(safe-area-inset-left,0px) + 6vw));padding-right:var(--gut-r)}
-.copy{max-width:min(520px,40vw);display:grid;gap:22px;will-change:opacity,transform;text-shadow:0 2px 18px rgba(0,0,0,.85)}
-.copy h2{font-size:clamp(34px,4.4vw,64px);line-height:1.04}
-.copy h2 em{font-style:normal;color:var(--lacquer)}
-.copy .lead{font-size:clamp(16px,1.3vw,19px);color:var(--paper);line-height:1.6}
-.copy p{color:var(--paper-dim);max-width:60ch}
-@media (max-width:899px){.copy{max-width:100%;padding:22px 0 0;background:linear-gradient(to top,rgba(11,11,13,.92) 55%,rgba(11,11,13,0));margin-inline:-16px;padding-inline:16px}.chapter-inner{align-items:flex-end;padding-bottom:6vh}}
-
-.list{display:grid;gap:0;border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
-.list li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
-.list b{font:400 16px/1.3 var(--f-display);letter-spacing:.05em;color:var(--paper)}
-.list span{font-size:14px;color:var(--paper-dim)}
-.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:baseline}
-.steps li::before{content:counter(s,decimal-leading-zero);font:500 13px/1 var(--f-mono);color:var(--brass)}
-.steps b{display:block;color:var(--paper);font-weight:600}
-.steps span{font-size:14px;color:var(--paper-dim)}
-.stat{display:flex;align-items:baseline;gap:16px}
-.stat strong{font:400 clamp(48px,5vw,72px)/1 var(--f-display);color:var(--brass)}
-.stat span{font-size:14px;color:var(--paper-dim);line-height:1.4}
-.reels{display:flex;flex-wrap:wrap;gap:12px}
-.reel{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border:1px solid var(--line);text-decoration:none;min-width:0;transition:border-color .2s}
-.reel:hover{border-color:var(--brass)}
-.reel img{width:40px;height:56px;object-fit:cover}
-.reel small{display:block;font:500 10px/1.4 var(--f-mono);letter-spacing:.18em;color:var(--brass)}
-.reel b{font-size:13px;font-weight:600}
-.contact-lines{display:grid;gap:0;border-top:1px solid var(--line)}
-.contact-lines>div{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--line);min-width:0}
-.contact-lines .val{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--paper);overflow-wrap:anywhere}
-.copybtn{font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--paper-dim);padding:6px 12px;cursor:pointer;min-height:44px;min-width:44px}
-.copybtn:hover{border-color:var(--paper);color:var(--paper)}
-.textlink{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:14px;color:var(--paper);text-decoration:none;border-bottom:1px solid var(--brass);padding-bottom:3px;width:max-content}
-
-/* index latéral numéroté (toutes les sections) */
-.index{position:fixed;right:max(24px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:4px;list-style:none;margin:0;padding:0}
-.index a{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:26px;text-decoration:none;font:500 10px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--paper-dim)}
-.index .t{color:transparent;transition:color .3s;white-space:nowrap}
-.index b{font-weight:500;letter-spacing:.08em;transition:color .3s}
-.index a::after{content:"";width:14px;height:1px;background:var(--paper-dim);transition:width .3s,background .3s}
-.index a:hover .t,.index a:focus-visible .t{color:var(--paper)}
-.index a.on b{color:var(--lacquer)}
-.index a.on::after{width:32px;background:var(--lacquer)}
-.index:hover a .t{color:var(--paper-dim)}
-.index:hover a.on .t,.index a:hover .t{color:var(--paper)}
-.index a.on b{font-weight:600}
-@media (max-width:1099px){.index{display:none}}
-@media (max-height:620px){.index{display:none}}
-
-/* closing panel */
-.closing{position:relative;z-index:2;background:var(--ink);border-top:1px solid var(--line)}
-.closing-inner{max-width:1180px;margin:0 auto;padding-block:clamp(72px,10vw,140px) 40px;padding-left:var(--gut-l);padding-right:var(--gut-r);
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px)}
-.closing h2{font-size:clamp(30px,3.6vw,48px);line-height:1.08}
-.faq details{border-bottom:1px solid var(--line)}
-.faq details:first-child{border-top:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:600;font-size:17px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:400 22px/1 var(--f-mono);color:var(--brass);transition:transform .25s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 0 20px;color:var(--paper-dim);max-width:62ch}
-footer{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:28px;margin-top:24px;font-size:13px;color:var(--paper-dim)}
-footer .brand img{width:32px}
-@media (max-width:899px){.closing-inner{grid-template-columns:minmax(0,1fr)}}
-
-.toast{position:fixed;left:50%;bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 16px));transform:translate(-50%,20px);opacity:0;z-index:40;
-  background:var(--paper);color:var(--ink);font:600 13px/1 var(--f-body);padding:12px 18px;transition:opacity .25s,transform .25s;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
-
-/* ---------- planning ---------- */
-.planning{position:relative;z-index:2;background:var(--ink);border-top:1px solid var(--line);overflow:hidden}
-.planning::before{content:"";position:absolute;inset:0 0 auto;height:min(620px,80vh);background:linear-gradient(to bottom,rgba(11,11,13,.55),var(--ink)),url(media/zteam-1.webp) center 30%/cover;opacity:.35;filter:grayscale(1);pointer-events:none}
-.planning-inner{position:relative;max-width:1360px;margin:0 auto;padding-block:clamp(72px,10vw,140px) clamp(56px,7vw,110px);padding-left:var(--gut-l);padding-right:var(--gut-r)}
-@media (min-width:900px){.planning-inner{padding-left:max(24px,4vw);padding-right:max(24px,4vw)}}
-.pl-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,4.5vw,64px)}
-.pl-head h2{font-size:clamp(36px,5vw,76px);line-height:1;margin-top:18px}
-.pl-head h2 em{font-style:normal;color:var(--lacquer)}
-.pl-meta{display:grid;gap:18px;color:var(--paper-dim);font-size:15px;line-height:1.6}
-.pl-meta strong{color:var(--paper);font-weight:600}
-.pl-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.pl-facts div{padding:14px 12px 0 0;display:grid;gap:6px}
-.pl-facts b{font:400 clamp(24px,2.4vw,34px)/1 var(--f-display);color:var(--brass)}
-.pl-facts span{font:500 10px/1.4 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--paper-dim)}
-@media (max-width:899px){.pl-head{grid-template-columns:minmax(0,1fr)}}
-
-.pl-bar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:28px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:600 13px/1 var(--f-body);color:var(--paper-dim);background:transparent;border:1px solid var(--line);padding:10px 14px;min-height:44px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.chip:hover{border-color:var(--paper-dim);color:var(--paper)}
-.chip[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.pl-side{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--paper-dim)}
-.pl-side .k{display:inline-flex;align-items:center;gap:8px}
-.pl-side .k i{width:12px;height:12px;display:block}
-.pl-count{color:var(--paper)}
-
-.week{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));grid-template-rows:auto auto auto;column-gap:8px}
-.bands,.day{grid-row:1/4;display:grid;grid-template-rows:subgrid}
-.bands span{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font:500 10px/1 var(--f-mono);letter-spacing:.3em;text-transform:uppercase;color:var(--brass);border-left:1px solid var(--line)}
-.bands span:nth-child(3){border-left-style:dashed}
-.day h3{font:400 15px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;padding:16px 4px 14px;border-top:2px solid var(--line);color:var(--paper)}
-.day h3 small{display:block;margin-top:8px;font:500 10px/1 var(--f-mono);letter-spacing:.18em;color:var(--paper-dim);min-height:10px}
-.day.today h3{border-top-color:var(--lacquer)}
-.day.today h3 small{color:var(--lacquer)}
-.day.today .slot{background:rgba(184,29,44,.045)}
-.slot{display:grid;gap:8px;align-content:start;padding:8px 0}
-.slot.soir{border-top:1px dashed var(--line);padding-top:12px}
-.slot:empty::before{content:"";display:block;height:1px;margin:22px auto 0;width:24px;background:var(--line)}
-
-.ss{--c:var(--paper);display:grid;gap:5px;padding:12px 12px 13px 14px;background:var(--ink-2);border:1px solid rgba(244,244,244,.08);border-left:3px solid var(--c);transition:opacity .3s,filter .3s,border-color .3s;min-width:0}
-.ss[data-t="nogi"]{--c:var(--lacquer)}
-.ss[data-t="mix"]{--c:var(--brass)}
-.ss .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-@media (min-width:900px){.ss .top{display:grid;gap:5px}}
-.ss time{font:500 13px/1.2 var(--f-mono);color:var(--paper);white-space:nowrap}
-.ss .tn{font:500 9.5px/1.2 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
-.ss b{font:700 15px/1.2 var(--f-body);color:var(--paper);overflow-wrap:anywhere}
-.ss .age{font-size:12.5px;line-height:1.35;color:var(--paper-dim)}
-.ss.off{opacity:.16;filter:saturate(0)}
-.week.filtered .ss:not(.off){border-color:rgba(244,244,244,.22);border-left-color:var(--c)}
-.pl-note{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:13px;color:var(--paper-dim)}
-.pl-note a{color:var(--paper)}
-
-@media (max-width:1099px) and (min-width:900px){.ss{padding:10px 9px 11px 10px}.ss b{font-size:14px}.ss time{font-size:12px}.day h3{font-size:13px;letter-spacing:.08em}}
-@media (max-width:899px){
-  .week{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:0}
-  .bands{display:none}
-  .day{grid-row:auto;grid-template-rows:none;grid-template-columns:88px minmax(0,1fr);column-gap:14px;border-top:1px solid var(--line);padding:14px 0}
-  .day h3{grid-row:1/3;border-top:0;padding:10px 0 0;font-size:14px}
-  .day.today{background:rgba(184,29,44,.06);box-shadow:inset 3px 0 0 var(--lacquer);padding-left:10px;margin-left:-10px}
-  .day.today .slot{background:none}
-  .slot{padding:4px 0}
-  .slot.soir{border-top:0;padding-top:4px}
-  .slot:empty{display:none}
-}
-@media (max-width:420px){.day{grid-template-columns:minmax(0,1fr)}.day h3{grid-row:auto;padding:4px 0 6px}}
-
-/* ---------- l'équipe ---------- */
-.team-grid{--tg:clamp(14px,1.8vw,26px);list-style:none;margin:0;padding:0;display:grid;gap:var(--tg)}
-.team-grid.profs{grid-template-columns:repeat(6,minmax(0,1fr))}
-.team-grid.stars{grid-template-columns:repeat(2,minmax(0,1fr));max-width:50%}
-.team-grid.profs small{font-size:9.5px;letter-spacing:.1em}.team-grid li>p{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--paper-dim)}
-.team-role{margin:14px 0 0;font:500 11px/1.4 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--lacquer)}
-.team-grid figure{margin:0;overflow:hidden;border:1px solid rgba(192,192,192,.18);aspect-ratio:4/5;background:var(--ink-2)}
-.team-grid img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform .6s}
-.team-grid li:hover img{transform:scale(1.04)}
-.team-grid small{display:block;margin-top:12px;font:500 10px/1.2 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--lacquer)}
-.team-grid b{display:block;margin-top:4px;font:400 clamp(20px,2vw,30px)/1.1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
-.team-sub{margin-top:clamp(36px,5vw,72px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
-.team-cat{margin-top:clamp(44px,6vw,88px)}#professeurs.team-cat{margin-top:0}.team-cat .team-sub{margin-top:0;margin-bottom:clamp(20px,2.6vw,34px)}.team-sub.first{border-top:0;padding-top:0}.team-sub h3{font-size:clamp(26px,3vw,44px);line-height:1.05}
-.team-sub h3 em{font-style:normal;color:var(--lacquer)}
-.team-wide{margin:22px 0 0;overflow:hidden;border:1px solid rgba(192,192,192,.18)}
-.team-wide img{width:100%;height:auto;display:block}
-.team-note{margin-top:18px;color:var(--paper-dim);font-size:16px;line-height:1.6}.team-note strong{color:var(--paper);font-weight:600}
-.team-wide figcaption{padding:12px 16px;font:500 11px/1.4 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--paper-dim)}
-.team-laurie{list-style:none;margin:clamp(22px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
-.team-laurie figure{margin:0;overflow:hidden;border:1px solid rgba(192,192,192,.18);aspect-ratio:4/5;background:var(--ink-2)}
-.team-laurie img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform .6s}
-.team-laurie li:hover img{transform:scale(1.04)}
-@media (max-width:1099px){.team-grid.stars{max-width:min(100%,560px)}}
-@media (max-width:699px){.team-laurie{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:1099px){.team-grid.profs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.menu ol li.sub a{min-height:44px;padding:0 0 0 2.4em;font:500 clamp(14px,3.8vw,17px)/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;align-items:center;color:var(--paper-dim)}.menu ol li.sub a::before{content:"—";color:var(--lacquer);margin-right:.5em}
-@media (max-width:599px){.team-grid.profs,.team-grid.stars{grid-template-columns:repeat(2,minmax(0,1fr))}.team-grid b{font-size:19px}.team-grid small{font-size:9px;letter-spacing:.12em}}
-@media (prefers-reduced-motion:reduce){.team-grid img,.team-laurie img{transition:none}}
-
-/* ---------- en-tête : état plein + barre de progression ---------- */
-.site-header{transition:background .35s,box-shadow .35s}
-.site-header.solid{background:rgba(11,11,13,.94);box-shadow:0 1px 0 var(--line)}
-.hd-progress{position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none}
-.hd-progress i{display:block;height:100%;background:var(--lacquer);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
-.label .secn{color:var(--lacquer);margin-right:.9em}
-
-/* ---------- méga-menu « Les cours » (ordinateur) ---------- */
-.nav-dd{display:flex;align-items:center}
-.dd-btn{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;margin-left:-6px;padding:0;background:none;border:0;color:var(--paper);cursor:pointer}
-.dd-btn svg{width:12px;height:12px;transition:transform .25s}
-.nav-dd.open .dd-btn svg{transform:rotate(180deg)}
-.dd-panel{position:fixed;left:0;right:0;top:calc(var(--header-h) + env(safe-area-inset-top,0px));z-index:49;background:rgba(11,11,13,.97);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  padding:28px max(96px,4vw) 32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.05fr);gap:20px;
-  visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility 0s .25s}
-.nav-dd.open .dd-panel{visibility:visible;opacity:1;transform:none;transition-delay:0s}
-.dd-card{display:grid;gap:10px;align-content:start;text-decoration:none;color:var(--paper)}
-.dd-card figure{margin:0;overflow:hidden;border:1px solid rgba(192,192,192,.18);aspect-ratio:3/2;background:var(--ink-2)}
-.dd-card img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transition:transform .5s}
-.dd-card:hover img,.dd-card:focus-visible img{transform:scale(1.05)}
-.dd-card small{font:500 10px/1 var(--f-mono);letter-spacing:.18em;color:var(--lacquer)}
-.dd-card b{font:400 18px/1.1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
-.dd-quick{display:grid;align-content:start;border-left:1px solid var(--line);padding-left:24px}
-.dd-quick a{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--paper);font-weight:600;font-size:14px}
-.dd-quick a:hover{color:var(--lacquer)}
-
-/* ---------- menu plein écran : aperçu photo + accès rapides ---------- */
-.menu-prev{display:none;margin:0;position:relative;overflow:hidden;border:1px solid rgba(192,192,192,.22);aspect-ratio:3/4;max-height:calc(100svh - var(--header-h) - 80px);background:var(--ink-2)}
-.menu-prev img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;transition:opacity .3s}
-.menu-prev img.out{opacity:0}
-.menu-prev figcaption{position:absolute;left:14px;bottom:12px;font:500 11px/1.3 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--paper);text-shadow:0 1px 8px #000}
-@media (min-width:1100px){.menu-in{grid-template-columns:minmax(0,1.35fr) minmax(0,.72fr) minmax(0,.85fr)}.menu-prev{display:block}}
-.quick{display:grid;gap:10px}
-.quick ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.menu aside .quick a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;color:var(--paper)}
-.menu aside .quick a:hover,.menu aside .quick a:focus-visible{border-color:var(--lacquer);color:var(--paper)}
-
-
-/* ---------- tarifs ---------- */
-.tarifs-bloc{margin-top:clamp(36px,5vw,64px)}
-.tarifs-bloc>h3{font-size:clamp(22px,2.4vw,32px);line-height:1.1;margin-bottom:6px}
-.tarifs-bloc>.sous{color:var(--paper-dim);font-size:15px;line-height:1.6;margin-bottom:20px;max-width:64ch}
-.tarifs-grille{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
-.tarif{display:flex;flex-direction:column;gap:10px;padding:20px 18px 18px;border:1px solid var(--line);background:var(--ink-2);position:relative}
-.tarif.on{border-color:rgba(192,192,192,.4)}
-.tarif h4{font:600 15px/1.35 var(--f-body);margin:0;letter-spacing:.02em}
-.tarif .detail{color:var(--paper-dim);font-size:14px;line-height:1.5;margin:0}
-.tarif .prix{font:400 clamp(40px,4.4vw,56px)/1 var(--f-display);color:var(--paper);letter-spacing:.02em;margin-top:auto}
-.tarif .prix small{font:500 12px/1 var(--f-mono);letter-spacing:.14em;color:var(--brass);margin-left:6px}
-.tarif .trois{font:500 12px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin:-4px 0 0}
-.tarif .btn{justify-content:center;min-height:48px;box-sizing:border-box;margin-top:6px;width:100%;text-align:center}
-.tarif .bientot{font:500 11px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lacquer);margin:0}
-.tarif.off .prix{color:var(--paper-dim)}
-.tarifs-avis{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px;padding:14px 16px;border-left:3px solid var(--lacquer);background:rgba(184,29,44,.1);color:var(--paper);font-size:15px;line-height:1.5}
-.tarifs-avis a{color:var(--paper);font-weight:600;display:inline-block;min-height:44px;line-height:44px}
-.tarifs-foot{margin-top:clamp(28px,4vw,48px);padding-top:18px;border-top:1px solid var(--line);color:var(--paper-dim);font-size:14px;line-height:1.6;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
-.tarifs-foot b{color:var(--paper);font-weight:600}
-.tarifs-nojs{color:var(--paper-dim);font-size:15px;line-height:1.7}
-.tarifs-nojs a{color:var(--paper);font-weight:600}
-@media (min-width:900px){.tarifs-bloc[data-groupe="annuel"] .tarifs-grille{grid-template-columns:repeat(3,minmax(0,1fr))}.tarifs-bloc[data-groupe="formule"] .tarifs-grille{grid-template-columns:repeat(4,minmax(0,1fr))}.tarifs-bloc[data-groupe="licence"] .tarifs-grille{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:520px){.tarifs-grille{grid-template-columns:minmax(0,1fr)}.tarif{padding:18px 16px 16px}}
-
-/* ---------- sections pleine largeur (rythme : grille, planning, galerie, bandeau) ---------- */
-.sec{position:relative;z-index:2;background:var(--ink);border-top:1px solid var(--line)}
-.sec-in{max-width:1440px;margin:0 auto;padding:clamp(72px,10vw,140px) var(--gut-r) clamp(56px,7vw,110px) var(--gut-l)}
-@media (min-width:900px){.sec-in{padding-left:max(24px,4vw);padding-right:max(24px,4vw)}}
-@media (min-width:1100px){.sec-in,.planning-inner{padding-left:max(96px,4vw);padding-right:max(96px,4vw)}}
-.sec-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(32px,4vw,56px)}
-.sec-head h2{font-size:clamp(36px,5vw,76px);line-height:1;margin-top:18px}
-.sec-head h2 em{font-style:normal;color:var(--lacquer)}
-.sec-head .meta{color:var(--paper-dim);font-size:15px;line-height:1.6;max-width:46ch}
-@media (max-width:899px){.sec-head{grid-template-columns:minmax(0,1fr)}}
-
-/* cartes disciplines : 3:4, 4 colonnes / 2 colonnes / rail à glisser sur téléphone */
-.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
-@media (min-width:1280px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.card{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4;background:var(--ink-2);border:1px solid rgba(192,192,192,.18)}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2;filter:brightness(.82);transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .4s}
-.card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(11,11,13,.97) 0%,rgba(11,11,13,.72) 36%,rgba(11,11,13,0) 66%)}
-.card::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--lacquer);transform:scaleX(0);transform-origin:left;transition:transform .5s}
-.card:hover img,.card:focus-within img{transform:scale(1.05);filter:brightness(.95)}
-.card:hover::after,.card:focus-within::after{transform:scaleX(1)}
-.card .n{position:absolute;top:16px;left:18px;font:500 12px/1 var(--f-mono);letter-spacing:.16em;color:var(--paper)}
-.card-body{display:grid;gap:10px;padding:20px}
-.card .tag{font:500 10px/1.3 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
-.card h3{font-size:clamp(22px,1.9vw,30px);line-height:1.05}
-.card p{font-size:14px;color:var(--paper-dim);line-height:1.5}
-.card-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid var(--line);font-weight:600;font-size:14px;text-decoration:none;color:var(--paper)}
-.card-link::after{content:"";position:absolute;inset:0;z-index:1}
-.card-link i{display:block;width:22px;height:1px;background:var(--lacquer);transition:width .3s}
-.card:hover .card-link i{width:40px}
-.rail-prog{display:none;height:1px;background:var(--line);margin-top:18px}
-.rail-prog i{display:block;height:100%;background:var(--lacquer);transform:scaleX(.25);transform-origin:0 50%}
-@media (max-width:767px){
-  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:calc(-1 * var(--gut-l));margin-right:calc(-1 * var(--gut-r));padding-left:var(--gut-l);padding-right:var(--gut-r);scroll-padding-left:var(--gut-l);scrollbar-width:none;overscroll-behavior-x:contain}
-  .cards::-webkit-scrollbar{display:none}
-  .card{flex:0 0 min(80vw,340px);aspect-ratio:4/5;scroll-snap-align:start}
-  .rail-prog{display:block}
-}
-
-/* galerie plein cadre : défilement horizontal épinglé (ordinateur), rail à glisser (téléphone) */
-.gal{position:relative;z-index:2;background:var(--ink);border-top:1px solid var(--line)}
-.gal-sticky{position:relative;overflow:hidden}
-.gal-track{display:flex;align-items:center;gap:clamp(16px,3vw,56px);padding:clamp(72px,10vw,120px) var(--gut-r) 28px var(--gut-l);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut-l);scroll-padding-right:var(--gut-r);scrollbar-width:none;overscroll-behavior-x:contain}
-.gal-track::-webkit-scrollbar{display:none}
-.gal-intro{flex:0 0 min(80vw,440px);scroll-snap-align:start;display:grid;gap:18px;align-self:center}
-.gal-intro h2{font-size:clamp(36px,5vw,76px);line-height:1}
-.gal-intro h2 em{font-style:normal;color:var(--lacquer)}
-.gal-intro p:not(.label){color:var(--paper-dim);font-size:15px;max-width:40ch}
-.gal-hint{display:inline-flex;align-items:center;gap:12px;font:500 11px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--paper-dim)}
-.gal-hint i{display:block;width:40px;height:1px;background:var(--lacquer)}
-.gal-item{flex:0 0 auto;margin:0;scroll-snap-align:center;display:grid;gap:10px}
-.gal-item.up{align-self:flex-start}.gal-item.down{align-self:flex-end}
-.gal-open{display:block;padding:0;border:1px solid rgba(192,192,192,.2);background:var(--ink-2);cursor:zoom-in;overflow:hidden}
-.gal-open img{display:block;width:auto;object-fit:cover;object-position:50% 30%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.gal-open:hover img,.gal-open:focus-visible img{transform:scale(1.04)}
-.gal-item.t-tall img{height:min(62svh,560px);aspect-ratio:2/3}
-.gal-item.t-small img{height:min(44svh,400px);aspect-ratio:4/5}
-.gal-item figcaption{display:flex;gap:12px;font:500 11px/1.3 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--paper-dim)}
-.gal-item figcaption b{font-weight:500;color:var(--lacquer)}
-.gal-foot{display:flex;align-items:center;gap:20px;padding:0 var(--gut-r) clamp(48px,6vw,80px) var(--gut-l);font:500 11px/1 var(--f-mono);letter-spacing:.2em;color:var(--paper-dim)}
-.gal-prog{flex:1;height:1px;background:var(--line)}
-.gal-prog i{display:block;height:100%;background:var(--lacquer);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
-@media (min-width:900px){.gal-track,.gal-foot{padding-left:max(24px,4vw);padding-right:max(24px,4vw)}}
-@media (min-width:1100px){.gal-track,.gal-foot{padding-left:max(96px,4vw);padding-right:max(96px,4vw)}}
-.gal.is-pinned .gal-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
-.gal.is-pinned .gal-track{flex:1;min-height:0;width:max-content;overflow:visible;scroll-snap-type:none;padding-top:calc(var(--header-h) + 32px);padding-bottom:24px;will-change:transform}
-.gal.is-pinned .gal-item.t-tall img{height:min(64vh,620px)}
-.gal.is-pinned .gal-item.t-small img{height:min(44vh,420px)}
-.gal.is-pinned .gal-foot{padding-bottom:36px}
-
-/* visionneuse plein cadre */
-html.lb-open,html.lb-open body{overflow:hidden}
-.lb{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:rgba(11,11,13,.98);color:var(--paper)}
-.lb::backdrop{background:rgba(11,11,13,.92)}
-.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.lb-top,.lb-bot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
-.lb-bot{padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
-.lb-n{font:500 12px/1 var(--f-mono);letter-spacing:.2em;color:var(--paper-dim)}
-.lb-n b{color:var(--lacquer);font-weight:500}
-.lb-fig{margin:0 16px;min-height:0;position:relative;touch-action:pan-y}
-.lb-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.lb-cap{flex:1;text-align:center;font:500 11px/1.4 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--paper)}
-.lb button{display:inline-grid;place-items:center;min-width:48px;min-height:48px;padding:0 14px;background:transparent;color:var(--paper);border:1px solid var(--line);cursor:pointer;font:600 14px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase}
-.lb button:hover{border-color:var(--paper)}
-
-/* bandeau plein écran (parallaxe légère) */
-.bandeau{position:relative;z-index:2;overflow:hidden;isolation:isolate;min-height:min(100svh,860px);display:grid;grid-template-columns:minmax(0,1fr);align-items:end;background:var(--ink);border-top:1px solid var(--line)}
-.bandeau picture,.bandeau img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;z-index:-2;display:block}
-.bandeau img{will-change:transform}
-.bandeau::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(11,11,13,.96) 0%,rgba(11,11,13,.35) 55%,rgba(11,11,13,.55) 100%)}
-.bd-in{box-sizing:border-box;width:100%;max-width:1440px;margin:0 auto;padding:clamp(96px,14vw,180px) var(--gut-r) clamp(56px,8vw,110px) var(--gut-l);display:grid;grid-template-columns:minmax(0,1fr);gap:22px;justify-items:center;text-align:center}
-.bd-in h2{font-size:clamp(44px,8.4vw,132px);line-height:.95;text-shadow:0 4px 30px rgba(0,0,0,.6)}
-.bd-in h2 em{font-style:normal;color:var(--lacquer)}
-.bd-in p:not(.label){color:var(--paper);max-width:52ch;font-size:clamp(15px,1.3vw,18px)}
-.bd-in .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-
-/* plan du site (pied de page) */
-.sitemap{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:32px;margin-top:40px}
-.sitemap div{display:grid;align-content:start}
-.sitemap .label{margin-bottom:8px}
-.sitemap a{display:flex;align-items:center;min-height:40px;text-decoration:none;color:var(--paper);font-size:15px}
-.sitemap a:hover{color:var(--lacquer)}
-@media (max-width:599px){.sitemap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sitemap div:last-child{grid-column:1/-1}}
-
-/* barre d'action persistante (téléphone et tablette) */
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:8px;padding:10px var(--gut-r) max(10px,env(safe-area-inset-bottom,0px)) var(--gut-l);
-  background:var(--ink);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.mbar.on{transform:none}
-html.menu-open .mbar{transform:translateY(110%)}
-.mbar-sec{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:8px;padding:0;background:none;border:0;color:var(--paper);cursor:pointer;text-align:left}
-.mbar-sec b{font:500 13px/1 var(--f-mono);color:var(--lacquer)}
-.mbar-sec small{font:500 11px/1 var(--f-mono);color:var(--paper-dim)}
-.mbar-sec em{font:600 12px/1.2 var(--f-body);font-style:normal;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mbar .btn{min-height:44px;padding:0 14px;font-size:13px;justify-content:center}
-@media (min-width:900px){.mbar{display:none}}
-@media (max-width:374px){.mbar-sec em{display:none}}
-@media (max-width:899px){.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.closing-inner{padding-bottom:110px}.bd-in{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
-
-@media (prefers-reduced-motion:reduce){.grain,.scroll-cue i{animation:none}.card img,.gal-open img,.dd-card img{transition:none}.mbar,.dd-panel{transition:none}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/accueil.css">
+<script src="assets/js/menu.js" defer></script>
+<script src="assets/js/animations.js" defer></script>
+<script src="assets/js/video-fond.js" defer></script>
+<script src="assets/js/planning.js" defer></script>
 </head>
-<body>
-
+<body class="accueil">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<!-- GABARIT:ENTETE (lot Claude — synchronisé par scripts/synchroniser-gabarit.mjs, ne pas modifier dans les pages) -->
 <header class="site-header">
-  <a class="brand" href="#accueil" aria-label="ZTEAM Boulogne, retour en haut">
-    <img src="media/logo.png" alt="Logo Z-TEAM BJJ Pirates" width="48" height="46">
-    <span><b>ZTEAM</b><small>BOULOGNE-BILLANCOURT</small></span>
-  </a>
-  <nav class="nav" aria-label="Navigation principale">
-    <a href="#club">Le club</a>
-    <div class="nav-dd" id="navDd">
-      <a href="#disciplines">Les cours</a>
-      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="ddPanel" aria-label="Afficher les disciplines et les accès rapides"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-      <div class="dd-panel" id="ddPanel">
-        <a class="dd-card" href="#planning" data-filtre="gi"><figure><img data-lazy-src="media/vignettes/gi.webp" alt="" width="720" height="960"></figure><small>01 · Avec kimono</small><b>Jiu-jitsu brésilien · Gi</b></a>
-        <a class="dd-card" href="#planning" data-filtre="nogi"><figure><img data-lazy-src="media/vignettes/nogi.webp" alt="" width="720" height="960"></figure><small>02 · Sans kimono</small><b>Grappling · No-Gi</b></a>
-        <a class="dd-card" href="#planning" data-filtre="jeunes"><figure><img data-lazy-src="media/vignettes/jeunes.webp" alt="" width="720" height="960"></figure><small>03 · 6 – 17 ans</small><b>Enfants &amp; ados</b></a>
-        <a class="dd-card" href="#planning" data-filtre="femmes"><figure><img data-lazy-src="media/vignettes/femmes.webp" alt="" width="720" height="960"></figure><small>04 · Le dimanche</small><b>Féminines</b></a>
-        <div class="dd-quick">
-          <p class="label" style="margin-bottom:6px">Accès rapides</p>
-          <a href="#disciplines">Les quatre disciplines <span aria-hidden="true">→</span></a>
-          <a href="#planning" data-filtre="debut">Créneaux débutants <span aria-hidden="true">→</span></a>
-          <a href="#planning" data-filtre="all">Toute la semaine <span aria-hidden="true">→</span></a>
-          <a href="#premiere">Première séance <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
-    <a href="#professeurs">Professeurs</a>
-    <a href="#planning">Planning</a>
-    <a href="#tarifs">Tarifs</a>
-    <a href="#premiere">Première séance</a>
-    <a href="#proteam">Pro team</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <div class="hd-right">
-    <a class="btn" href="#contact">Nous rejoindre</a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
-      <span class="lbl">Menu</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-    </button>
-  </div>
-  <div class="hd-progress" aria-hidden="true"><i id="progBar"></i></div>
-</header>
-
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu du site">
-  <div class="menu-in">
-    <nav aria-label="Toutes les sections">
-      <ol>
-        <li><a href="#accueil" data-preview-src="media/vignettes/zteam-4.webp" data-cap="Sur le tatami"><span class="n">01</span>Accueil</a></li>
-        <li><a href="#club" data-preview-src="media/vignettes/zteam-1.webp" data-cap="L’esprit du dojo"><span class="n">02</span>Le club</a></li>
-        <li><a href="#cours" data-preview-src="media/vignettes/zteam-2.webp" data-cap="Gi · la technique avant la force"><span class="n">03</span>Les cours</a></li>
-        <li><a href="#premiere" data-preview-src="media/vignettes/zteam-5.webp" data-cap="La transmission"><span class="n">04</span>Première séance</a></li>
-        <li><a href="#proteam" data-preview-src="media/vignettes/zteam-4.webp" data-cap="Le combat, en vrai"><span class="n">05</span>Pro team</a></li>
-        <li><a href="#tatami" data-preview-src="media/vignettes/zteam-6.webp" data-cap="No-Gi · progresser ensemble"><span class="n">06</span>Le tatami</a></li>
-        <li><a href="#contact" data-preview-src="media/vignettes/femmes.webp" data-cap="Le dojo vous attend"><span class="n">07</span>Contact</a></li>
-        <li><a href="#disciplines" data-preview-src="media/vignettes/nogi.webp" data-cap="Gi, No-Gi, jeunes, féminines"><span class="n">08</span>Disciplines</a></li>
-        <li><a href="#equipe" data-preview-src="media/equipe/filles.webp" data-cap="Les professeurs et l’équipe"><span class="n">09</span>L’équipe</a></li>
-        <li class="sub"><a href="#professeurs" data-preview-src="media/equipe/laurie.webp" data-cap="Les professeurs de la Z-Team">Professeurs</a></li>
-        <li class="sub"><a href="#champions" data-preview-src="media/equipe/seif.webp" data-cap="Nos champions">Champions</a></li>
-        <li><a href="#planning" data-preview-src="media/vignettes/gi.webp" data-cap="Sept jours sur sept"><span class="n">10</span>Planning</a></li>
-        <li><a href="#tarifs" data-preview-src="media/vignettes/zteam-2.webp" data-cap="Cotisations 2026–2027"><span class="n">11</span>Tarifs</a></li>
-        <li><a href="#galerie" data-preview-src="media/vignettes/zteam-1.webp" data-cap="Photographies · Clément Adou"><span class="n">12</span>Galerie</a></li>
-        <li><a href="#faq" data-preview-src="media/vignettes/jeunes.webp" data-cap="Avant de venir"><span class="n">13</span>Questions</a></li>
-      </ol>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="ZTEAM Boulogne, accueil">
+      <img src="media/logo.png" alt="" width="40" height="38">
+      <span><b>ZTEAM</b><small>JIU-JITSU BRÉSILIEN · DEPUIS 2002</small></span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="club/">Le club</a>
+      <a href="professeurs/">Professeurs</a>
+      <a href="champions/">Champions</a>
+      <a href="#planning">Planning</a>
+      <a href="tarifs/">Tarifs</a>
     </nav>
-    <figure class="menu-prev" aria-hidden="true"><img id="menuPrevImg" alt="" width="720" height="960"><figcaption id="menuPrevCap"></figcaption></figure>
-    <aside>
-      <p class="slogan-m">The Legacy of Warriors</p>
-      <div class="quick">
-        <p class="label">Accès rapides · planning</p>
-        <ul>
-          <li><a href="#planning" data-filtre="gi">Gi</a></li>
-          <li><a href="#planning" data-filtre="nogi">No-Gi</a></li>
-          <li><a href="#planning" data-filtre="debut">Débutants</a></li>
-          <li><a href="#planning" data-filtre="jeunes">Enfants &amp; ados</a></li>
-          <li><a href="#planning" data-filtre="femmes">Femmes</a></li>
-        </ul>
-      </div>
-      <p>Brazilian Jiu-Jitsu · Boulogne-Billancourt<br>Espace Forum, 92100 · 7 jours sur 7</p>
-      <a class="btn" href="#contact">Nous rejoindre</a>
-      <a class="btn ghost" href="#tarifs">Payer ma cotisation</a>
-      <p><a href="mailto:zteam.boulogne@gmail.com">zteam.boulogne@gmail.com</a><br><a href="https://www.instagram.com/zteambjj/" target="_blank" rel="noreferrer">@zteambjj ↗</a></p>
-    </aside>
+    <a class="btn header-cta" href="tarifs/">S’inscrire</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">Menu</button>
   </div>
+</header>
+<div class="menu-panel" id="menu-panel">
+  <nav aria-label="Menu">
+    <ul>
+      <li><a href="./">Accueil</a></li>
+      <li><a href="club/">Le club</a></li>
+      <li><a href="professeurs/">Professeurs</a></li>
+      <li><a href="champions/">Champions</a></li>
+      <li><a href="#planning">Planning</a></li>
+      <li><a href="tarifs/">Tarifs</a></li>
+    </ul>
+    <a class="btn" href="tarifs/">S’inscrire</a>
+  </nav>
 </div>
+<!-- /GABARIT:ENTETE -->
 
-<div class="stage" aria-hidden="true">
-  <!-- Boucle samouraï : il tranche, l'écran se déchire, les jiujitsukas continuent ; jouée une seule fois (hero), coupe au coup de sabre -->
-  <div class="samurai-stage"
-       data-samurai-src="video/samurai.mp4" data-samurai-src-mobile="video/samurai-mobile.mp4"
-       data-jiujitsu-src="video/jiujitsu.mp4" data-jiujitsu-src-mobile="video/jiujitsu-mobile.mp4"
-       data-poster="video/poster.webp" data-poster-mobile="video/poster-mobile.webp"
-       data-cut-time="3.0"></div>
-  <div class="tatami-still" id="tatamiStill"></div>
-  <div class="shade" id="shade"></div>
-  <div class="scene" data-scene="0"><figure class="ph" style="--op:50% 44%"><img src="media/zteam-4.webp" alt=""><figcaption>Sur le tatami · ZTEAM</figcaption></figure></div>
-  <div class="scene" data-scene="1"><figure class="ph" style="--op:50% 48%"><img src="media/zteam-2.webp" alt=""><figcaption>Gi · la technique avant la force</figcaption></figure></div>
-  <div class="scene" data-scene="2"><figure class="ph" style="--op:50% 30%"><img src="media/zteam-5.webp" alt=""><figcaption>La transmission</figcaption></figure></div>
-  <div class="scene" data-scene="3"><figure class="ph" style="--op:50% 52%"><img src="media/zteam-6.webp" alt=""><figcaption>No-Gi · progresser ensemble</figcaption></figure></div>
-  <div class="scene" data-scene="4"><figure class="ph" style="--op:50% 44%"><img src="media/zteam-4.webp" alt=""><figcaption>Le combat, en vrai</figcaption></figure></div>
-  <div class="scene" data-scene="5"><figure class="ph" style="--op:50% 24%"><img src="media/zteam-1.webp" alt=""><figcaption>L’esprit du dojo</figcaption></figure></div>
-  <canvas id="fog"></canvas>
-  <div class="vignette"></div>
-  <div class="grain" id="grain"></div>
-</div>
-
-<ul class="index" aria-label="Sections du site">
-  <li><a href="#accueil"><span class="t">Accueil</span><b>01</b></a></li>
-  <li><a href="#club"><span class="t">Le club</span><b>02</b></a></li>
-  <li><a href="#cours"><span class="t">Les cours</span><b>03</b></a></li>
-  <li><a href="#premiere"><span class="t">Première séance</span><b>04</b></a></li>
-  <li><a href="#proteam"><span class="t">Pro team</span><b>05</b></a></li>
-  <li><a href="#tatami"><span class="t">Le tatami</span><b>06</b></a></li>
-  <li><a href="#contact"><span class="t">Contact</span><b>07</b></a></li>
-  <li><a href="#disciplines"><span class="t">Disciplines</span><b>08</b></a></li>
-  <li><a href="#equipe"><span class="t">L’équipe</span><b>09</b></a></li>
-  <li><a href="#planning"><span class="t">Planning</span><b>10</b></a></li>
-  <li><a href="#tarifs"><span class="t">Tarifs</span><b>11</b></a></li>
-  <li><a href="#galerie"><span class="t">Galerie</span><b>12</b></a></li>
-  <li><a href="#faq"><span class="t">Questions</span><b>13</b></a></li>
-</ul>
-
-<main>
-  <section class="hero" id="accueil" data-sec="Accueil">
-    <div class="hero-title" id="heroTitle">
-      <h1 class="zt" aria-label="Z-TEAM Boulogne">
-        <svg viewBox="0 0 1000 290" aria-hidden="true">
-          <defs>
-            <path id="arcTop" d="M 40 300 Q 500 100 960 300"/>
-            <linearGradient id="lac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e03a49"/><stop offset="1" stop-color="#8f1421"/></linearGradient>
-          </defs>
-          <text font-family="Anton, Impact, 'Arial Narrow', sans-serif" font-weight="400" font-size="285" letter-spacing="4" text-anchor="middle" fill="#f4f4f4" stroke="#0b0b0d" stroke-width="10" stroke-linejoin="round" paint-order="stroke"><textPath href="#arcTop" startOffset="50%"><tspan fill="url(#lac)">Z</tspan>-TEAM</textPath></text>
-        </svg>
-      </h1>
-      <p class="slogan">The Legacy of Warriors</p>
-    </div>
-    <div class="hero-foot" id="heroFoot">
-      <p class="label">Boulogne-Billancourt · depuis 2002</p>
-      <p class="bjj">Brazilian<span>Jiu-Jitsu</span></p>
-      <p class="tag">Jū, la souplesse. Jutsu, l’art. Le reste se forge sur le tatami.</p>
-      <div class="row">
-        <a class="btn" href="#disciplines">Choisir ma voie</a>
-        <a class="btn ghost" href="#premiere">Première séance</a>
+<main id="contenu">
+  <section class="hero" id="accueil" aria-labelledby="heroTitre">
+    <video class="hero-video" data-src="video/jiujitsu.mp4" data-src-mobile="video/jiujitsu-mobile.mp4" poster="video/poster.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <button class="hero-pause" type="button" aria-label="Pause de la vidéo de fond" hidden>Pause</button>
+    <div class="wrap hero-in">
+      <p class="kicker hero-k">ZTEAM · Boulogne-Billancourt · depuis 2002</p>
+      <h1 id="heroTitre">La technique<br>avant la <em>force.</em></h1>
+      <p class="hero-sub">Jiu-jitsu brésilien et grappling, sept jours sur sept. Que vous montiez sur un tatami pour la première fois ou que vous prépariez un championnat, vous avez votre place ici.</p>
+      <div class="hero-cta">
+        <a class="btn" href="tarifs/">S’inscrire</a>
+        <a class="btn ghost" href="#planning">Voir le planning</a>
       </div>
-    </div>
-    <div class="hero-loc" id="heroLoc">
-      <p>BOULOGNE-BILLANCOURT<br>ESPACE FORUM · 92100</p>
-      <span class="scroll-cue"><i></i>DÉFILEZ</span>
+      <p class="hero-motto">The Legacy of Warriors</p>
     </div>
   </section>
 
-  <section class="chapter" id="club" data-ch="0" data-sec="Le club">
-    <div class="chapter-inner"><div class="copy">
-      <p class="label"><span class="secn">02</span>Le club · Boulogne-Billancourt</p>
-      <h2>Plus de vingt ans de tatami. Une seule <em>voie.</em></h2>
-      <p class="lead">Depuis 2002, la ZTEAM transmet le jiu-jitsu brésilien à Boulogne. Un art de patience, où l’on apprend à céder pour mieux reprendre.</p>
-      <p>Débutant ou compétiteur, chacun trouve ici sa place. La technique se transmet de main en main, et le respect du partenaire précède toute victoire.</p>
-    </div></div>
-  </section>
-
-  <section class="chapter" id="cours" data-ch="1" data-sec="Les cours">
-    <div class="chapter-inner"><div class="copy">
-      <p class="label"><span class="secn">03</span>Les cours</p>
-      <h2>À chacun sa <em>garde.</em></h2>
-      <ul class="list">
-        <li><b>Jiu-jitsu brésilien · Gi</b><span>Avec kimono. Contrôles, positions et soumissions au sol, du premier cours à la compétition.</span></li>
-        <li><b>Grappling · No-Gi</b><span>Sans kimono, avec des contrôles directs sur le corps.</span></li>
-        <li><b>Enfants &amp; ados</b><span>Créneaux Kids, Ados et Juvéniles au planning 2026/2027.</span></li>
-        <li><b>Féminines</b><span>Un créneau Gi 100 % femmes chaque dimanche, de 17:00 à 18:30.</span></li>
-      </ul>
-      <div class="reels"><a class="textlink" href="#disciplines">Les quatre disciplines ↓</a><a class="textlink" href="#planning">Le planning de la semaine ↓</a></div>
-    </div></div>
-  </section>
-
-  <section class="chapter" id="premiere" data-ch="2" data-sec="Première séance">
-    <div class="chapter-inner"><div class="copy">
-      <p class="label"><span class="secn">04</span>Votre première séance</p>
-      <h2>Le premier salut est le plus <em>important.</em></h2>
-      <ol class="steps">
-        <li><div><b>Choisissez votre pratique</b><span>Kimono, grappling, enfants ou féminines.</span></div></li>
-        <li><div><b>Écrivez au club</b><span>Confirmez l’horaire, l’équipement et les modalités d’accueil.</span></div></li>
-        <li><div><b>Rejoignez-nous sur le tatami</b><span>Entraînements 7 jours sur 7 : choisissez votre créneau dans le planning.</span></div></li>
+  <section class="section jjb" id="jjb" aria-labelledby="jjbTitre">
+    <div class="wrap jjb-grid">
+      <div class="section-head reveal">
+        <p class="kicker">Pour bien commencer</p>
+        <h2 id="jjbTitre">Le jiu-jitsu brésilien, <em>c’est quoi ?</em></h2>
+      </div>
+      <ol class="jjb-points">
+        <li class="reveal"><span>01</span><h3>Un combat qui se joue au sol</h3><p>Un art martial et un sport de combat. On y contrôle son partenaire, on le renverse, on l’amène à abandonner par une clé ou un étranglement, sans frappe.</p></li>
+        <li class="reveal" data-delay="80"><span>02</span><h3>Né du judo, grandi au Brésil</h3><p>Issu du judo et du jiu-jitsu japonais, il a été développé au Brésil au XXᵉ siècle, notamment par la famille Gracie.</p></li>
+        <li class="reveal" data-delay="160"><span>03</span><h3>Le levier bat le poids</h3><p>Technique, placement et leviers permettent de contrôler quelqu’un de plus lourd ou de plus fort que soi.</p></li>
+        <li class="reveal" data-delay="240"><span>04</span><h3>Une ceinture après l’autre</h3><p>Blanche, bleue, violette, marron, noire, avec des ceintures propres aux enfants. On le pratique à tout âge, et chacun avance à son rythme.</p></li>
       </ol>
-      <p>Tarifs et adhésion : <a href="#tarifs">voir les tarifs 2026–2027</a>.</p>
-    </div></div>
+    </div>
   </section>
 
-  <section class="chapter" id="proteam" data-ch="3" data-sec="Pro team">
-    <div class="chapter-inner"><div class="copy">
-      <p class="label"><span class="secn">05</span>Grandir avec la ZTEAM</p>
-      <h2>De la ceinture blanche à la <em>pro team.</em></h2>
-      <div class="stat"><strong>+50</strong><span>athlètes engagés pour<br>la détection Z PRO TEAM</span></div>
-      <div class="reels">
-        <a class="reel" href="https://www.instagram.com/zteambjj/reel/Dd_4OljofQi/" target="_blank" rel="noreferrer"><img src="media/reel-proteam.webp" alt=""><span><small>Reel</small><b>Détection Z PRO TEAM</b></span></a>
-        <a class="reel" href="https://www.instagram.com/zteambjj/reel/DfSTkjFoO7n/" target="_blank" rel="noreferrer"><img src="media/reel-combat.webp" alt=""><span><small>Open CFJJB 2026</small><b>Le combat, en vrai</b></span></a>
+  <section class="section histoire" id="histoire" aria-labelledby="histTitre">
+    <div class="wrap histoire-grid">
+      <figure class="histoire-ph reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/zteam-5-480.avif 480w, assets/img/opt/zteam-5-960.avif 960w, assets/img/opt/zteam-5-1267.avif 1267w" sizes="(min-width:900px) 45vw, 100vw"><img srcset="assets/img/opt/zteam-5-480.webp 480w, assets/img/opt/zteam-5-960.webp 960w, assets/img/opt/zteam-5-1267.webp 1267w" sizes="(min-width:900px) 45vw, 100vw" src="media/zteam-5.webp" alt="Un professeur de la ZTEAM montre un geste à un élève sur le tatami" width="1600" height="2400" loading="lazy" decoding="async"></picture></figure>
+      <div class="histoire-txt">
+        <p class="kicker reveal">Notre histoire</p>
+        <h2 id="histTitre" class="reveal">Plus de vingt ans de <em>tatami.</em></h2>
+        <p class="lead reveal">Le club est né en 2002, autour du grappling, avec Flavio Peroba. Il est ensuite passé au jiu-jitsu brésilien avec Hakim, puis Zakaria Arabe <span class="todo">[À VÉRIFIER : orthographe]</span> l’a mené pendant de longues années.</p>
+        <p class="reveal">Une cinquantaine de ceintures noires ont commencé chez nous en ceinture de couleur. Plusieurs ont ensuite ouvert leur propre club. Aujourd’hui, la ZTEAM est affiliée à la GF Team et menée par son équipe de professeurs.</p>
+        <dl class="histoire-chiffres reveal">
+          <div><dt>Depuis</dt><dd>2002</dd></div>
+          <div><dt>Ceintures noires formées</dt><dd>≈ 50</dd></div>
+          <div><dt>Affiliation</dt><dd>GF Team</dd></div>
+        </dl>
+        <a class="textlink reveal" href="club/">Toute l’histoire du club <span aria-hidden="true">→</span></a>
       </div>
-    </div></div>
+    </div>
   </section>
 
-  <section class="chapter" id="tatami" data-ch="4" data-sec="Le tatami">
-    <div class="chapter-inner"><div class="copy">
-      <p class="label"><span class="secn">06</span>La vie du dojo</p>
-      <h2>On arrive seul. On repart en <em>équipage.</em></h2>
-      <p class="lead">Chaque partenaire est un maître le temps d’un round. Chaque chute, une leçon que l’on ne rend pas.</p>
-      <a class="textlink" href="https://www.instagram.com/zteambjj/" target="_blank" rel="noreferrer">Suivre @zteambjj sur Instagram ↗</a>
-    </div></div>
-  </section>
-
-  <section class="chapter" id="contact" data-ch="5" data-sec="Contact">
-    <div class="chapter-inner"><div class="copy">
-      <p class="label"><span class="secn">07</span>On se retrouve au dojo</p>
-      <h2>Le tatami vous <em>attend.</em></h2>
-      <div class="contact-lines">
-        <div><span class="label">Le dojo</span><span class="val">1674 rue du Vieux Pont de Sèvres, Espace Forum, 92100 Boulogne-Billancourt</span><a class="textlink" href="https://maps.app.goo.gl/yin25PdWNdTi6LxL8" target="_blank" rel="noreferrer">Ouvrir l’itinéraire ↗</a></div>
-        <div><span class="label">E-mail</span><span class="val"><span id="mail">zteam.boulogne@gmail.com</span><button class="copybtn" id="copyMail" type="button">Copier</button></span></div>
-        <div><span class="label">Instagram</span><a class="val" href="https://www.instagram.com/zteambjj/" target="_blank" rel="noreferrer">@zteambjj ↗</a></div>
+  <section class="section planning" id="planning" aria-labelledby="plTitre">
+    <div class="wrap">
+      <div class="pl-head">
+        <div class="section-head">
+          <p class="kicker">Planning · saison 2026–2027</p>
+          <h2 id="plTitre">Sept jours sur le <em>tatami.</em></h2>
+          <p class="lead">Espace Forum, à Boulogne-Billancourt. L’inscription donne aussi accès au Dojo de Paris, du lundi au jeudi.</p>
+        </div>
+        <div class="pl-facts" id="plFacts"></div>
       </div>
-    </div></div>
+      <div class="pl-bar">
+        <div class="chips" id="plChips" role="group" aria-label="Filtrer les cours"></div>
+        <span class="pl-count" id="plCount" aria-live="polite"></span>
+      </div>
+      <div class="week" id="week"></div>
+      <noscript><p class="lead">Le planning s’affiche avec JavaScript. Il est aussi publié sur Instagram : <a href="https://www.instagram.com/zteambjj/" target="_blank" rel="noreferrer">@zteambjj</a>.</p></noscript>
+      <div class="pl-note">
+        <span>Libre encadré : entraînement libre, en Gi ou No-Gi, sous l’œil d’un encadrant.</span>
+        <span>Dojo de Paris (Porte de Châtillon) : accès du lundi au jeudi avec l’adhésion ZTEAM <span class="todo">[À COMPLÉTER : horaires]</span></span>
+        <span>Les cours : <a href="club/#cours">Gi, No-Gi, Kidz, Girlz et Z Pro Team</a></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section profs" id="professeurs" aria-labelledby="profTitre">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Professeurs et encadrement</p>
+        <h2 id="profTitre">Ceux qui vous <em>transmettent.</em></h2>
+      </div>
+      <ul class="profs-grid">
+        <li class="reveal"><a href="professeurs/#hadi"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/hadi-480.avif 480w, assets/img/opt/hadi-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/hadi-480.webp 480w, assets/img/opt/hadi-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/hadi.webp" alt="Hadi, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Hadi</b><small>Ceinture noire</small></a></li>
+        <li class="reveal" data-delay="60"><a href="professeurs/#momen"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/momen-480.avif 480w, assets/img/opt/momen-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/momen-480.webp 480w, assets/img/opt/momen-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/momen.webp" alt="Momen, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Momen</b><small>Ceinture noire</small></a></li>
+        <li class="reveal" data-delay="120"><a href="professeurs/#ilyes"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/ilyes-480.avif 480w, assets/img/opt/ilyes-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/ilyes-480.webp 480w, assets/img/opt/ilyes-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/ilyes.webp" alt="Ilyes, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Ilyes</b><small>Ceinture noire</small></a></li>
+        <li class="reveal" data-delay="180"><a href="professeurs/#mehdi"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/mehdi-480.avif 480w, assets/img/opt/mehdi-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/mehdi-480.webp 480w, assets/img/opt/mehdi-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/mehdi.webp" alt="Mehdi, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Mehdi</b><small>Ceinture noire</small></a></li>
+        <li class="reveal" data-delay="240"><a href="professeurs/#laurie"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/laurie-480.avif 480w, assets/img/opt/laurie-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/laurie-480.webp 480w, assets/img/opt/laurie-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/laurie.webp" alt="Laurie, professeure du cours féminin de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Laurie</b><small>Ceinture noire · cours féminin</small></a></li>
+        <li class="reveal" data-delay="300"><a href="professeurs/#basil"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/basil-480.avif 480w, assets/img/opt/basil-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/basil-480.webp 480w, assets/img/opt/basil-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/basil.webp" alt="Basil, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Basil</b><small>Équipe de France</small></a></li>
+      </ul>
+      <a class="textlink" href="professeurs/">Parcours et grades des professeurs <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="section champs" id="champions" aria-labelledby="champTitre">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Nos champions</p>
+        <h2 id="champTitre">Nos couleurs, sur les tatamis du <em>monde.</em></h2>
+      </div>
+      <ul class="champs-grid">
+        <li class="reveal"><a href="champions/#seif"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/seif-480.avif 480w, assets/img/opt/seif-720.avif 720w" sizes="(min-width:900px) 50vw, 100vw"><img srcset="assets/img/opt/seif-480.webp 480w, assets/img/opt/seif-720.webp 720w" sizes="(min-width:900px) 50vw, 100vw" src="media/equipe/seif.webp" alt="Seif-Eddine Houmine, médaille au cou" width="720" height="900" loading="lazy" decoding="async"></picture></figure><div><b>Seif-Eddine Houmine</b><small>Double champion du monde, ceinture noire adulte</small></div></a></li>
+        <li class="reveal" data-delay="100"><a href="champions/#camille"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/camille-480.avif 480w, assets/img/opt/camille-720.avif 720w" sizes="(min-width:900px) 50vw, 100vw"><img srcset="assets/img/opt/camille-480.webp 480w, assets/img/opt/camille-720.webp 720w" sizes="(min-width:900px) 50vw, 100vw" src="media/equipe/camille.webp" alt="Camille Mai-Tam Coué, médaille d’or à la main" width="720" height="900" loading="lazy" decoding="async"></picture></figure><div><b>Camille Mai-Tam Coué</b><small>Championne Open Class IBJJF Paris Fall 2026 · Équipe de France</small></div></a></li>
+      </ul>
+      <a class="textlink" href="champions/">Tous les palmarès <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="section tarifs-apercu" id="tarifs" aria-labelledby="tarTitre">
+    <div class="wrap tarifs-box reveal">
+      <div>
+        <p class="kicker">Tarifs et inscription · 2026–2027</p>
+        <h2 id="tarTitre">À partir de <em>30&nbsp;€</em> la semaine.</h2>
+        <p class="lead">Formules sans engagement d’une semaine à un semestre. Les cotisations annuelles (adultes, étudiants, enfants, féminines) ouvrent bientôt. Les formules courtes se paient dès maintenant en ligne sur HelloAsso.</p>
+      </div>
+      <div class="tarifs-cta">
+        <a class="btn" href="https://www.helloasso.com/associations/a-m-j-boulogne-billancourt/adhesions/z-team-boulogne-adhesion-saison-2026-2027-2" target="_blank" rel="noopener">Payer une formule sur HelloAsso <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="tarifs/">Toutes les formules</a>
+      </div>
+    </div>
   </section>
 </main>
 
-<section class="sec" id="disciplines" aria-labelledby="discTitle" data-sec="Disciplines">
-  <div class="sec-in">
-    <div class="sec-head">
-      <div><p class="label"><span class="secn">08</span>Les disciplines</p><h2 id="discTitle">Quatre voies, un même <em>tatami.</em></h2></div>
-      <p class="meta">Choisissez votre pratique : chaque carte ouvre le planning de la semaine, déjà filtré sur vos créneaux.</p>
-    </div>
-    <ul class="cards" id="cards" aria-label="Disciplines">
-      <li class="card"><img src="media/vignettes/gi.webp" alt="Deux pratiquants en kimono noir travaillent au sol pendant l’entraînement" width="720" height="960" loading="lazy" decoding="async"><span class="n">01</span>
-        <div class="card-body"><span class="tag">Avec kimono</span><h3>Jiu-jitsu brésilien · Gi</h3><p>Avec kimono. Contrôles, positions et soumissions au sol, du premier cours à la compétition.</p><a class="card-link" href="#planning" data-filtre="gi">Voir les créneaux Gi <i aria-hidden="true"></i></a></div></li>
-      <li class="card"><img src="media/vignettes/nogi.webp" alt="Deux pratiquants en rashguard luttent au sol" width="720" height="960" loading="lazy" decoding="async"><span class="n">02</span>
-        <div class="card-body"><span class="tag">Sans kimono</span><h3>Grappling · No-Gi</h3><p>Sans kimono, avec des contrôles directs sur le corps.</p><a class="card-link" href="#planning" data-filtre="nogi">Voir les créneaux No-Gi <i aria-hidden="true"></i></a></div></li>
-      <li class="card"><img src="media/vignettes/jeunes.webp" alt="Un professeur ceinture noire explique un geste" width="720" height="960" loading="lazy" decoding="async"><span class="n">03</span>
-        <div class="card-body"><span class="tag">Kids 6–9 · Ados 10–13 · Juvéniles 14–17</span><h3>Enfants &amp; ados</h3><p>Créneaux Kids, Ados et Juvéniles au planning 2026/2027.</p><a class="card-link" href="#planning" data-filtre="jeunes">Voir les créneaux jeunes <i aria-hidden="true"></i></a></div></li>
-      <li class="card"><img src="media/vignettes/femmes.webp" alt="L’équipe féminine de la ZTEAM réunie sur le tatami" width="720" height="960" loading="lazy" decoding="async"><span class="n">04</span>
-        <div class="card-body"><span class="tag">Dimanche · 17:00 – 18:30</span><h3>Féminines</h3><p>Un créneau Gi 100 % femmes chaque dimanche, de 17:00 à 18:30, avec Laurie, ceinture noire.</p><a class="card-link" href="#planning" data-filtre="femmes">Voir le créneau féminin <i aria-hidden="true"></i></a></div></li>
-    </ul>
-    <div class="rail-prog" aria-hidden="true"><i id="cardsProg"></i></div>
-  </div>
-</section>
 
-<section class="sec" id="equipe" aria-labelledby="eqTitle" data-sec="L’équipe">
-  <div class="sec-in">
-    <div class="sec-head">
-      <div><p class="label"><span class="secn">09</span>L’équipe</p><h2 id="eqTitle">Ceux qui vous <em>transmettent.</em></h2></div>
-      <p class="meta">Les professeurs de la ZTEAM, et celles et ceux qui portent ses couleurs sur les tatamis du monde.</p>
-    </div>
-    <div class="team-cat" id="professeurs" role="group" aria-labelledby="profTitle">
-      <div class="team-sub first"><h3 id="profTitle">Nos <em>professeurs</em></h3></div>
-      <ul class="team-grid profs" aria-label="Nos professeurs">
-        <li><figure><img src="media/equipe/mehdi.webp" alt="Mehdi, professeur de la Z-Team" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur de la Z-Team</small><b>Mehdi</b></li>
-        <li><figure><img src="media/equipe/basil.webp" alt="Basil, professeur de la Z-Team" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur de la Z-Team</small><b>Basil</b></li>
-        <li><figure><img src="media/equipe/ilyes.webp" alt="Ilyes, professeur de la Z-Team" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur de la Z-Team</small><b>Ilyes</b></li>
-        <li><figure><img src="media/equipe/momen.webp" alt="Momen, professeur de la Z-Team" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur de la Z-Team</small><b>Momen</b></li>
-        <li><figure><img src="media/equipe/hadi.webp" alt="Hadi, professeur de la Z-Team" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeur de la Z-Team</small><b>Hadi</b></li>
-        <li><figure><img src="media/equipe/laurie.webp" alt="Laurie, professeure de la Z-Team, ceinture noire, sourit en kimono noir au bord du tatami" width="720" height="900" loading="lazy" decoding="async"></figure><small>Professeure de la Z-Team</small><b>Laurie</b></li>
-      </ul>
-    </div>
-    <div class="team-cat" id="champions" role="group" aria-labelledby="champTitle">
-      <div class="team-sub"><h3 id="champTitle">Nos <em>champions</em></h3></div>
-      <ul class="team-grid stars" aria-label="Nos champions">
-        <li><figure><img src="media/equipe/seif.webp" alt="Seif, champion du monde de jiu-jitsu, médaille au cou et bouquet à la main" width="720" height="900" loading="lazy" decoding="async"></figure><small>Champion du monde</small><b>Seif</b></li>
-        <li><figure><img src="media/equipe/camille.webp" alt="Camille, championne, montrant sa médaille d’or" width="720" height="900" loading="lazy" decoding="async"></figure><small>Championne</small><b>Camille</b><p>Titrée sur plusieurs fédérations.</p></li>
-      </ul>
-    </div>
-    <div class="team-cat" id="filles" role="group" aria-labelledby="fillesTitle">
-    <div class="team-sub"><h3 id="fillesTitle">L’équipe des <em>filles</em></h3><a class="textlink" href="#planning" data-filtre="femmes">Voir le créneau féminin ↓</a></div>
-    <p class="team-role">Laurie · Professeure du cours des filles</p>
-    <figure class="team-wide"><img src="media/equipe/filles.webp" alt="Photo de groupe de l’équipe féminine de la ZTEAM, en kimono sur le tatami" width="1600" height="1437" loading="lazy" decoding="async"><figcaption>L’équipe féminine · ZTEAM</figcaption></figure>
-    <p class="team-note">Le cours des filles est animé par <strong>Laurie</strong>, ceinture noire, chaque dimanche de 17:00 à 18:30.</p>
-    <ul class="team-laurie" aria-label="Laurie, professeure du cours des filles">
-      <li><figure><img src="media/equipe/laurie-competition-1.webp" alt="Laurie en kimono blanc et ceinture noire, concentrée, les mains sur les hanches avant un combat" width="720" height="900" loading="lazy" decoding="async"></figure></li>
-      <li><figure><img src="media/equipe/laurie-competition-2.webp" alt="Laurie en kimono blanc et ceinture noire, pieds nus sur le tatami d’une compétition" width="720" height="900" loading="lazy" decoding="async"></figure></li>
-      <li><figure><img src="media/equipe/laurie-competition-3.webp" alt="Portrait de profil de Laurie en kimono blanc, la natte tressée, lors d’un open" width="720" height="900" loading="lazy" decoding="async"></figure></li>
-      <li><figure><img src="media/equipe/laurie-entrainement.webp" alt="Laurie, attentive, à quatre pattes sur le tatami pendant un entraînement" width="720" height="900" loading="lazy" decoding="async"></figure></li>
-    </ul>
-    </div>
-  </div>
-</section>
-
-<section class="planning" id="planning" aria-labelledby="plTitle" data-sec="Planning">
-  <div class="planning-inner">
-    <div class="pl-head">
+<!-- GABARIT:PIED (lot Claude — synchronisé par scripts/synchroniser-gabarit.mjs, ne pas modifier dans les pages) -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
       <div>
-        <p class="label"><span class="secn">10</span>Planning · saison 2026–2027</p>
-        <h2 id="plTitle">Sept jours sur le <em>tatami.</em></h2>
+        <a class="brand" href="./"><img src="media/logo.png" alt="" width="40" height="38"><span><b>ZTEAM</b><small>THE LEGACY OF WARRIORS</small></span></a>
+        <p style="margin-top:16px">Jiu-jitsu brésilien et grappling depuis 2002. Club affilié à la GF Team.</p>
       </div>
-      <div class="pl-meta">
-        <p><strong>Espace Forum, Boulogne-Billancourt.</strong> Gi, No-Gi, fondamentaux, avancés, enfants, ados, juvéniles et compétition. Votre inscription donne aussi accès au <strong>Dojo de Paris</strong>, du lundi au jeudi.</p>
-        <div class="pl-facts" id="plFacts"></div>
+      <div>
+        <h2>Nos deux dojos</h2>
+        <address>
+          <span><b>Boulogne-Billancourt</b>Espace Forum, 1674 <span class="todo">[À VÉRIFIER : n°]</span> rue du Vieux Pont de Sèvres, 92100 Boulogne-Billancourt<br><a class="ext" href="https://maps.app.goo.gl/yin25PdWNdTi6LxL8" target="_blank" rel="noreferrer">Itinéraire</a></span>
+          <span><b>Paris 14ᵉ · Dojo de Paris</b>Porte de Châtillon, du lundi au jeudi, avec l’adhésion ZTEAM. <span class="todo">[À COMPLÉTER : adresse, horaires et itinéraire]</span></span>
+        </address>
+      </div>
+      <div>
+        <h2>S’entraîner</h2>
+        <ul>
+          <li><a href="#planning">Planning</a></li>
+          <li><a href="tarifs/">Tarifs et inscription</a></li>
+          <li><a href="professeurs/">Professeurs</a></li>
+          <li><a href="champions/">Champions</a></li>
+          <li><a href="club/">Le club</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:zteam.boulogne@gmail.com">zteam.boulogne@gmail.com</a></li>
+          <li><a class="ext" href="https://www.instagram.com/zteambjj/" target="_blank" rel="noreferrer">Instagram @zteambjj</a></li>
+          <li><a class="ext" href="https://linktr.ee/zteamhq" target="_blank" rel="noreferrer">Tous nos liens</a></li>
+        </ul>
       </div>
     </div>
-
-    <div class="pl-bar">
-      <div class="chips" id="plChips" role="group" aria-label="Filtrer les cours"></div>
-      <div class="pl-side">
-        <span class="k"><i style="background:var(--paper)"></i>Gi</span>
-        <span class="k"><i style="background:var(--lacquer)"></i>No-Gi</span>
-        <span class="k"><i style="background:var(--brass)"></i>Gi ou No-Gi</span>
-        <span class="pl-count" id="plCount" aria-live="polite"></span>
-      </div>
-    </div>
-
-    <div class="week" id="week">
-      <div class="bands" aria-hidden="true"><span></span><span>Midi</span><span>Soir</span></div>
-    </div>
-
-    <div class="pl-note">
-      <span>Libre encadré : entraînement libre, en Gi ou No-Gi, sous l’œil d’un encadrant.</span>
-      <span>Planning publié par la Z-TEAM. Horaires du Dojo de Paris : <a href="https://www.instagram.com/zteambjj/" target="_blank" rel="noreferrer">@zteambjj ↗</a></span>
+    <div class="footer-legal">
+      <span>© ZTEAM Boulogne-Billancourt</span>
+      <span>Photographies : Clément Adou</span>
+      <span>Vidéo d’ambiance générée par IA (samouraï et jiujitsukas fictifs)</span>
     </div>
   </div>
-</section>
-
-<section class="sec" id="tarifs" aria-labelledby="tarTitle" data-sec="Tarifs">
-  <div class="sec-in">
-    <div class="sec-head">
-      <div><p class="label"><span class="secn">11</span>Tarifs · saison 2026–2027</p><h2 id="tarTitle">Votre place sur le <em>tatami.</em></h2></div>
-      <p class="meta">Choisissez votre formule, puis réglez en ligne : le bouton ouvre la page d’adhésion de l’association sur HelloAsso, paiement sécurisé.</p>
-    </div>
-    <div id="tarifsRacine">
-      <noscript>
-        <div class="tarifs-nojs">
-          <p><b>Formules sans engagement</b> (accès à tous les cours et créneaux de pratique libre, hors cours compétition) : 1 semaine 30 € · 1 mois 70 € · 2 mois 120 € · 1 semestre 250 €.</p>
-          <p><b>Licences et passeport</b> : Licence CFJJB 41 € · Licence France JJ 46 € · Passeport CFJJB (valable 10 ans) 25 €.</p>
-          <p><a href="https://www.helloasso.com/associations/a-m-j-boulogne-billancourt/adhesions/z-team-boulogne-adhesion-saison-2026-2027-2" target="_blank" rel="noopener">Payer sur HelloAsso ↗</a> (paiement sécurisé via HelloAsso).</p>
-          <p><b>Cotisations annuelles 2026–2027</b> : adulte résident boulonnais 440 € (ou 3 × 147 €) · adulte 490 € (ou 3 × 164 €) · étudiant 400 € (ou 3 × 134 €) · enfant / ados 240 € (ou 3 × 80 €) · femmes (cours femmes du dimanche) 190 € · pack compétition (1 kimono exclusif + cours compétition) 150 €. Inscriptions annuelles bientôt ouvertes : <a href="#contact">contactez le club</a>.</p>
-        </div>
-      </noscript>
-    </div>
-  </div>
-</section>
-
-<section class="gal" id="galerie" aria-labelledby="galTitle" data-sec="Galerie">
-  <div class="gal-pin" id="galPin">
-    <div class="gal-sticky">
-      <div class="gal-track" id="galTrack">
-        <div class="gal-intro">
-          <p class="label"><span class="secn">12</span>Galerie</p>
-          <h2 id="galTitle">Le dojo, en noir et <em>blanc.</em></h2>
-          <p>Cinq images de l’entraînement à la ZTEAM. Touchez une photo pour l’ouvrir en plein cadre.</p>
-          <span class="gal-hint"><i></i>Défilez</span>
-        </div>
-        <figure class="gal-item t-tall up"><button class="gal-open" type="button" data-full-src="media/zteam-2.webp" data-cap="Gi · la technique avant la force" aria-label="Agrandir la photo 01 : Gi · la technique avant la force"><img src="media/vignettes/zteam-2.webp" alt="" width="800" height="1200" loading="lazy" decoding="async"></button><figcaption><b>01</b>Gi · la technique avant la force</figcaption></figure>
-        <figure class="gal-item t-small down"><button class="gal-open" type="button" data-full-src="media/zteam-5.webp" data-cap="La transmission" aria-label="Agrandir la photo 02 : La transmission"><img src="media/vignettes/zteam-5.webp" alt="" width="800" height="1200" loading="lazy" decoding="async"></button><figcaption><b>02</b>La transmission</figcaption></figure>
-        <figure class="gal-item t-tall down"><button class="gal-open" type="button" data-full-src="media/zteam-6.webp" data-cap="No-Gi · progresser ensemble" aria-label="Agrandir la photo 03 : No-Gi · progresser ensemble"><img src="media/vignettes/zteam-6.webp" alt="" width="800" height="1200" loading="lazy" decoding="async"></button><figcaption><b>03</b>No-Gi · progresser ensemble</figcaption></figure>
-        <figure class="gal-item t-small up"><button class="gal-open" type="button" data-full-src="media/zteam-4.webp" data-cap="Le combat, en vrai" aria-label="Agrandir la photo 04 : Le combat, en vrai"><img src="media/vignettes/zteam-4.webp" alt="" width="800" height="1200" loading="lazy" decoding="async"></button><figcaption><b>04</b>Le combat, en vrai</figcaption></figure>
-        <figure class="gal-item t-tall up"><button class="gal-open" type="button" data-full-src="media/zteam-1.webp" data-cap="L’esprit du dojo" aria-label="Agrandir la photo 05 : L’esprit du dojo"><img src="media/vignettes/zteam-1.webp" alt="" width="800" height="1200" loading="lazy" decoding="async"></button><figcaption><b>05</b>L’esprit du dojo</figcaption></figure>
-      </div>
-      <div class="gal-foot" aria-hidden="true"><span>01</span><div class="gal-prog"><i id="galProg"></i></div><span>05</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="bandeau" id="bandeau" aria-labelledby="bdTitle">
-  <picture>
-    <source media="(max-width: 768px)" srcset="video/tatami-mobile.webp">
-    <img src="video/tatami.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" id="bandImg">
-  </picture>
-  <div class="bd-in">
-    <p class="label">Boulogne-Billancourt · depuis 2002</p>
-    <h2 id="bdTitle">The Legacy of <em>Warriors</em></h2>
-    <p>Jiu-jitsu brésilien et grappling, 7 jours sur 7, à l’Espace Forum.</p>
-    <div class="row"><a class="btn" href="#contact">Nous rejoindre</a><a class="btn ghost" href="#planning">Voir le planning</a></div>
-  </div>
-</section>
-
-<section class="closing" id="faq" aria-labelledby="faqTitle" data-sec="Questions">
-  <div class="closing-inner">
-    <div>
-      <p class="label"><span class="secn">13</span>Avant de venir</p>
-      <h2 id="faqTitle" style="margin-top:16px">Avant de pousser la porte du dojo.</h2>
-    </div>
-    <div class="faq">
-      <details><summary>Puis-je commencer sans aucune expérience ?</summary><p>Oui, le club accueille tous les niveaux. Écrivez à l’équipe pour choisir le cours adapté à votre première séance.</p></details>
-      <details><summary>Quelle différence entre Gi et No-Gi ?</summary><p>Le Gi se pratique en kimono, dont les saisies font partie de la technique. Le No-Gi, ou grappling, se pratique sans kimono, avec des contrôles directs sur le corps.</p></details>
-      <details><summary>Quels sont les horaires et les tarifs ?</summary><p>Le planning de la saison 2026/2027 est sur cette page, plus haut, avec des cours 7 jours sur 7. Les tarifs 2026–2027 et le paiement en ligne sont dans la section <a href="#tarifs">Tarifs</a>.</p></details>
-      <details><summary>Comment préparer ma première séance ?</summary><p>Envoyez un message en précisant votre expérience et la discipline souhaitée. L’équipe vous indiquera le créneau et l’équipement nécessaire. Aucune réservation ne se fait sur ce site.</p></details>
-    </div>
-    <nav class="sitemap" aria-label="Plan du site">
-      <div><p class="label">Le club</p><a href="#club">Le club</a><a href="#professeurs">Professeurs</a><a href="#proteam">Pro team</a><a href="#tatami">Le tatami</a><a href="#galerie">Galerie</a></div>
-      <div><p class="label">S’entraîner</p><a href="#disciplines">Disciplines</a><a href="#planning">Planning</a><a href="#tarifs">Tarifs</a><a href="#premiere">Première séance</a><a href="#faq">Questions</a></div>
-      <div><p class="label">Nous trouver</p><a href="https://maps.app.goo.gl/yin25PdWNdTi6LxL8" target="_blank" rel="noreferrer">Itinéraire ↗</a><a href="mailto:zteam.boulogne@gmail.com">E-mail</a><a href="https://www.instagram.com/zteambjj/" target="_blank" rel="noreferrer">@zteambjj ↗</a><a href="#accueil">Haut de page ↑</a></div>
-    </nav>
-    <footer>
-      <a class="brand" href="#accueil"><img src="media/logo.png" alt="" width="32" height="30"><span><b>ZTEAM</b><small>BOULOGNE-BILLANCOURT</small></span></a>
-      <span>Photographies : Clément Adou · Vidéo d’ambiance générée par IA (samouraï et jiujitsukas fictifs)</span>
-      <span>Projet de présentation non officiel · 2026 · <a href="https://zteambjj.com/" target="_blank" rel="noreferrer">Site officiel ↗</a></span>
-    </footer>
-  </div>
-</section>
-
-<nav class="mbar" id="mbar" aria-label="Accès rapide">
-  <button class="mbar-sec" id="mbarSec" type="button" aria-label="Ouvrir le menu des sections"><b id="mbarN">01</b><small>/13</small><em id="mbarT">Accueil</em></button>
-  <a class="btn ghost" href="#planning">Planning</a>
-  <a class="btn" href="#contact">Nous rejoindre</a>
-</nav>
-
-<dialog class="lb" id="lb" aria-label="Galerie en plein cadre">
-  <div class="lb-top"><span class="lb-n" id="lbN"></span><button type="button" id="lbClose" aria-label="Fermer la galerie">Fermer ✕</button></div>
-  <figure class="lb-fig" id="lbFig"><img id="lbImg" alt=""></figure>
-  <div class="lb-bot"><button type="button" id="lbPrev" aria-label="Photo précédente">←</button><p class="lb-cap" id="lbCap"></p><button type="button" id="lbNext" aria-label="Photo suivante">→</button></div>
-</dialog>
-
-<div class="toast" id="toast" role="status"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
-<script src="js/samurai-scroll.js"></script>
-<script>
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const scenes = [...document.querySelectorAll('.scene')];
-  const sceneImgs = scenes.map(s => s.querySelector('img'));
-  const chapters = [...document.querySelectorAll('.chapter')];
-  const copies = chapters.map(c => c.querySelector('.copy'));
-  const idxLinks = [...document.querySelectorAll('.index a')];
-  const shade = document.getElementById('shade'), still = document.getElementById('tatamiStill'), stageEl = document.querySelector('.samurai-stage');
-  const heroTitle = document.getElementById('heroTitle'), heroFoot = document.getElementById('heroFoot'), heroLoc = document.getElementById('heroLoc');
-  let W = innerWidth, H = innerHeight;
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-  // géométrie mise en cache : aucune lecture de layout dans la boucle d'animation
-  const planning = document.getElementById('disciplines') || document.getElementById('planning'); // première section opaque
-  let chGeo = [], coverY = Infinity, lastY = -1, lastW = 0, lastH = 0;
-  // navigation : progression, section active (index, barre mobile), galerie épinglée, bandeau
-  const header = document.querySelector('.site-header'), progBar = document.getElementById('progBar');
-  const SECS = [...document.querySelectorAll('[data-sec]')];
-  const pad = n => String(n).padStart(2, '0');
-  const mbar = document.getElementById('mbar'), mbarN = document.getElementById('mbarN'), mbarT = document.getElementById('mbarT');
-  const gal = document.getElementById('galerie'), galPin = document.getElementById('galPin'), galTrack = document.getElementById('galTrack'), galProg = document.getElementById('galProg');
-  const band = document.getElementById('bandeau'), bandImg = document.getElementById('bandImg');
-  const pinMQ = matchMedia('(min-width: 900px)');
-  let secTops = [], docH = 0, galGeo = null, bandGeo = null, curSec = -1, solid = null, mbarOn = null, uiY = -1, uiW = 0, uiH = 0;
-  const fogScale = matchMedia('(max-width: 899px)').matches ? .34 : .5;
-  function resize() {
-    W = innerWidth; H = innerHeight;
-    fogC.width = Math.round(W*fogScale); fogC.height = Math.round(H*fogScale);
-    const y = scrollY;
-    // galerie : défilement horizontal épinglé sur ordinateur, rail natif sinon (téléphone, mouvement réduit)
-    const pinned = !!gal && pinMQ.matches && !reduce;
-    if (gal) {
-      gal.classList.toggle('is-pinned', pinned);
-      galTrack.style.transform = '';
-      if (pinned) { const dx = Math.max(0, galTrack.scrollWidth - W); galPin.style.height = (H + dx) + 'px'; galGeo = [galPin.getBoundingClientRect().top + y, H + dx, dx]; }
-      else { galPin.style.height = ''; galGeo = null; }
-    }
-    chGeo = chapters.map(c => { const r = c.getBoundingClientRect(); return [r.top + y, r.height]; });
-    coverY = planning ? planning.getBoundingClientRect().top + y : Infinity;
-    secTops = SECS.map(e => e.getBoundingClientRect().top + y);
-    docH = document.documentElement.scrollHeight;
-    if (band) { const r = band.getBoundingClientRect(); bandGeo = [r.top + y, r.height]; }
-    lastY = -1; uiY = -1;
-  }
-  addEventListener('resize', resize);
-  addEventListener('load', resize);
-
-  // film grain tile
-  (() => { const g = document.createElement('canvas'); g.width = g.height = 160; const x = g.getContext('2d'); const d = x.createImageData(160,160);
-    for (let i = 0; i < d.data.length; i += 4) { const v = Math.random()*255; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255; }
-    x.putImageData(d,0,0); document.getElementById('grain').style.backgroundImage = `url(${g.toDataURL()})`; })();
-
-  // black fog: tileable fbm noise rendered once, then drifted in layers
-  const fogC = document.getElementById('fog'), fctx = fogC.getContext('2d');
-  // Bruit fbm calculé dans un Web Worker : aucun blocage du fil principal au chargement
-  const FOG_WORKER = `onmessage = e => { const { seed, rgb, lo, hi, w, h } = e.data;
-    const clamp = (v) => Math.min(1, Math.max(0, v)), data = new Uint8ClampedArray(w*h*4);
-    const hash = (i, j, p) => { const v = Math.sin(((i % p + p) % p)*127.1 + ((j % (p/2) + p/2) % (p/2))*311.7 + seed*74.7)*43758.5453; return v - Math.floor(v); };
-    const vnoise = (u, v, p) => { const i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j;
-      const a = hash(i,j,p), b = hash(i+1,j,p), c2 = hash(i,j+1,p), q = hash(i+1,j+1,p);
-      const su = fu*fu*(3-2*fu), sv = fv*fv*(3-2*fv);
-      return (a + (b-a)*su) * (1-sv) + (c2 + (q-c2)*su) * sv; };
-    for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) {
-      let n = 0, amp = .5, p = 4;
-      for (let o = 0; o < 5; o++) { n += amp * vnoise(px/w*p, py/h*p/2, p); amp *= .5; p *= 2; }
-      const t = clamp((n - lo)/(hi - lo)), k = (py*w + px)*4;
-      const env = Math.pow(Math.sin(Math.PI*(py + .5)/h), 1.6); // bords haut/bas adoucis
-      data[k] = rgb[0]; data[k+1] = rgb[1]; data[k+2] = rgb[2]; data[k+3] = 255*t*t*(3-2*t)*env;
-    }
-    postMessage({ seed, w, h, data }, [data.buffer]); };`;
-  const TILE_W = fogScale < .5 ? 256 : 512, TILE_H = TILE_W / 2;
-  const fogTiles = {};
-  let fogDark, fogDark2, fogMist, fogReady = false;
-  function fogDone() {
-    fogDark = fogTiles[1]; fogDark2 = fogTiles[7]; fogMist = fogTiles[3];
-    FOG = FOG_SPEC(); fogReady = true; lastY = -1; fogC.classList.add('on');
-  }
-  try {
-    const url = URL.createObjectURL(new Blob([FOG_WORKER], { type: 'text/javascript' }));
-    const wk = new Worker(url);
-    wk.onmessage = e => {
-      const { seed, w, h, data } = e.data, c = document.createElement('canvas'); c.width = w; c.height = h;
-      c.getContext('2d').putImageData(new ImageData(data, w, h), 0, 0); fogTiles[seed] = c;
-      if (fogTiles[1] && fogTiles[7] && fogTiles[3]) { fogDone(); wk.terminate(); URL.revokeObjectURL(url); }
-    };
-    [[1, [3,3,3], .38, .72], [7, [5,4,4], .42, .74], [3, [170,160,148], .50, .80]]
-      .forEach(([seed, rgb, lo, hi]) => wk.postMessage({ seed, rgb, lo, hi, w: TILE_W, h: TILE_H }));
-  } catch (e) { /* pas de worker : pas de brouillard, le reste fonctionne */ }
-  let FOG = [];
-  const FOG_SPEC = () => [ // tile, band top, band bottom (fractions of H), speed px/s, alpha, composite
-    [fogDark,  .40, 1.08,  14, .92, 'source-over'],
-    [fogDark2, -.12, .52, -9, .70, 'source-over'],
-    [fogMist,  .22, 1.0,  22, .22, 'screen'],
-    [fogMist,  .50, 1.05, -16, .18, 'screen'],
-    [fogDark2, .18, .92,  30, .75, 'source-over'],
-    [fogDark,  .55, 1.1, -20, .80, 'source-over'],
-  ];
-  function drawFog(t, scrollShift) {
-    const w = fogC.width, h = fogC.height;
-    fctx.clearRect(0, 0, w, h);
-    for (const [tile, y0, y1, sp, a, op] of FOG) {
-      const tw = w*1.35, off = (((t/1000)*sp*.5 + scrollShift*sp*.02) % tw + tw) % tw;
-      fctx.globalAlpha = a; fctx.globalCompositeOperation = op;
-      for (let x = -off; x < w; x += tw) fctx.drawImage(tile, x, y0*h, tw + 1, (y1 - y0)*h);
-    }
-    fctx.globalAlpha = 1; fctx.globalCompositeOperation = 'source-over';
-    const g = fctx.createLinearGradient(0, h*.72, 0, h); g.addColorStop(0, 'rgba(6,6,8,0)'); g.addColorStop(1, 'rgba(6,6,8,.9)');
-    fctx.fillStyle = g; fctx.fillRect(0, h*.72, w, h*.28);
-  }
-
-  // scroll state
-  let lenis = null;
-  if (!reduce && window.Lenis) { try { lenis = new Lenis({ lerp: .085, smoothWheel: true }); } catch (e) { lenis = null; } }
-
-  let stageOn = true;
-  function tick(t) {
-    if (lenis) lenis.raf(t);
-    if (!fogC.width) resize();
-    const y = scrollY;
-    if (y !== uiY || W !== uiW || H !== uiH) { uiY = y; uiW = W; uiH = H; updateUI(y); }
-
-    // fond entièrement recouvert par le planning : on n'anime plus rien derrière
-    const covered = y >= coverY;
-    if (covered !== !stageOn) {
-      stageOn = !covered;
-      if (window.SamuraiScroll && SamuraiScroll.setActive) SamuraiScroll.setActive(stageOn);
-    }
-    if (!stageOn) { requestAnimationFrame(tick); return; }
-
-    if (y !== lastY || W !== lastW || H !== lastH) {
-      lastY = y; lastW = W; lastH = H;
-      const heroP = clamp(y / H);
-
-      // le texte d'accueil s'efface en premier
-      const ho = 1 - smooth(0, .55, heroP);
-      heroTitle.style.opacity = ho; heroTitle.style.transform = `translateY(${-heroP*70}px)`;
-      heroFoot.style.opacity = ho; heroLoc.style.opacity = ho;
-
-      // chapitres : position continue f, 0 au centre du chapitre 0
-      let f = -0.5;
-      for (const [top, ht] of chGeo) f += clamp((H/2 - (top - y)) / ht);
-      f = clamp(f, 0, chapters.length - 1);
-      const reveal = smooth(.45, .9, heroP);
-      // le samouraï quitte l'écran une fois pour toutes dès qu'on quitte l'accueil ; seul le tatami reste, assombri derrière les photos
-      if (heroP > .3 && window.SamuraiScroll && SamuraiScroll.finish) SamuraiScroll.finish();
-      shade.style.opacity = reveal.toFixed(3);
-      still.style.opacity = stageEl && stageEl.classList.contains('is-static') ? reveal.toFixed(3) : 0;
-      scenes.forEach((s, i) => {
-        const w = 1 - smooth(.28,.72,Math.abs(f - i));
-        s.style.opacity = (w * reveal).toFixed(3);
-        if (!reduce && w > 0) sceneImgs[i].style.transform = `scale(${1.14 - .06*clamp((f - i + 1)/2)}) translateY(${(i - f)*14}px)`;
-      });
-      copies.forEach((el, i) => {
-        const d = f - i; let o = 1 - smooth(.2,.45,Math.abs(d));
-        if (i === 0) o *= smooth(.5, .95, heroP);
-        el.style.opacity = o;
-        if (!reduce) el.style.transform = `translateY(${-d*50}px)`;
-      });
-
-      if (reduce && fogReady) drawFog(0, y);
-    }
-    if (!reduce && fogReady && fogC.width) drawFog(t, y);
-    requestAnimationFrame(tick);
-  }
-
-  function updateUI(y) {
-    const max = docH - H;
-    progBar.style.transform = `scaleX(${max > 0 ? clamp(y / max).toFixed(4) : 0})`;
-    const sd = y > H * .6; if (sd !== solid) { solid = sd; header.classList.toggle('solid', sd); }
-    let a = 0; for (let i = 0; i < secTops.length; i++) if (secTops[i] <= y + H * .5) a = i;
-    if (a !== curSec) {
-      curSec = a;
-      idxLinks.forEach((l, i) => { const on = i === a; l.classList.toggle('on', on); on ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); });
-      mbarN.textContent = pad(a + 1); mbarT.textContent = SECS[a].dataset.sec;
-    }
-    const mo = y > H * .8; if (mo !== mbarOn) { mbarOn = mo; mbar.classList.toggle('on', mo); }
-    if (galGeo) {
-      const [top, ph, dx] = galGeo;
-      if (y > top - H && y < top + ph) { const p = clamp((y - top) / Math.max(1, ph - H)); galTrack.style.transform = `translate3d(${(-p * dx).toFixed(1)}px,0,0)`; galProg.style.transform = `scaleX(${p.toFixed(4)})`; }
-    }
-    if (!reduce && bandGeo && bandImg) {
-      const [top, bh] = bandGeo;
-      if (y + H > top && y < top + bh) bandImg.style.transform = `translate3d(0,${(((y + H - top) / (H + bh) - .5) * -10).toFixed(2)}%,0)`;
-    }
-  }
-
-  // rails à glisser (cartes et galerie sur téléphone) : barre de progression
-  function railProg(rail, bar) {
-    if (!rail || !bar) return; let q = 0;
-    const u = () => { q = 0; if (gal && rail === galTrack && gal.classList.contains('is-pinned')) return; bar.style.transform = `scaleX(${rail.scrollWidth > 0 ? Math.min(1, (rail.scrollLeft + rail.clientWidth) / rail.scrollWidth).toFixed(4) : 1})`; };
-    rail.addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(u); }, { passive: true });
-    addEventListener('resize', u); u();
-  }
-  railProg(document.getElementById('cards'), document.getElementById('cardsProg'));
-  railProg(galTrack, galProg);
-
-  resize();
-  document.fonts && document.fonts.ready.then(resize);
-  pinMQ.addEventListener && pinMQ.addEventListener('change', resize);
-  requestAnimationFrame(tick);
-
-  // menu plein écran : bouton, Échap, clic sur un lien, focus piégé, défilement verrouillé
-  const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn');
-  const inertEls = [...document.querySelectorAll('main, #disciplines, #planning, #galerie, #bandeau, .closing, .index, .mbar, .site-header .brand, .site-header .nav, .site-header .btn')];
-  const menuFocus = () => [menuBtn, ...menu.querySelectorAll('a[href]')];
-  function setMenu(open) {
-    if (open === menu.classList.contains('open')) return;
-    menu.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-    inertEls.forEach(e => { e.inert = open; });
-    document.documentElement.classList.toggle('menu-open', open);
-    if (lenis) { if (open) lenis.stop(); else lenis.start(); }
-    if (open) { setDd(false); if (!prevImg.getAttribute('src')) setPrev(menu.querySelector('ol a')); }
-    if (open) menu.querySelector('a').focus({ preventScroll: true }); else menuBtn.focus({ preventScroll: true });
-    if (open) menu.scrollTop = 0;
-  }
-  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-  document.getElementById('mbarSec').addEventListener('click', () => setMenu(true));
-  // aperçu photo du menu (chargé à la première ouverture seulement)
-  const prevImg = document.getElementById('menuPrevImg'), prevCap = document.getElementById('menuPrevCap');
-  function setPrev(a) {
-    const src = a && a.dataset.previewSrc; if (!src || prevImg.getAttribute('src') === src) return;
-    prevImg.classList.add('out'); prevCap.textContent = a.dataset.cap || '';
-    const im = new Image(); im.onload = () => { prevImg.src = src; prevImg.classList.remove('out'); }; im.src = src;
-  }
-  menu.querySelectorAll('ol a').forEach(a => { a.addEventListener('pointerenter', () => setPrev(a)); a.addEventListener('focus', () => setPrev(a)); });
-
-  // méga-menu « Les cours » (ordinateur) : survol, clic, clavier
-  const dd = document.getElementById('navDd'), ddBtn = dd.querySelector('.dd-btn'); let ddT = 0;
-  function setDd(open) {
-    if (open === dd.classList.contains('open')) return;
-    dd.classList.toggle('open', open); ddBtn.setAttribute('aria-expanded', String(open));
-    if (open) dd.querySelectorAll('img[data-lazy-src]').forEach(i => { i.src = i.dataset.lazySrc; i.removeAttribute('data-lazy-src'); });
-  }
-  ddBtn.addEventListener('click', () => setDd(!dd.classList.contains('open')));
-  if (matchMedia('(hover: hover)').matches) {
-    dd.addEventListener('pointerenter', () => { clearTimeout(ddT); setDd(true); });
-    dd.addEventListener('pointerleave', () => { clearTimeout(ddT); ddT = setTimeout(() => setDd(false), 200); });
-  }
-  dd.querySelectorAll('.dd-panel a').forEach(a => a.addEventListener('click', () => setDd(false)));
-  dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) setDd(false); });
-  document.addEventListener('pointerdown', e => { if (!dd.contains(e.target)) setDd(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && dd.classList.contains('open')) { setDd(false); ddBtn.focus(); } });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => {
-    if (!menu.classList.contains('open')) return;
-    if (e.key === 'Escape') { e.preventDefault(); setMenu(false); }
-    else if (e.key === 'Tab') {
-      const f = menuFocus(), first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
-
-  // anchors: smooth travel, land on chapter centres
-  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-    const id = a.getAttribute('href').slice(1); const el = document.getElementById(id); if (!el) return;
-    e.preventDefault();
-    const top = el.classList.contains('chapter') ? el.offsetTop + (el.offsetHeight - H)/2 : el.offsetTop;
-    if (lenis) lenis.scrollTo(top, { duration: 1.8 }); else scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
-  }));
-
-  // accès rapides : planning déjà filtré (cartes, méga-menu, menu)
-  document.querySelectorAll('[data-filtre]').forEach(a => a.addEventListener('click', () => { if (window.ZPlanning) ZPlanning.apply(a.dataset.filtre); }));
-
-  // visionneuse plein cadre de la galerie (dialog natif : focus piégé, Échap)
-  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lbN = document.getElementById('lbN');
-  const GAL = [...document.querySelectorAll('.gal-open')].map(b => ({ src: b.dataset.fullSrc, cap: b.dataset.cap }));
-  let lbI = 0;
-  function lbShow(i) {
-    lbI = (i + GAL.length) % GAL.length; const g = GAL[lbI];
-    lbImg.src = g.src; lbImg.alt = g.cap; lbCap.textContent = g.cap;
-    lbN.innerHTML = `<b>${pad(lbI + 1)}</b> / ${pad(GAL.length)}`;
-  }
-  if (lb && lb.showModal) {
-    document.querySelectorAll('.gal-open').forEach((b, i) => b.addEventListener('click', () => {
-      lbShow(i); lb.showModal(); document.documentElement.classList.add('lb-open'); if (lenis) lenis.stop();
-    }));
-    lb.addEventListener('close', () => { document.documentElement.classList.remove('lb-open'); if (lenis) lenis.start(); });
-    document.getElementById('lbClose').addEventListener('click', () => lb.close());
-    document.getElementById('lbPrev').addEventListener('click', () => lbShow(lbI - 1));
-    document.getElementById('lbNext').addEventListener('click', () => lbShow(lbI + 1));
-    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') lbShow(lbI - 1); else if (e.key === 'ArrowRight') lbShow(lbI + 1); });
-    let x0 = null;
-    const fig = document.getElementById('lbFig');
-    fig.addEventListener('pointerdown', e => { x0 = e.clientX; });
-    fig.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) lbShow(lbI + (dx < 0 ? 1 : -1)); });
-    fig.addEventListener('click', e => { if (e.target === fig) lb.close(); });
-  }
-
-  // copy e-mail
-  const toast = document.getElementById('toast');
-  const say = m => { toast.textContent = m; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1800); };
-  document.getElementById('copyMail').addEventListener('click', () => {
-    const txt = document.getElementById('mail').textContent;
-    const sel = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); say('Adresse sélectionnée'); };
-    try { navigator.clipboard.writeText(txt).then(() => say('Adresse copiée'), sel); } catch (e) { sel(); }
-  });
-})();
-</script>
-
-<script>
-(() => {
-  // ====== TARIFS 2026-2027 : seule source de vérité (voir LISEZMOI.md, « Tarifs et paiement HelloAsso ») ======
-  // Pour ouvrir les cotisations annuelles à la vente quand elles sont actives dans HelloAsso : passer ce booléen à true.
-  const COTISATIONS_ANNUELLES_OUVERTES = false;
-  const HELLOASSO = 'https://www.helloasso.com/associations/a-m-j-boulogne-billancourt/adhesions/z-team-boulogne-adhesion-saison-2026-2027-2';
-  const GROUPES = {
-    annuel: ['Cotisation annuelle 2026–2027', 'Choisissez l’offre qui vous correspond. Paiement en une fois, ou en trois fois pour les offres qui le permettent.'],
-    formule: ['Formules sans engagement', 'Accès à tous les cours et créneaux de pratique libre, hors cours compétition.'],
-    licence: ['Licences et passeport', 'Licences fédérales et passeport.'],
-  };
-  const TARIFS = [
-    { groupe: 'annuel', nom: 'Adulte résident boulonnais', prix: 440, troisFois: 147, enVente: COTISATIONS_ANNUELLES_OUVERTES },
-    { groupe: 'annuel', nom: 'Adulte', prix: 490, troisFois: 164, enVente: COTISATIONS_ANNUELLES_OUVERTES },
-    { groupe: 'annuel', nom: 'Étudiant', prix: 400, troisFois: 134, enVente: COTISATIONS_ANNUELLES_OUVERTES },
-    { groupe: 'annuel', nom: 'Enfant / Ados', prix: 240, troisFois: 80, enVente: COTISATIONS_ANNUELLES_OUVERTES },
-    { groupe: 'annuel', nom: 'Femmes', detail: 'Cours femmes du dimanche', prix: 190, enVente: COTISATIONS_ANNUELLES_OUVERTES },
-    { groupe: 'annuel', nom: 'Pack Compétition', detail: '1 kimono exclusif + cours compétition', prix: 150, enVente: COTISATIONS_ANNUELLES_OUVERTES },
-    { groupe: 'formule', nom: '1 semaine', prix: 30, enVente: true },
-    { groupe: 'formule', nom: '1 mois', prix: 70, enVente: true },
-    { groupe: 'formule', nom: '2 mois', prix: 120, enVente: true },
-    { groupe: 'formule', nom: '1 semestre', prix: 250, enVente: true },
-    { groupe: 'licence', nom: 'Licence CFJJB', prix: 41, enVente: true },
-    { groupe: 'licence', nom: 'Licence France JJ', prix: 46, enVente: true },
-    { groupe: 'licence', nom: 'Passeport CFJJB', detail: 'Valable 10 ans', prix: 25, enVente: true },
-  ];
-  const E = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const carte = t => {
-    const cta = t.enVente
-      ? `<a class="btn" href='${HELLOASSO}' target="_blank" rel="noopener" aria-label="Payer ${E(t.nom)} sur HelloAsso (s’ouvre dans un nouvel onglet)">Payer sur HelloAsso <span aria-hidden="true">↗</span></a>`
-      : `<p class="bientot">Bientôt ouvert</p><a class="btn ghost" href="#contact" aria-label="Contacter le club pour ${E(t.nom)}">Contactez le club</a>`;
-    return `<li class="tarif ${t.enVente ? 'on' : 'off'}" data-en-vente="${t.enVente}"><h4>${E(t.nom)}</h4>`
-      + (t.detail ? `<p class="detail">${E(t.detail)}</p>` : '')
-      + `<p class="prix">${t.prix} €</p>`
-      + (t.troisFois ? `<p class="trois">ou 3 × ${t.troisFois} €</p>` : '') + cta + '</li>';
-  };
-  const racine = document.getElementById('tarifsRacine');
-  const blocs = Object.entries(GROUPES).map(([g, [titre, sous]]) => {
-    const l = TARIFS.filter(t => t.groupe === g); if (!l.length) return '';
-    const avis = g === 'annuel' && l.some(t => !t.enVente)
-      ? '<p class="tarifs-avis" role="note"><span><b>Inscriptions annuelles bientôt ouvertes</b> — <a href="#contact">contactez le club</a> pour vous inscrire en attendant.</span></p>' : '';
-    return `<div class="tarifs-bloc" data-groupe="${g}"><h3>${titre}</h3><p class="sous">${sous}</p>${avis}<ul class="tarifs-grille">${l.map(carte).join('')}</ul></div>`;
-  });
-  racine.innerHTML = blocs.join('')
-    + '<div class="tarifs-foot"><span><b>Paiement sécurisé via HelloAsso.</b> Tous les boutons ouvrent la même page d’adhésion de l’association A.M.J Boulogne-Billancourt, dans un nouvel onglet.</span><span>Une question ? <a href="#contact">Contactez le club</a></span></div>';
-  window.ZTarifs = { TARIFS, HELLOASSO };
-})();
-</script>
-<script>
-(() => {
-  // [day 0=lundi, start, end, tenue, public]
-  const S = [
-    [0,'12:00','14:00','gi','tous'],[0,'12:00','14:00','mix','libre'],[0,'18:30','20:00','nogi','tous'],
-    [1,'12:00','14:00','nogi','tous'],[1,'19:30','20:30','gi','fond'],[1,'20:30','22:00','gi','avance'],
-    [2,'12:00','14:00','mix','libre'],[2,'12:00','13:00','gi','kids'],[2,'13:00','14:00','gi','adojuv'],[2,'21:00','22:30','nogi','tous'],
-    [3,'12:00','14:00','nogi','tous'],[3,'19:30','20:30','gi','fond'],[3,'20:30','22:00','gi','avance'],
-    [4,'12:00','14:00','gi','tous'],
-    [5,'12:00','13:00','gi','kids'],[5,'13:00','14:00','gi','adojuv'],[5,'18:00','20:00','gi','fond'],
-    [6,'11:00','13:00','gi','compet'],[6,'13:00','14:00','nogi','ados'],[6,'13:00','14:00','nogi','juv'],[6,'14:00','15:00','gi','kids'],
-    [6,'17:00','18:30','gi','femmes'],[6,'17:30','18:30','nogi','tous'],[6,'18:30','20:00','mix','libre'],
-  ];
-  const DAYS = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
-  const PUB = {
-    tous:['Tous niveaux','Débutants bienvenus'], fond:['Fondamentaux','Les bases, pas à pas'], avance:['Avancés','Pratiquants confirmés'],
-    compet:['Compétition','Préparation aux tournois'], kids:['Kids','6 – 9 ans'], ados:['Ados','10 – 13 ans'], juv:['Juvéniles','14 – 17 ans'],
-    adojuv:['Ados & juvéniles','10 – 13 ans · 14 – 17 ans'], femmes:['100 % femmes','Toutes ceintures'], libre:['Libre encadré','Gi ou No-Gi'],
-  };
-  const TN = { gi:'Gi', nogi:'No-Gi', mix:'Gi · No-Gi' };
-  const F = [
-    ['all','Tout', () => true],
-    ['gi','Gi', s => s[3] !== 'nogi'],
-    ['nogi','No-Gi', s => s[3] !== 'gi'],
-    ['debut','Débutants', s => s[4] === 'tous' || s[4] === 'fond'],
-    ['jeunes','Enfants & ados', s => ['kids','ados','juv','adojuv'].includes(s[4])],
-    ['femmes','Femmes', s => s[4] === 'femmes'],
-    ['avance','Avancés & compét', s => s[4] === 'avance' || s[4] === 'compet'],
-    ['libre','Libre encadré', s => s[4] === 'libre'],
-  ];
-  const week = document.getElementById('week'), chips = document.getElementById('plChips'), count = document.getElementById('plCount');
-  const today = (new Date().getDay() + 6) % 7;
-  const h = v => +v.slice(0,2) + +v.slice(3)/60;
-  const hours = S.reduce((a, s) => a + h(s[2]) - h(s[1]), 0);
-  document.getElementById('plFacts').innerHTML =
-    `<div><b>7/7</b><span>jours d’entraînement</span></div><div><b>${S.length}</b><span>créneaux par semaine</span></div><div><b>${Math.round(hours)} h</b><span>de tatami</span></div>`;
-
-  const cards = [];
-  DAYS.forEach((name, d) => {
-    const day = document.createElement('section'); day.className = 'day' + (d === today ? ' today' : '');
-    day.setAttribute('aria-label', name);
-    day.innerHTML = `<h3>${name}<small>${d === today ? 'Aujourd’hui' : ''}</small></h3>`;
-    const midi = document.createElement('div'), soir = document.createElement('div');
-    midi.className = 'slot midi'; soir.className = 'slot soir';
-    S.filter(s => s[0] === d).sort((a, b) => h(a[1]) - h(b[1])).forEach(s => {
-      const [t, sub] = PUB[s[4]];
-      const el = document.createElement('article'); el.className = 'ss'; el.dataset.t = s[3];
-      el.innerHTML = `<div class="top"><time>${s[1]} – ${s[2]}</time><span class="tn">${TN[s[3]]}</span></div><b>${t}</b><span class="age">${sub}</span>`;
-      (h(s[1]) < 16 ? midi : soir).append(el); cards.push([el, s]);
-    });
-    day.append(midi, soir); week.append(day);
-  });
-
-  function apply(key) {
-    const test = F.find(f => f[0] === key)[2]; let n = 0;
-    cards.forEach(([el, s]) => { const on = test(s); el.classList.toggle('off', !on); n += on; });
-    week.classList.toggle('filtered', key !== 'all');
-    [...chips.children].forEach(c => c.setAttribute('aria-pressed', c.dataset.k === key));
-    count.textContent = n + (n > 1 ? ' créneaux' : ' créneau');
-  }
-  F.forEach(([k, label]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.k = k; b.textContent = label; b.onclick = () => apply(k); chips.append(b); });
-  apply('all');
-  window.ZPlanning = { apply: k => apply(F.some(f => f[0] === k) ? k : 'all') };
-})();
-</script>
+</footer>
+<!-- /GABARIT:PIED -->
 </body>
 </html>

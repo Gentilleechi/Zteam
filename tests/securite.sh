@@ -42,20 +42,23 @@ for s in scripts/*.sh tests/*.sh; do bash -n "$s" 2>/dev/null || { bad "$s : err
 [ $syn -eq 0 ] && ok "Syntaxe des scripts shell vérifiée"
 
 # 4. Liens externes ouverts dans un nouvel onglet
-nr=$(grep -oE '<a [^>]*target="_blank"[^>]*>' index.html | grep -vE 'rel="[^"]*(noreferrer|noopener)' || true)
+nr=$(find . -name '*.html' -not -path './_site/*' -not -path './node_modules/*' -not -path './.claude/*' -not -path './demo/*' -not -path './templates/*' -print0 | xargs -0 grep -ohE '<a [^>]*target="_blank"[^>]*>' | grep -vE 'rel="[^"]*(noreferrer|noopener)' || true)
 [ -z "$nr" ] && ok "Liens target=_blank protégés (rel=noreferrer)" || bad "Liens sans rel=noreferrer : $nr"
 
 # 5. Politique de contenu (CSP) du site publié : construction réelle, puis contrôle de la balise
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 if SORTIE="$tmp" bash scripts/construire.sh controle >/dev/null 2>"$tmp.err"; then
-  csp=$(grep -o 'http-equiv="Content-Security-Policy" content="[^"]*"' "$tmp/index.html" || true)
-  ss=$(sed -n 's/.*[ "]\(script-src [^;"]*\).*/\1/p' <<< "$csp")
-  [ -n "$csp" ] && ok "CSP présente dans le site construit" || bad "CSP absente du site construit"
-  grep -qE "unsafe-inline|unsafe-eval" <<< "$ss" && bad "script-src contient unsafe-inline ou unsafe-eval" || { [ -n "$ss" ] && ok "script-src sans unsafe-inline ni unsafe-eval"; }
-  manque=0
-  while IFS= read -r h; do grep -qF "'$h'" <<< "$ss" || { bad "Empreinte absente de la CSP : $h"; manque=1; }; done < <(
-    node -e "const h=require('fs').readFileSync(process.argv[1],'utf8'),c=require('crypto');for(const m of h.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)){if(/\\ssrc=/.test(m[1])||/ld\\+json/.test(m[1]))continue;console.log('sha256-'+c.createHash('sha256').update(m[2]).digest('base64'))}" "$tmp/index.html")
-  [ $manque -eq 0 ] && ok "Empreinte sha256 de chaque script inline présente dans la CSP"
+  while IFS= read -r -d '' page; do
+    csp=$(grep -o 'http-equiv="Content-Security-Policy" content="[^"]*"' "$page" || true)
+    ss=$(sed -n 's/.*[ "]\(script-src [^;"]*\).*/\1/p' <<< "$csp")
+    [ -n "$csp" ] && ok "CSP présente : ${page#$tmp/}" || bad "CSP absente : ${page#$tmp/}"
+    [ -n "$ss" ] || bad "script-src absent de la CSP : ${page#$tmp/}"
+    grep -qE "unsafe-inline|unsafe-eval" <<< "$ss" && bad "script-src contient unsafe-inline ou unsafe-eval" || { [ -n "$ss" ] && ok "script-src sans unsafe-inline ni unsafe-eval : ${page#$tmp/}"; }
+    manque=0
+    while IFS= read -r h; do grep -qF "'$h'" <<< "$ss" || { bad "Empreinte absente de la CSP : $h"; manque=1; }; done < <(
+      node -e "const h=require('fs').readFileSync(process.argv[1],'utf8'),c=require('crypto');for(const m of h.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)){if(/\\ssrc=/.test(m[1])||/ld\\+json/.test(m[1]))continue;console.log('sha256-'+c.createHash('sha256').update(m[2]).digest('base64'))}" "$page")
+    [ $manque -eq 0 ] && ok "Empreintes des scripts inline dans la CSP : ${page#$tmp/}"
+  done < <(find "$tmp" -name '*.html' -print0)
 else
   bad "Construction du site impossible : $(head -c 300 "$tmp.err")"
 fi

@@ -25,7 +25,25 @@ if [ -n "${EMPREINTE:-}" ]; then
   [ "$e" = "$EMPREINTE" ] && echo "OK    page servie identique à la page construite" \
     || { echo "ÉCHEC page servie différente de la page construite (cache ou mauvais déploiement)"; fail=1; }
 fi
-grep -q 'samurai-stage' <<< "$page" && echo "OK    page complète (boucle samouraï présente)" || { echo "ÉCHEC contenu de la page"; fail=1; }
+# Marque de contenu valable pour la refonte (id="accueil") comme pour les versions antérieures (boucle samouraï),
+# afin que le retour arrière vers une ancienne version soit vérifié correctement.
+{ grep -q 'id="accueil"' <<< "$page" || grep -q 'samurai-stage' <<< "$page"; } && grep -q '<footer' <<< "$page" \
+  && echo "OK    page complète (contenu principal et pied de page présents)" || { echo "ÉCHEC contenu de la page"; fail=1; }
+# Pages intérieures liées depuis l'accueil (club/, professeurs/…) : chacune doit répondre et porter sa CSP.
+for p in $(grep -oE 'href="[a-z-]+/"' <<< "$page" | sed -E 's/href="(.*)"/\1/' | sort -u); do
+  sp=$(curl -fsSL --max-time 30 "${URL}${p}?$(frais)" 2>/dev/null || true)
+  # Identité : vraie page intérieure (contenu principal, pas de héros d'accueil), CSP avec script-src
+  if grep -qE '<main[^>]* id="contenu"' <<< "$sp" && ! grep -q 'id="accueil"' <<< "$sp" \
+     && grep -q 'http-equiv="Content-Security-Policy"[^>]*script-src' <<< "$sp"; then
+    echo "OK    /${p} en ligne (page intérieure, CSP présente)"
+  else echo "ÉCHEC page /${p} absente, redirigée ou sans CSP"; fail=1; continue; fi
+  # Ressources locales de la page intérieure (chemins relatifs à son dossier)
+  while IFS= read -r f; do
+    [ -z "$f" ] && continue
+    code=$(curl -s --max-time 60 -o /dev/null -w '%{http_code}' "${URL}${p}${f}?$(frais)")
+    [ "$code" = 200 ] || { echo "ÉCHEC /${p}${f} ($code)"; fail=1; }
+  done < <(grep -oE '(src|href)="[^"]+\.(css|js|webp|avif|png|jpe?g|svg)"' <<< "$sp" | sed -E 's/^[^=]+="(.*)"$/\1/' | grep -vE '^(https?:|//|/|data:)' | sort -u)
+done
 grep -q 'http-equiv="Content-Security-Policy"' <<< "$page" && echo "OK    politique de contenu (CSP) présente" || { echo "ÉCHEC CSP absente de la page en ligne"; fail=1; }
 
 # Fichiers locaux référencés : attributs (src, href, poster, data-*) et url(...) des styles en ligne.

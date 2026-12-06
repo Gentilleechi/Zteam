@@ -1,5 +1,7 @@
 # Site ZTEAM — règles pour Claude Code
 
+@AGENTS.md
+
 Site vitrine du club **Z TEAM**, jiu-jitsu brésilien à Boulogne-Billancourt depuis 2002.
 Domaine : zteambjj.com. Instagram : @zteambjj. Adhésions : HelloAsso.
 
