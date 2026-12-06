@@ -53,3 +53,58 @@ Les quinze captures Chrome locales sont dans `rapports/captures/`. Les captures 
 La revue Impeccable a resserré les en-têtes et limité la largeur des listes après examen des captures. Les séparateurs horizontaux servent à distinguer les lignes de résultats et de tarifs. Le texte de 9 px repéré dans le gabarit commun relève du lot Claude. La revue des animations a vérifié la révélation des photos par `transform` et `opacity`, sa durée de 280 ms et l’affichage statique sous `prefers-reduced-motion`.
 
 Deux sous-agents standard ont pris en charge les pages et les tests. La revue, les médias, le référencement et l’intégration du lot ont été réalisés dans la branche `codex/pages-qualite`.
+
+## V2
+
+### Textes et intégration
+
+| Page | Travaux |
+| --- | --- |
+| Accueil | Textes au vouvoiement dans [contenus/accueil.md](contenus/accueil.md), dans l’ordre des sept blocs. Le [plan des photos](contenus/photos-accueil.md) donne les variantes, les textes alternatifs et les emplacements des futurs fonds vidéo. L’intégration à l’accueil relève du lot Claude. |
+| Club | Récit du grappling à la GF Team, lien de Hakim, hommage à Julio Cesar Pereira, explications des pratiques et liens vers le planning ou l’essai. Photos optimisées pour le récit, les cours, les deux vignettes vidéo et la galerie de Clément Adou. Le cours enfants utilise une photo du professeur. |
+| Professeurs | Mehdi ouvre la page avec le portrait le plus grand et le parcours le plus développé. L’ordre, les degrés et les fonctions suivent le brief V2. Momen garde son palmarès, Laurie son créneau Girlz et Basile sa fiche à Paris 14ᵉ. Six portraits, un portrait collectif et une photo d’entraînement de Laurie. Trois poses de compétition ont été retirées de la galerie pour garder la photo de pratique sur sa fiche. |
+| Champions | Présentation des deux compétiteurs avec leurs résultats datés, un portrait chacun et des liens vers l’entraînement. Les années 2024 et 2026 figurent sur la fiche de Seif. |
+| Tarifs | Informations d’essai, modalités d’inscription et FAQ réécrites. Les 13 offres, les mensualités et les liens HelloAsso existants ont été conservés. |
+
+Les quatre descriptions de page et leurs équivalents Open Graph ont été réécrits. Les textes ont été relus avec le skill `humanizer`. Les adresses, le gabarit commun et les ancres existantes ont été conservés.
+
+### Photos
+
+100 exports issus de 17 sources locales, pour 3 892 974 octets au total. Portraits en 4:5, scènes de pratique en 3:2 et vignettes des reels au cadrage vertical d’origine. Noir et blanc, léger contraste et légère netteté, sans agrandissement. La plus lourde des nouvelles variantes est `zteam-1-v2-960.webp` (186 800 octets).
+
+Les sorties sont dans `assets/img/opt/`. Chaque couple donne le poids en octets, dans l’ordre AVIF / WebP.
+
+| Source | Sorties | Largeur et poids AVIF / WebP (o) |
+|---|---|---|
+| `assets/instagram/Mehdi PRof1.png` | `mehdi-v2-<largeur>.avif/.webp` | 480 px : 16 404 / 30 238, 720 px : 26 460 / 54 614, 960 px : 35 061 / 77 734 |
+| `assets/instagram/Ilyes Prof3.png` | `ilyes-v2-<largeur>.avif/.webp` | 480 px : 10 974 / 20 410, 720 px : 15 348 / 31 652, 960 px : 19 655 / 42 028 |
+| `assets/instagram/Momen Prof4.png` | `momen-v2-<largeur>.avif/.webp` | 480 px : 12 542 / 22 988, 720 px : 17 486 / 35 706, 960 px : 22 106 / 50 180 |
+| `assets/instagram/Hadi Prof5.png` | `hadi-v2-<largeur>.avif/.webp` | 480 px : 11 675 / 23 338, 720 px : 16 231 / 37 910, 960 px : 20 459 / 55 398 |
+| `assets/instagram/3Laurie Prof Fille.jpeg` | `laurie-v2-<largeur>.avif/.webp` | 480 px : 6 528 / 13 196, 720 px : 9 544 / 22 578, 960 px : 12 356 / 34 654 |
+| `assets/instagram/Basil PRof2.png` | `basil-v2-<largeur>.avif/.webp` | 480 px : 9 345 / 16 198, 720 px : 14 796 / 27 098, 960 px : 19 527 / 38 560, 1440 px : 27 965 / 62 170 |
+| `assets/instagram/Seif Champion du monde.png` | `seif-v2-<largeur>.avif/.webp` | 480 px : 22 562 / 36 952, 720 px : 33 035 / 58 284, 960 px : 40 505 / 77 472 |
+| `assets/instagram/Camilles.png` | `camille-v2-<largeur>.avif/.webp` | 480 px : 18 455 / 39 296, 720 px : 26 848 / 61 436, 960 px : 33 986 / 82 272 |
+| `assets/instagram/Filles.png` | `filles-v2-<largeur>.avif/.webp` | 480 px : 13 541 / 20 412, 720 px : 21 370 / 35 288, 960 px : 28 046 / 49 986, 1440 px : 38 665 / 77 838 |
+| `assets/instagram/4Laurie Prof Fille.jpeg` | `laurie-entrainement-v2-<largeur>.avif/.webp` | 480 px : 4 262 / 8 260, 720 px : 7 499 / 18 392, 960 px : 11 486 / 41 958, 1440 px : 30 388 / 175 014 |
+| `media/zteam-1.webp` | `zteam-1-v2-<largeur>.avif/.webp` | 480 px : 16 558 / 36 450, 720 px : 34 265 / 94 032, 960 px : 65 291 / 186 800 |
+| `media/zteam-2.webp` | `zteam-2-v2-<largeur>.avif/.webp` | 480 px : 10 184 / 21 678, 720 px : 20 532 / 52 692, 960 px : 39 070 / 103 538 |
+| `media/zteam-4.webp` | `zteam-4-v2-<largeur>.avif/.webp` | 480 px : 9 107 / 25 292, 720 px : 26 948 / 68 536, 960 px : 61 705 / 135 388 |
+| `media/zteam-5.webp` | `zteam-5-v2-<largeur>.avif/.webp` | 480 px : 13 135 / 30 428, 720 px : 24 194 / 77 520, 960 px : 44 894 / 151 964 |
+| `media/zteam-6.webp` | `zteam-6-v2-<largeur>.avif/.webp` | 480 px : 10 108 / 29 744, 720 px : 31 217 / 78 594, 960 px : 70 013 / 152 388 |
+| `media/reel-proteam.webp` | `reel-proteam-v2-<largeur>.avif/.webp` | 361 px : 1 745 / 2 656 |
+| `media/reel-combat.webp` | `reel-combat-v2-<largeur>.avif/.webp` | 360 px : 10 146 / 21 542 |
+
+### Vidéo et points en suspens
+
+- `assets/video/source.mp4` (00:00–00:06, 4 123 169 octets) contient un plan de samouraï et un mouvement de sabre. La vérification visuelle avec `watch` en local n’a relevé ni projection ni contrôle au sol. Aucun extrait ni poster livré. Le plan de l’accueil indique les fonds prévus pour une source de combat locale autorisée.
+- Parmi les fichiers locaux, seule la scène d’entraînement de Laurie a pu être reliée à l’un des huit profils avec assez de certitude pour servir de photo de pratique. Les sept autres fiches s’appuient chacune sur leur portrait.
+- Deux images encore référencées dans le bloc Histoire de l’accueil dépassent 250 Ko. Le repli `media/zteam-5.webp` pèse 424 752 octets et la variante `zteam-5-1267.webp` 281 500 octets. Les remplacements sont documentés dans [DEMANDES-CODEX.md](DEMANDES-CODEX.md).
+- Les textes omettent les années des titres de Momen, la fédération des titres mondiaux de Seif, le nom du tournoi IBJJF de juillet 2026 et la fédération du titre européen de Camille en mars 2026. Aucune année de début n’a été ajoutée pour Laurie ni pour Basile.
+
+### Contrôles et suivi
+
+- `bash tests/mentions.sh` passe. `npm run check` passe avec 138 tests sur 138 et le contrôle de sécurité. Dans le bac à sable, la suite s’arrêtait à l’exécution. Elle a réussi hors du bac à sable avec son serveur local et Chrome.
+- Playwright MCP, site construit sous `/Zteam/` à 390, 768 et 1440 px, avec mouvement réduit. Les quatre pages sont accessibles, les 22 images du contenu se chargent à chaque largeur, sans débordement horizontal ni erreur JavaScript. L’examen du cadrage a conduit à remonter celui de la vignette du cours enfants.
+- L’inventaire des références HTML confirme que les 100 nouvelles variantes sont utilisées et que les images référencées par les quatre pages de détail se situent sous le seuil de 250 Ko.
+- Codex a piloté le lot, rédigé et intégré les pages, puis vérifié le rendu. Un sous-agent standard a préparé les médias et contrôlé la source vidéo. Temps exact et nombre de tokens non mesurés.
+- Commits du lot sur `codex/textes-v2` · `f84ae3f` (textes), `fff2155` (photos et plan de reprise). Aucun push, aucune fusion, aucune PR.

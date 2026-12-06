@@ -56,14 +56,16 @@ Le contexte produit (public, but n°1 = séance d'essai) est dans `PRODUCT.md`. 
    Interrupteur d'Hadi : variable `DEPLOIEMENT_AUTO=false` ; s'il est posé, aucun déploiement automatique.
 2. **Budget Runway** : 150 crédits maximum par exécution, sauf accord écrit d'Hadi dans `BRIEF.md`.
    Avant toute génération, vérifier le plan et les crédits (outil `mcp__claude_ai_Runway__whoami`).
-3. **Pas de collecte automatique sur Instagram** (interdit par les conditions d'Instagram).
+3. **Pas de collecte automatique sur Instagram** (interdit par les conditions d'Instagram ; le brief V2 l'autorisait,
+   mais le contrôle de sécurité de Claude Code l'a refusé le 6 déc. 2026 : il faut l'accord explicite d'Hadi en session).
    Les photos viennent uniquement du dossier `assets/instagram/`, rempli par Hadi.
 4. **Droit à l'image** : aucune photo d'enfant identifiable sans autorisation parentale notée dans
    `assets/instagram/autorisations.md`. En cas de doute, la photo est écartée.
 5. **Conserver l'identité** : même samouraï, mêmes jiujitsukas (le groupe de filles et le duo de garçons),
    même tatami, même ambiance. On améliore, on ne remplace pas.
 6. **Ne rien inventer** : horaires, tarifs, palmarès, noms de professeurs viennent de Hadi ou du site actuel.
-   Toute information manquante est listée dans le rapport, jamais devinée.
+   Toute information manquante est listée dans le rapport, jamais devinée, et jamais signalée sur le site
+   (aucune mention « à compléter » : test bloquant `tests/mentions.sh`).
 7. **Tests verts avant toute pull request ou release** : `node tests/run.mjs`. On corrige le site, pas le test.
 8. **Aucun secret** dans le dépôt, jamais de `git push --force`, jamais de suppression distante sans accord écrit.
 9. **Fluidité d'abord** : 60 images/s au défilement sur mobile moyen de gamme, LCP < 2,5 s,

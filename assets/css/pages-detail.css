@@ -62,10 +62,6 @@
   max-width: 68ch;
 }
 
-.detail-profile-story .todo {
-  justify-self: start;
-}
-
 .detail-portrait {
   grid-area: portrait;
   display: block;
@@ -73,7 +69,7 @@
 }
 
 .detail-portrait img,
-.detail-gallery img,
+.detail-profile-action img,
 .detail-team img {
   width: 100%;
   border-radius: var(--radius);
@@ -137,16 +133,29 @@
   font-size: var(--t-sm);
 }
 
-.detail-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-3);
-  list-style: none;
+.detail-profile-action {
+  display: block;
+  width: min(100%, 480px);
 }
 
-.detail-gallery-photo,
 .detail-team-photo {
   display: block;
+}
+
+.cours-grid figure {
+  aspect-ratio: 3 / 2;
+}
+
+.cours-grid .cours-portrait img {
+  object-position: center 24%;
+}
+
+.gf-ph picture,
+.cours-grid picture,
+.reels picture,
+.gal-grid picture {
+  display: block;
+  height: 100%;
 }
 
 .detail-champions {
@@ -325,10 +334,6 @@
 
   .detail-champion .detail-portrait {
     width: 100%;
-  }
-
-  .detail-gallery {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .detail-fee {

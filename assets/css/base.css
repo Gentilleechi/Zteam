@@ -35,9 +35,11 @@ ul,ol{margin:0;padding:0}
 
 /* En-tête commun */
 .site-header{position:sticky;top:0;z-index:50;height:var(--header-h);background:rgba(8,8,10,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.site-header .wrap{height:100%;display:flex;align-items:center;gap:var(--s-5)}
+.site-header .wrap{width:100%;max-width:none;padding-inline:max(clamp(16px,3vw,48px),env(safe-area-inset-left,0px));height:100%;display:flex;align-items:center;gap:var(--s-5)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-height:44px}
-.brand img{width:40px;height:auto}
+.brand img{width:52px;height:auto}
+.site-header .brand b{color:#fff;font-size:24px}
+.site-header .brand small{color:var(--paper-dim)}
 .brand b{font:400 22px/1 var(--f-display);letter-spacing:.12em}
 .brand small{display:block;margin-top:3px;font:700 9px/1.2 var(--f-body);letter-spacing:.22em;color:var(--paper-mute)}
 .nav{display:none;gap:clamp(14px,2vw,28px)}
@@ -92,3 +94,7 @@ html:not(.js) .reveal,html:not(.js) .reveal-mask{opacity:1;transform:none;clip-p
 picture{display:contents}
 .lieu-liens{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin-top:var(--s-2)}
 .lieu-liens a{display:inline-flex;align-items:center;min-height:44px}
+/* Revue design V2 : marque plus lisible, gestes tactiles sans délai */
+.brand small{font-size:11px;letter-spacing:.16em}
+@media (min-width:1024px){.brand img{width:60px}.site-header .brand b{font-size:26px}}
+.btn,.chip{touch-action:manipulation}

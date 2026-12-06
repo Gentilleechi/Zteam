@@ -2,30 +2,57 @@
 .accueil .site-header{position:fixed;inset:0 0 auto;background:linear-gradient(to bottom,rgba(8,8,10,.85),rgba(8,8,10,0));border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .accueil.scrolled .site-header{background:rgba(8,8,10,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--line)}
 
-/* 1. Héros */
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate;padding-block:calc(var(--header-h) + 40px) clamp(48px,8vh,96px)}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.1) brightness(.9);background:#000 url(../../video/poster-mobile.webp) center/cover}
-@media (min-width:769px){.hero-video{background-image:url(../../video/poster.webp)}}
-.hero-veil{position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(to top,rgba(8,8,10,.96) 0%,rgba(8,8,10,.55) 45%,rgba(8,8,10,.35) 70%,rgba(8,8,10,.7) 100%),
-  radial-gradient(120% 80% at 20% 90%,rgba(8,8,10,.6),transparent 60%)}
-.hero-in{display:grid;gap:clamp(16px,2.4vw,28px)}
-.hero h1{font-size:clamp(3.4rem,1.6rem + 9vw,10rem);line-height:.9;letter-spacing:.005em}
-.hero-sub{max-width:52ch;font-size:var(--t-lg);color:var(--paper-dim)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.hero-motto{font:400 var(--t-sm)/1 var(--f-display);letter-spacing:.32em;text-transform:uppercase;color:var(--paper-mute)}
-.js .hero-in > *{animation:monte .9s var(--ease-out) both}
-.js .hero-in > :nth-child(2){animation-delay:.08s}.js .hero-in > :nth-child(3){animation-delay:.16s}
-.js .hero-in > :nth-child(4){animation-delay:.24s}.js .hero-in > :nth-child(5){animation-delay:.32s}
-@keyframes monte{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@media (max-width:540px){.hero-cta .btn{flex:1 1 100%}}
+/* 1. Ouverture : le vieux tatami en fond fixe, le samouraï (js/samurai-scroll.js) puis le titre Z-TEAM en arc */
+body.accueil{background:transparent}
+.dojo-fond{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#17120d;pointer-events:none}
+.dojo-plaque img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 62%;transform:scale(1.04);animation:dojo-camera 52s ease-in-out infinite alternate}
+@keyframes dojo-camera{from{transform:scale(1.04) translate3d(-.8%,0,0)}to{transform:scale(1.11) translate3d(.9%,-.7%,0)}}
+/* Lumière des lanternes qui respire très lentement (opacité seule) */
+.dojo-lumiere{position:absolute;inset:0;background:radial-gradient(22% 30% at 19% 30%,rgba(255,190,110,.20),transparent 70%),radial-gradient(22% 30% at 80% 30%,rgba(255,190,110,.20),transparent 70%);opacity:.5;animation:dojo-lumiere 9s ease-in-out infinite alternate}
+@keyframes dojo-lumiere{to{opacity:1}}
+/* Voile : léger pendant l'ouverture, plus présent sous les sections (le tatami reste visible) */
+.dojo-voile{position:absolute;inset:0;background:rgba(8,8,10,.5);opacity:.3;transition:opacity .8s var(--ease-out)}
+.apres-hero .dojo-voile{opacity:1}
+.dojo-fond .samurai-stage{position:absolute;z-index:1;background:transparent}
+.dojo-fond .samurai-stage::after{display:none}
+.dojo-fond .samurai-video.is-samurai{transition:opacity .6s var(--ease-out)}
+.fond-arret .dojo-plaque img,.fond-arret .dojo-lumiere{animation-play-state:paused}
+
+.hero{position:relative;min-height:100svh;display:grid;align-items:stretch;padding-block:calc(var(--header-h) + 16px) clamp(32px,6vh,72px)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:62%;z-index:-1;background:linear-gradient(to top,rgba(8,8,10,.92) 0%,rgba(8,8,10,.7) 42%,rgba(8,8,10,0) 100%);pointer-events:none}
+.hero-in{display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;text-align:center}
+.zt{width:min(100%,980px);margin:clamp(8px,4vh,48px) auto 0;line-height:0}
+.zt svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 24px rgba(0,0,0,.55))}
+.hero-motto{margin-top:clamp(4px,1vh,12px);font:400 clamp(.85rem,.7rem + .6vw,1.25rem)/1 var(--f-display);letter-spacing:.42em;text-transform:uppercase;color:var(--paper);text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.hero-bas{grid-row:4;display:grid;gap:clamp(12px,2vw,20px);justify-items:center;max-width:60ch}
+.hero-bas .kicker{justify-content:center}
+.hero-sub{font-size:var(--t-lg);font-weight:500;color:var(--paper);text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.6)}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:4px}
+.hero .btn.ghost{background:rgba(8,8,10,.55)}
+@media (max-width:540px){.hero-cta .btn{flex:1 1 100%}.hero-motto{letter-spacing:.3em}}
+/* Le titre attend le coup de sabre ; repli à 6 s sans script, et l'événement le fait venir tout de suite */
+@keyframes zt-entree{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes zt-entree-coupe{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
+  .zt,.hero-motto{opacity:0;animation:zt-entree .9s var(--ease-out) 6s forwards}
+  .ouvert .zt{animation-name:zt-entree-coupe;animation-delay:.12s}
+  .ouvert .hero-motto{animation-name:zt-entree-coupe;animation-delay:.5s}
+}
+
+/* Lisibilité sur le tatami : les sections sont transparentes, un voile localisé se pose derrière les blocs de texte */
+.accueil main > section:not(.hero){background:transparent;overflow-x:clip}
+.accueil .section-head,.histoire-txt,.pl-head,.pl-bar,.pl-note,.profs-grid small,.accueil .section > .wrap > p{text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.accueil .section-head,.histoire-txt,.planning .wrap,.profs .wrap,.champs .wrap{position:relative}
+.accueil .section-head::before,.histoire-txt::before,.planning .wrap::before,.profs .wrap::before{content:"";position:absolute;inset:-28px -36px;z-index:-1;background:rgba(8,8,10,.78);border-radius:28px;filter:blur(18px);pointer-events:none}
+.planning .wrap::before,.profs .wrap::before{inset:-20px -28px;background:rgba(8,8,10,.8)}
+.jjb .section-head::before,.planning .section-head::before,.profs .section-head::before,.champs .section-head::before{display:none}
 
 /* 2. Le JJB */
 .jjb-grid{display:grid;gap:clamp(32px,5vw,72px)}
 @media (min-width:1024px){.jjb-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);align-items:start}.jjb .section-head{position:sticky;top:calc(var(--header-h) + 32px)}}
 .jjb-points{list-style:none;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
 @media (min-width:700px){.jjb-points{grid-template-columns:1fr 1fr}}
-.jjb-points li{background:var(--ink);padding:clamp(24px,3vw,40px);display:grid;gap:12px;align-content:start}
+.jjb-points li{background:rgba(8,8,10,.86);padding:clamp(24px,3vw,40px);display:grid;gap:12px;align-content:start}
 .jjb-points span{font:400 var(--t-lg)/1 var(--f-display);color:var(--accent)}
 .jjb-points h3{font-size:var(--t-lg);letter-spacing:.04em}
 .jjb-points p{color:var(--paper-dim)}
@@ -42,7 +69,6 @@
 .histoire-chiffres dd{margin:6px 0 0;font:400 var(--t-xl)/1 var(--f-display)}
 
 /* 4. Planning */
-.planning{background:var(--ink-1)}
 .pl-head{display:grid;gap:24px;margin-bottom:32px}
 @media (min-width:900px){.pl-head{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}}
 .pl-head .section-head{margin-bottom:0}
@@ -61,7 +87,7 @@
 .day{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding:14px 0}
 .day h3{font-size:var(--t-md);letter-spacing:.1em;padding-top:4px}
 .day h3 small{display:block;margin-top:6px;font:700 10px/1 var(--f-body);letter-spacing:.14em;color:var(--accent);min-height:10px}
-.day.today h3{color:var(--accent)}
+.day.today h3{color:var(--accent-text)}
 .day.empty{display:none}
 .slots{display:grid;gap:8px}
 @media (min-width:600px){.slots{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
@@ -91,7 +117,6 @@
 .profs-grid small,.champs-grid small{color:var(--paper-dim);font-size:var(--t-sm)}
 
 /* 6. Champions */
-.champs{background:var(--ink-1)}
 .champs-grid{list-style:none;display:grid;gap:clamp(16px,3vw,32px);margin-bottom:32px}
 @media (min-width:768px){.champs-grid{grid-template-columns:1fr 1fr}}
 .champs-grid a{position:relative}
@@ -101,7 +126,7 @@
 .champs-grid b{font:400 var(--t-xl)/1 var(--f-display);text-transform:uppercase}
 
 /* 7. Tarifs */
-.tarifs-box{display:grid;gap:32px;padding:clamp(28px,5vw,64px);border:1px solid var(--line-strong);background:linear-gradient(135deg,var(--ink-2),var(--ink))}
+.tarifs-box{display:grid;gap:32px;padding:clamp(28px,5vw,64px);border:1px solid var(--line-strong);background:linear-gradient(135deg,rgba(23,23,27,.9),rgba(8,8,10,.84))}
 @media (min-width:900px){.tarifs-box{grid-template-columns:minmax(0,1.5fr) auto;align-items:end}}
 .tarifs-box h2{margin-top:16px}
 .tarifs-box .lead{margin-top:16px}
@@ -122,6 +147,68 @@
 .accueil.scrolled .site-header{background:transparent}
 /* Contraste AA des petits libellés rouges sur fond sombre (5,2:1) */
 .day h3 small{color:var(--accent-text)}
-/* Bouton pause de la vidéo du héros */
+/* Bouton pause du mouvement du fond */
 .hero-pause{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:3;min-height:44px;padding:0 14px;background:rgba(8,8,10,.6);color:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius);font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .hero-pause:hover{background:rgba(8,8,10,.85)}
+/* Mehdi, professeur principal : carte mise en avant (pleine largeur sur mobile et tablette, colonne plus large sur ordinateur) */
+.profs-grid > li:first-child{grid-column:1/-1}
+.profs-grid > li:first-child figure{aspect-ratio:3/2}
+.profs-grid > li:first-child img{object-position:50% 22%}
+.profs-grid > li:first-child small{color:var(--accent-text)}
+@media (min-width:1200px){
+  .profs-grid{grid-template-columns:minmax(0,1.9fr) repeat(5,minmax(0,1fr));align-items:end}
+  .profs-grid > li:first-child{grid-column:auto}
+  .profs-grid > li:first-child figure{aspect-ratio:4/5}
+}
+/* Invitations à agir en fin de bloc (textes V2) */
+.liens{display:flex;flex-wrap:wrap;gap:8px 28px}
+.jjb-cta{margin-top:24px;justify-self:start}
+.pl-cta{margin-top:28px}
+
+/* ---- Revue design V2 (agent design, 6 déc. 2026) ---- */
+/* 1. Mobile : le bouton Pause ne chevauche plus les boutons de l'ouverture */
+@media (max-width:540px){
+  .hero{padding-bottom:calc(clamp(32px,6vh,72px) + 60px)}
+  .hero-pause{bottom:max(12px,env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px))}
+}
+/* 2. Le titre frappe une fois la déchirure retombée ; le texte du bas s'affirme ensuite */
+@keyframes zt-entree-coupe{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.ouvert .zt{animation-duration:.55s;animation-delay:.42s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+.ouvert .hero-motto{animation-duration:.5s;animation-delay:.8s}
+@media (prefers-reduced-motion:no-preference){.reveal:not(.is-in){transform:translateY(12px)}.reveal{transition-duration:.5s}}
+/* 3. Professeurs : Mehdi sur sa propre ligne (photo + texte), les cinq autres alignés par le haut */
+.profs-grid{align-items:start}
+.profs-grid .mehdi-txt{color:var(--paper-dim);max-width:46ch;font-size:var(--t-md)}
+@media (min-width:1200px){
+  .profs-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .profs-grid > li:first-child{grid-column:1/-1}
+  .profs-grid > li:first-child a{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:clamp(32px,4vw,64px);align-items:end}
+  .profs-grid > li:first-child figure{grid-row:1/span 3;aspect-ratio:4/5;max-height:560px}
+  .profs-grid > li:first-child b{font-size:var(--t-2xl)}
+}
+/* 4. Un seul rouge dans le premier écran */
+.accueil:not(.scrolled) .header-cta{background:transparent;border-color:var(--line-strong)}
+/* 5. Mobile : chiffres du planning sans chevauchement ; planning plus compact */
+.pl-facts{column-gap:12px}
+.pl-facts span{hyphens:auto;overflow-wrap:anywhere}
+@media (max-width:479px){.pl-facts span{letter-spacing:.06em;font-size:11px}}
+@media (max-width:599px){.day{grid-template-columns:64px minmax(0,1fr);padding:10px 0}.ss{padding:10px 12px;gap:2px}}
+/* 6. Composition de l'ouverture */
+.zt{margin-top:clamp(24px,7vh,72px)}
+@media (max-width:540px){.zt{width:calc(100% + 24px);margin:10vh -12px 0}}
+.hero-motto{font-size:clamp(.95rem,.8rem + .6vw,1.35rem);letter-spacing:.34em;padding:8px 18px;background:radial-gradient(closest-side,rgba(8,8,10,.6),transparent);text-shadow:0 0 2px rgba(0,0,0,.9),0 2px 12px rgba(0,0,0,.85)}
+/* 7. Le rouge réservé au titre Z-TEAM, au prix et au planning ; petits chiffres rouges au contraste AA */
+.jjb h2 em,.histoire h2 em,.profs h2 em,.champs h2 em{color:var(--silver)}
+.jjb-points span{color:var(--accent-text)}
+.planning{padding-block:clamp(56px,7vw,96px)}
+.champs{padding-block:clamp(96px,12vw,168px)}
+/* 10. Légendes des champions lisibles sur les photos chargées */
+.champs-grid div{padding-top:80px;background:linear-gradient(to top,rgba(8,8,10,.97) 0%,rgba(8,8,10,.85) 45%,rgba(8,8,10,0) 100%)}
+.champs-grid small{text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.profs-grid a:hover img,.champs-grid a:hover img{filter:grayscale(1)}
+@media (hover:hover) and (pointer:fine){.profs-grid a:hover img,.champs-grid a:hover img{filter:none}}
+/* Contrôle qualité : voile localisé derrière le texte du bas de l'ouverture (reflets de l'armure) */
+.hero-bas{position:relative}
+.hero-bas::before{content:"";position:absolute;inset:-24px -40px;z-index:-1;background:radial-gradient(closest-side,rgba(8,8,10,.62),rgba(8,8,10,0));pointer-events:none}
+.hero-k{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.7)}
+.hero{overflow-x:clip}

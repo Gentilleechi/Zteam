@@ -142,7 +142,8 @@ function lirePage(details) {
     if (image) refs.push({ valeur: image, clic: false });
   }
   const titres = liste('h1,h2,h3,h4,h5,h6').map(e => Number(e.tagName[1]));
-  const hero = document.querySelector('#accueil video.hero-video');
+  const scene = document.querySelector('.dojo-fond .samurai-stage');
+  const plaque = document.querySelector('.dojo-fond .dojo-plaque img');
   const sections = liste('section');
   const derniere = sections.at(-1), footer = document.querySelector('footer.site-footer');
   return {
@@ -156,7 +157,9 @@ function lirePage(details) {
     hero: {
       h1: textes('#accueil h1'),
       liens: liste('#accueil a[href]').map(a => ({ href: a.href, nom: a.textContent.trim() })),
-      video: Boolean(hero?.getAttribute('poster') && ['muted', 'playsinline', 'loop'].every(a => hero.hasAttribute(a))),
+      ouverture: Boolean(scene?.dataset.samuraiSrc && scene.dataset.samuraiSrcMobile && Number(scene.dataset.cutTime) > 0 &&
+        plaque?.getAttribute('src') && document.querySelector('#accueil h1.zt svg textPath')?.textContent.trim() === 'Z-TEAM'),
+      logoBlanc: [...document.querySelectorAll('header.site-header .brand img')].every(i => /logo-blanc\.png$/.test(i.getAttribute('src'))),
     },
     histoire: liens('#histoire a[href]'),
     professeurs: liens('#professeurs a[href]'),
@@ -199,7 +202,8 @@ function contratAccueil(doc, base) {
   verifier('Accueil : titre du héros, bouton Tarifs et bouton « Voir le planning »',
     doc.hero.h1.length === 1 && vers(doc.hero.liens.map(l => l.href), 'tarifs/') &&
     doc.hero.liens.some(l => l.href === new URL('#planning', base).href && /voir le planning/i.test(l.nom)));
-  verifier('Accueil : vidéo du héros avec affiche, muette, intégrée et en boucle', doc.hero.video);
+  verifier('Accueil : ouverture samouraï devant le tatami (scène, image du dojo) et titre Z-TEAM en arc', doc.hero.ouverture);
+  verifier('Accueil : logo blanc dans la barre du haut', doc.hero.logoBlanc);
   verifier('Accueil : planning rendu avec filtres par assets/js/planning.js', doc.planning);
   verifier('Accueil : liens des aperçus et bouton HelloAsso officiel',
     vers(doc.histoire, 'club/') && vers(doc.professeurs, 'professeurs/') && vers(doc.champions, 'champions/') &&
@@ -425,9 +429,13 @@ async function mouvementReduit(navigateur, base, pages) {
         const css = getComputedStyle(e);
         return Number(css.opacity) === 1 && css.clipPath === 'none' && css.transform === 'none';
       });
-      const videos = [...document.querySelectorAll('video.hero-video')];
-      const affiche = videos.length > 0 && videos.every(v => v.poster && v.paused &&
-        (v.currentTime === 0 || !v.getClientRects().length || getComputedStyle(v).visibility === 'hidden'));
+      // Mouvement réduit : pas de samouraï animé, image fixe du tatami, titre visible
+      const scene = document.querySelector('.dojo-fond .samurai-stage');
+      const plaque = document.querySelector('.dojo-fond .dojo-plaque img');
+      const titre = document.querySelector('#accueil h1.zt');
+      const affiche = Boolean(scene && plaque && plaque.complete && plaque.naturalWidth > 0 &&
+        !scene.querySelector('video') && scene.classList.contains('is-static') &&
+        titre && Number(getComputedStyle(titre).opacity) === 1);
       return {
         media: matchMedia('(prefers-reduced-motion: reduce)').matches,
         mouvement: document.getAnimations().some(a => Number(a.effect?.getTiming().duration) > 100 && a.playState === 'running'),

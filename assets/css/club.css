@@ -5,7 +5,7 @@
 .frise{list-style:none;display:grid;border-left:1px solid var(--line-strong)}
 .frise li{position:relative;display:grid;gap:8px;padding:0 0 clamp(28px,4vw,44px) clamp(20px,3vw,36px)}
 .frise li::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;background:var(--accent);border-radius:50%}
-.frise .an{font:400 var(--t-lg)/1 var(--f-display);color:var(--accent);letter-spacing:.04em}
+.frise .an{font:400 var(--t-lg)/1 var(--f-display);color:var(--accent-text);letter-spacing:.04em}
 .frise h3{font-size:var(--t-lg);margin-bottom:8px}
 .frise p{color:var(--paper-dim);max-width:62ch}
 .gf{background:var(--ink-1)}
@@ -37,8 +37,8 @@
 .reels{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .reels a{position:relative;display:block;aspect-ratio:9/14;overflow:hidden;text-decoration:none;background:var(--ink-2)}
 .reels img{width:100%;height:100%;object-fit:cover}
-.reels span{position:absolute;inset:auto 0 0;padding:14px;background:linear-gradient(to top,rgba(8,8,10,.95),transparent);display:grid;gap:4px}
-.reels small{font-size:var(--t-xs);color:var(--paper-dim);text-transform:uppercase;letter-spacing:.12em}
+.reels span{position:absolute;inset:auto 0 0;padding:56px 14px 14px;background:linear-gradient(to top,rgba(8,8,10,.97) 0%,rgba(8,8,10,.95) 50%,rgba(8,8,10,0) 100%);display:grid;gap:4px;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.reels small{font-size:var(--t-xs);color:var(--paper);text-transform:uppercase;letter-spacing:.12em}
 .clubs-aff{margin-top:32px;color:var(--paper-dim)}
 .gal-grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (min-width:900px){.gal-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(0,auto)}.g1{grid-column:span 2;grid-row:span 2}.g2,.g3{grid-column:span 2}.g4,.g5{grid-column:span 2}}
@@ -49,3 +49,4 @@
 .gal-insta{margin-top:24px}
 
 .cours-grid .tag{color:var(--accent-text)}
+.page-hero h1{font-size:min(var(--t-3xl),6rem)}
