@@ -20,3 +20,9 @@
     if (p === here && !a.hash) a.setAttribute('aria-current', 'page');
   }
 })();
+// En-tête transparent sur le héros de l'accueil, opaque ensuite
+(() => {
+  if (!document.body.classList.contains('accueil')) return;
+  const f = () => document.body.classList.toggle('scrolled', scrollY > 40);
+  addEventListener('scroll', f, { passive: true }); f();
+})();

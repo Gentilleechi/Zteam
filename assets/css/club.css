@@ -1,0 +1,49 @@
+/* Page /club (lot Claude) */
+.recit-grid{display:grid;gap:clamp(32px,5vw,72px)}
+@media (min-width:1024px){.recit-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);align-items:start}.recit-head{position:sticky;top:calc(var(--header-h) + 32px)}}
+.recit-head{display:grid;gap:16px}
+.frise{list-style:none;display:grid;border-left:1px solid var(--line-strong)}
+.frise li{position:relative;display:grid;gap:8px;padding:0 0 clamp(28px,4vw,44px) clamp(20px,3vw,36px)}
+.frise li::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;background:var(--accent);border-radius:50%}
+.frise .an{font:400 var(--t-lg)/1 var(--f-display);color:var(--accent);letter-spacing:.04em}
+.frise h3{font-size:var(--t-lg);margin-bottom:8px}
+.frise p{color:var(--paper-dim);max-width:62ch}
+.gf{background:var(--ink-1)}
+.gf-grid{display:grid;gap:clamp(32px,5vw,80px);align-items:center}
+@media (min-width:900px){.gf-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+.gf-ph{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--ink-2)}
+.gf-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.gf-txt{display:grid;gap:20px}
+.gf-txt p:not(.kicker):not(.lead){color:var(--paper-dim);max-width:60ch}
+.valeurs-grid{list-style:none;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (min-width:768px){.valeurs-grid{grid-template-columns:repeat(3,1fr)}}
+.valeurs-grid li{background:var(--ink);padding:clamp(24px,3vw,40px);display:grid;gap:12px;align-content:start}
+.valeurs-grid h3{font-size:var(--t-lg)}
+.valeurs-grid p{color:var(--paper-dim)}
+.cours{background:var(--ink-1)}
+.cours-grid{list-style:none;display:grid;gap:clamp(20px,3vw,32px);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cours-grid li{display:grid;gap:10px;align-content:start}
+.cours-grid figure{margin:0 0 6px;aspect-ratio:3/4;overflow:hidden;background:var(--ink-2)}
+.cours-grid img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.cours-grid .tag{font:700 var(--t-xs)/1.3 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.cours-grid h3{font-size:var(--t-lg)}
+.cours-grid p{color:var(--paper-dim)}
+.proteam{margin-top:clamp(48px,7vw,96px);display:grid;gap:32px;padding:clamp(24px,4vw,48px);border:1px solid var(--line-strong)}
+@media (min-width:900px){.proteam{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.proteam h3{font-size:var(--t-xl);margin:12px 0}
+.proteam p{color:var(--paper-dim)}
+.proteam-stat{display:flex;align-items:center;gap:16px;margin-top:20px}
+.proteam-stat strong{font:400 var(--t-2xl)/1 var(--f-display);color:var(--paper)}
+.reels{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reels a{position:relative;display:block;aspect-ratio:9/14;overflow:hidden;text-decoration:none;background:var(--ink-2)}
+.reels img{width:100%;height:100%;object-fit:cover}
+.reels span{position:absolute;inset:auto 0 0;padding:14px;background:linear-gradient(to top,rgba(8,8,10,.95),transparent);display:grid;gap:4px}
+.reels small{font-size:var(--t-xs);color:var(--paper-dim);text-transform:uppercase;letter-spacing:.12em}
+.clubs-aff{margin-top:32px;color:var(--paper-dim)}
+.gal-grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:900px){.gal-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(0,auto)}.g1{grid-column:span 2;grid-row:span 2}.g2,.g3{grid-column:span 2}.g4,.g5{grid-column:span 2}}
+.gal-grid a{display:block;aspect-ratio:2/3;overflow:hidden;background:var(--ink-2)}
+@media (min-width:900px){.g2 a,.g3 a,.g4 a,.g5 a{aspect-ratio:4/3}.g1 a{aspect-ratio:auto;height:100%}}
+.gal-grid img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .8s var(--ease-out)}
+.gal-grid a:hover img{transform:scale(1.03)}
+.gal-insta{margin-top:24px}
