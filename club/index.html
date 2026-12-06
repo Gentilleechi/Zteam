@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/club.css">
+<link rel="stylesheet" href="../assets/css/pages-detail.css">
 <script src="../assets/js/menu.js" defer></script>
 <script src="../assets/js/animations.js" defer></script>
 </head>
@@ -84,7 +85,12 @@
 
   <section class="section gf" id="gf-team" aria-labelledby="gfTitre">
     <div class="wrap gf-grid">
-      <figure class="gf-ph reveal-mask"><picture><source type="image/avif" srcset="../assets/img/opt/zteam-1-480.avif 480w, ../assets/img/opt/zteam-1-960.avif 960w, ../assets/img/opt/zteam-1-1267.avif 1267w" sizes="(min-width:900px) 45vw, 100vw"><img srcset="../assets/img/opt/zteam-1-480.webp 480w, ../assets/img/opt/zteam-1-960.webp 960w, ../assets/img/opt/zteam-1-1267.webp 1267w" sizes="(min-width:900px) 45vw, 100vw" src="../media/zteam-1.webp" alt="Le tatami de la ZTEAM, l’esprit du dojo" width="1600" height="2400" loading="lazy" decoding="async"></picture></figure>
+      <figure class="gf-ph reveal-mask">
+        <picture>
+          <source type="image/avif" srcset="../assets/img/opt/zteam-1-v2-480.avif 480w, ../assets/img/opt/zteam-1-v2-720.avif 720w, ../assets/img/opt/zteam-1-v2-960.avif 960w" sizes="(min-width: 900px) 42vw, calc(100vw - 40px)">
+          <img src="../assets/img/opt/zteam-1-v2-480.webp" srcset="../assets/img/opt/zteam-1-v2-480.webp 480w, ../assets/img/opt/zteam-1-v2-720.webp 720w, ../assets/img/opt/zteam-1-v2-960.webp 960w" sizes="(min-width: 900px) 42vw, calc(100vw - 40px)" alt="Un pratiquant en kimono noir, accroupi au bord du tatami." width="960" height="1200" loading="lazy" decoding="async">
+        </picture>
+      </figure>
       <div class="gf-txt">
         <p class="kicker reveal">Affiliation · GF Team</p>
         <h2 id="gfTitre" class="reveal">Julio Cesar Pereira et la <em>GF Team.</em></h2>
@@ -117,10 +123,30 @@
         <p class="lead">On s’entraîne sept jours sur sept. Choisissez votre cours pour en voir les horaires.</p>
       </div>
       <ul class="cours-grid">
-        <li class="reveal"><figure class="reveal-mask"><img src="../media/vignettes/gi.webp" alt="Deux pratiquants en kimono noir travaillent au sol pendant l’entraînement" width="720" height="960" loading="lazy" decoding="async"></figure><span class="tag">Avec kimono</span><h3>Jiu-jitsu brésilien · Gi</h3><p>En kimono, vous apprenez à vous placer au sol et à utiliser les prises sur le tissu pour contrôler votre partenaire.</p><a class="textlink" href="../?f=gi#planning">Créneaux Gi →</a></li>
-        <li class="reveal" data-delay="60"><figure class="reveal-mask"><img src="../media/vignettes/nogi.webp" alt="Deux pratiquants en rashguard luttent au sol" width="720" height="960" loading="lazy" decoding="async"></figure><span class="tag">Sans kimono</span><h3>Grappling · No-Gi</h3><p>Vous luttez sans kimono. Vos prises se font directement sur le corps du partenaire.</p><a class="textlink" href="../?f=nogi#planning">Créneaux No-Gi →</a></li>
-        <li class="reveal" data-delay="120"><figure class="reveal-mask"><img src="../media/vignettes/jeunes.webp" alt="Un professeur ceinture noire explique un geste" width="720" height="960" loading="lazy" decoding="async"></figure><span class="tag">Kidz · 6 à 17 ans</span><h3>Enfants et ados</h3><p>Le planning 2026–2027 propose des cours par âge : Kids (6–9 ans), Ados (10–13 ans) et Juvéniles (14–17 ans).</p><a class="textlink" href="../?f=jeunes#planning">Créneaux jeunes →</a></li>
-        <li class="reveal" data-delay="180"><figure class="reveal-mask"><img src="../media/vignettes/femmes.webp" alt="L’équipe féminine de la ZTEAM réunie sur le tatami" width="720" height="960" loading="lazy" decoding="async"></figure><span class="tag">Girlz · le dimanche</span><h3>Féminines</h3><p>Laurie, ceinture noire, donne ce cours en kimono réservé aux femmes le dimanche de 17&nbsp;h à 18&nbsp;h&nbsp;30.</p><a class="textlink" href="../?f=femmes#planning">Créneau féminin →</a></li>
+        <li class="reveal"><figure class="reveal-mask">
+            <picture>
+              <source type="image/avif" srcset="../assets/img/opt/zteam-2-v2-480.avif 480w, ../assets/img/opt/zteam-2-v2-720.avif 720w, ../assets/img/opt/zteam-2-v2-960.avif 960w" sizes="(min-width: 1200px) 25vw, (min-width: 560px) 50vw, calc(100vw - 40px)">
+              <img src="../assets/img/opt/zteam-2-v2-480.webp" srcset="../assets/img/opt/zteam-2-v2-480.webp 480w, ../assets/img/opt/zteam-2-v2-720.webp 720w, ../assets/img/opt/zteam-2-v2-960.webp 960w" sizes="(min-width: 1200px) 25vw, (min-width: 560px) 50vw, calc(100vw - 40px)" alt="Deux pratiquants en kimono travaillent au sol." width="960" height="640" loading="lazy" decoding="async">
+            </picture>
+          </figure><span class="tag">Avec kimono</span><h3>Jiu-jitsu brésilien · Gi</h3><p>En kimono, vous apprenez à vous placer au sol et à utiliser les prises sur le tissu pour contrôler votre partenaire.</p><a class="textlink" href="../?f=gi#planning">Créneaux Gi →</a></li>
+        <li class="reveal" data-delay="60"><figure class="reveal-mask">
+            <picture>
+              <source type="image/avif" srcset="../assets/img/opt/zteam-6-v2-480.avif 480w, ../assets/img/opt/zteam-6-v2-720.avif 720w, ../assets/img/opt/zteam-6-v2-960.avif 960w" sizes="(min-width: 1200px) 25vw, (min-width: 560px) 50vw, calc(100vw - 40px)">
+              <img src="../assets/img/opt/zteam-6-v2-480.webp" srcset="../assets/img/opt/zteam-6-v2-480.webp 480w, ../assets/img/opt/zteam-6-v2-720.webp 720w, ../assets/img/opt/zteam-6-v2-960.webp 960w" sizes="(min-width: 1200px) 25vw, (min-width: 560px) 50vw, calc(100vw - 40px)" alt="Deux pratiquants de grappling luttent au sol sans kimono." width="960" height="640" loading="lazy" decoding="async">
+            </picture>
+          </figure><span class="tag">Sans kimono</span><h3>Grappling · No-Gi</h3><p>Vous luttez sans kimono. Vos prises se font directement sur le corps du partenaire.</p><a class="textlink" href="../?f=nogi#planning">Créneaux No-Gi →</a></li>
+        <li class="reveal" data-delay="120"><figure class="reveal-mask cours-portrait">
+            <picture>
+              <source type="image/avif" srcset="../assets/img/opt/zteam-5-v2-480.avif 480w, ../assets/img/opt/zteam-5-v2-720.avif 720w, ../assets/img/opt/zteam-5-v2-960.avif 960w" sizes="(min-width: 1200px) 25vw, (min-width: 560px) 50vw, calc(100vw - 40px)">
+              <img src="../assets/img/opt/zteam-5-v2-480.webp" srcset="../assets/img/opt/zteam-5-v2-480.webp 480w, ../assets/img/opt/zteam-5-v2-720.webp 720w, ../assets/img/opt/zteam-5-v2-960.webp 960w" sizes="(min-width: 1200px) 25vw, (min-width: 560px) 50vw, calc(100vw - 40px)" alt="Un professeur du club en kimono noir au dojo." width="960" height="1200" loading="lazy" decoding="async">
+            </picture>
+          </figure><span class="tag">Kidz · 6 à 17 ans</span><h3>Enfants et ados</h3><p>Le planning 2026–2027 propose des cours par âge : Kids (6–9 ans), Ados (10–13 ans) et Juvéniles (14–17 ans).</p><a class="textlink" href="../?f=jeunes#planning">Créneaux jeunes →</a></li>
+        <li class="reveal" data-delay="180"><figure class="reveal-mask">
+            <picture>
+              <source type="image/avif" srcset="../assets/img/opt/filles-v2-480.avif 480w, ../assets/img/opt/filles-v2-720.avif 720w, ../assets/img/opt/filles-v2-960.avif 960w, ../assets/img/opt/filles-v2-1440.avif 1440w" sizes="(min-width: 1200px) 25vw, (min-width: 560px) 50vw, calc(100vw - 40px)">
+              <img src="../assets/img/opt/filles-v2-480.webp" srcset="../assets/img/opt/filles-v2-480.webp 480w, ../assets/img/opt/filles-v2-720.webp 720w, ../assets/img/opt/filles-v2-960.webp 960w, ../assets/img/opt/filles-v2-1440.webp 1440w" sizes="(min-width: 1200px) 25vw, (min-width: 560px) 50vw, calc(100vw - 40px)" alt="Le groupe Girlz réuni sur le tatami." width="1440" height="960" loading="lazy" decoding="async">
+            </picture>
+          </figure><span class="tag">Girlz · le dimanche</span><h3>Féminines</h3><p>Laurie, ceinture noire, donne ce cours en kimono réservé aux femmes le dimanche de 17&nbsp;h à 18&nbsp;h&nbsp;30.</p><a class="textlink" href="../?f=femmes#planning">Créneau féminin →</a></li>
       </ul>
       <div class="proteam reveal">
         <div>
@@ -130,8 +156,18 @@
           <p class="proteam-stat"><strong>+50</strong><span>athlètes engagés pour la détection Z Pro Team</span></p>
         </div>
         <ul class="reels">
-          <li><a href="https://www.instagram.com/zteambjj/reel/Dd_4OljofQi/" target="_blank" rel="noreferrer"><img src="../media/reel-proteam.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><span><small>Reel Instagram</small><b>Détection Z Pro Team</b></span></a></li>
-          <li><a href="https://www.instagram.com/zteambjj/reel/DfSTkjFoO7n/" target="_blank" rel="noreferrer"><img src="../media/reel-combat.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><span><small>Open CFJJB 2026</small><b>Un combat à l’Open CFJJB</b></span></a></li>
+          <li><a href="https://www.instagram.com/zteambjj/reel/Dd_4OljofQi/" target="_blank" rel="noreferrer">
+            <picture>
+              <source type="image/avif" srcset="../assets/img/opt/reel-proteam-v2-361.avif 361w" sizes="(min-width: 900px) 20vw, 45vw">
+              <img src="../assets/img/opt/reel-proteam-v2-361.webp" srcset="../assets/img/opt/reel-proteam-v2-361.webp 361w" sizes="(min-width: 900px) 20vw, 45vw" alt="" width="361" height="640" loading="lazy" decoding="async">
+            </picture>
+            <span><small>Reel Instagram</small><b>Détection Z Pro Team</b></span></a></li>
+          <li><a href="https://www.instagram.com/zteambjj/reel/DfSTkjFoO7n/" target="_blank" rel="noreferrer">
+            <picture>
+              <source type="image/avif" srcset="../assets/img/opt/reel-combat-v2-360.avif 360w" sizes="(min-width: 900px) 20vw, 45vw">
+              <img src="../assets/img/opt/reel-combat-v2-360.webp" srcset="../assets/img/opt/reel-combat-v2-360.webp 360w" sizes="(min-width: 900px) 20vw, 45vw" alt="" width="360" height="640" loading="lazy" decoding="async">
+            </picture>
+            <span><small>Open CFJJB 2026</small><b>Un combat à l’Open CFJJB</b></span></a></li>
         </ul>
       </div>
       <p class="clubs-aff">D’anciens élèves ont ouvert des clubs aujourd’hui affiliés à la ZTEAM. <a href="../#planning">Voir les horaires d’entraînement.</a></p>
@@ -146,11 +182,36 @@
         <p class="lead">Clément Adou a photographié la vie du dojo. Ouvrez une photo pour l’agrandir.</p>
       </div>
       <ul class="gal-grid">
-        <li class="g1"><a class="reveal-mask" href="../media/zteam-2.webp"><img src="../media/vignettes/zteam-2.webp" alt="Gi : la technique avant la force" width="800" height="1200" loading="lazy" decoding="async"></a></li>
-        <li class="g2"><a class="reveal-mask" href="../media/zteam-5.webp"><img src="../media/vignettes/zteam-5.webp" alt="La transmission d’un geste" width="800" height="1200" loading="lazy" decoding="async"></a></li>
-        <li class="g3"><a class="reveal-mask" href="../media/zteam-6.webp"><img src="../media/vignettes/zteam-6.webp" alt="No-Gi : progresser ensemble" width="800" height="1200" loading="lazy" decoding="async"></a></li>
-        <li class="g4"><a class="reveal-mask" href="../media/zteam-4.webp"><img src="../media/vignettes/zteam-4.webp" alt="Un combat à l’Open CFJJB" width="800" height="1200" loading="lazy" decoding="async"></a></li>
-        <li class="g5"><a class="reveal-mask" href="../media/zteam-1.webp"><img src="../media/vignettes/zteam-1.webp" alt="L’esprit du dojo" width="800" height="1200" loading="lazy" decoding="async"></a></li>
+        <li class="g1"><a class="reveal-mask" href="../assets/img/opt/zteam-2-v2-960.webp">
+          <picture>
+            <source type="image/avif" srcset="../assets/img/opt/zteam-2-v2-480.avif 480w, ../assets/img/opt/zteam-2-v2-720.avif 720w, ../assets/img/opt/zteam-2-v2-960.avif 960w" sizes="(min-width: 900px) 30vw, 50vw">
+            <img src="../assets/img/opt/zteam-2-v2-480.webp" srcset="../assets/img/opt/zteam-2-v2-480.webp 480w, ../assets/img/opt/zteam-2-v2-720.webp 720w, ../assets/img/opt/zteam-2-v2-960.webp 960w" sizes="(min-width: 900px) 30vw, 50vw" alt="Deux pratiquants en kimono travaillent au sol." width="960" height="640" loading="lazy" decoding="async">
+          </picture>
+        </a></li>
+        <li class="g2"><a class="reveal-mask" href="../assets/img/opt/zteam-5-v2-960.webp">
+          <picture>
+            <source type="image/avif" srcset="../assets/img/opt/zteam-5-v2-480.avif 480w, ../assets/img/opt/zteam-5-v2-720.avif 720w, ../assets/img/opt/zteam-5-v2-960.avif 960w" sizes="(min-width: 900px) 30vw, 50vw">
+            <img src="../assets/img/opt/zteam-5-v2-480.webp" srcset="../assets/img/opt/zteam-5-v2-480.webp 480w, ../assets/img/opt/zteam-5-v2-720.webp 720w, ../assets/img/opt/zteam-5-v2-960.webp 960w" sizes="(min-width: 900px) 30vw, 50vw" alt="Un professeur du club en kimono noir montre un geste." width="960" height="1200" loading="lazy" decoding="async">
+          </picture>
+        </a></li>
+        <li class="g3"><a class="reveal-mask" href="../assets/img/opt/zteam-6-v2-960.webp">
+          <picture>
+            <source type="image/avif" srcset="../assets/img/opt/zteam-6-v2-480.avif 480w, ../assets/img/opt/zteam-6-v2-720.avif 720w, ../assets/img/opt/zteam-6-v2-960.avif 960w" sizes="(min-width: 900px) 30vw, 50vw">
+            <img src="../assets/img/opt/zteam-6-v2-480.webp" srcset="../assets/img/opt/zteam-6-v2-480.webp 480w, ../assets/img/opt/zteam-6-v2-720.webp 720w, ../assets/img/opt/zteam-6-v2-960.webp 960w" sizes="(min-width: 900px) 30vw, 50vw" alt="Deux pratiquants luttent au sol sans kimono." width="960" height="640" loading="lazy" decoding="async">
+          </picture>
+        </a></li>
+        <li class="g4"><a class="reveal-mask" href="../assets/img/opt/zteam-4-v2-960.webp">
+          <picture>
+            <source type="image/avif" srcset="../assets/img/opt/zteam-4-v2-480.avif 480w, ../assets/img/opt/zteam-4-v2-720.avif 720w, ../assets/img/opt/zteam-4-v2-960.avif 960w" sizes="(min-width: 900px) 30vw, 50vw">
+            <img src="../assets/img/opt/zteam-4-v2-480.webp" srcset="../assets/img/opt/zteam-4-v2-480.webp 480w, ../assets/img/opt/zteam-4-v2-720.webp 720w, ../assets/img/opt/zteam-4-v2-960.webp 960w" sizes="(min-width: 900px) 30vw, 50vw" alt="Deux pratiquants de grappling roulent sur le tatami." width="960" height="640" loading="lazy" decoding="async">
+          </picture>
+        </a></li>
+        <li class="g5"><a class="reveal-mask" href="../assets/img/opt/zteam-1-v2-960.webp">
+          <picture>
+            <source type="image/avif" srcset="../assets/img/opt/zteam-1-v2-480.avif 480w, ../assets/img/opt/zteam-1-v2-720.avif 720w, ../assets/img/opt/zteam-1-v2-960.avif 960w" sizes="(min-width: 900px) 30vw, 50vw">
+            <img src="../assets/img/opt/zteam-1-v2-480.webp" srcset="../assets/img/opt/zteam-1-v2-480.webp 480w, ../assets/img/opt/zteam-1-v2-720.webp 720w, ../assets/img/opt/zteam-1-v2-960.webp 960w" sizes="(min-width: 900px) 30vw, 50vw" alt="Un pratiquant en kimono noir, accroupi au bord du tatami." width="960" height="1200" loading="lazy" decoding="async">
+          </picture>
+        </a></li>
       </ul>
       <p class="gal-insta"><a class="textlink ext" href="https://www.instagram.com/zteambjj/" target="_blank" rel="noreferrer">Suivre la ZTEAM sur Instagram</a> · <a class="textlink" href="../tarifs/#premiere">Venir au dojo →</a></p>
     </div>
