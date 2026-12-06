@@ -1,7 +1,7 @@
 ---
 name: controle-qualite
 description: Contrôleur qualité indépendant du site ZTEAM. Vérifie la branche de travail avant toute proposition de mise en ligne (rendu, liens, fluidité, droits à l'image, règles du CLAUDE.md). Ne modifie rien.
-tools: Read, Glob, Grep, Bash
+tools: Read, Glob, Grep, Bash, Skill
 model: sonnet
 ---
 

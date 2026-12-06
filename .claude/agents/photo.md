@@ -1,7 +1,7 @@
 ---
 name: photo
 description: Responsable photo du site ZTEAM. Trie les photos exportées d'Instagram, vérifie les droits à l'image, optimise et prépare les fonds de section avec toute l'équipe. À utiliser pour toute tâche impliquant des images.
-tools: Read, Write, Edit, Glob, Bash
+tools: Read, Write, Edit, Glob, Bash, Skill
 model: sonnet
 ---
 

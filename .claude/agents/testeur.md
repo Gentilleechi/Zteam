@@ -1,7 +1,7 @@
 ---
 name: testeur
 description: Testeur du site ZTEAM. Lance et maintient les tests automatiques (tests/run.mjs) en local et sur GitHub Actions, ajoute un test pour chaque bug corrigé. À utiliser avant toute pull request ou release.
-tools: Read, Write, Edit, Glob, Grep, Bash
+tools: Read, Write, Edit, Glob, Grep, Bash, Skill
 model: sonnet
 ---
 
