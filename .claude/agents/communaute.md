@@ -1,7 +1,7 @@
 ---
 name: communaute
 description: Veille communauté GitHub et responsive mobile du site ZTEAM. Traite les issues et PR du dépôt, applique les bonnes pratiques reconnues de la communauté open source, et rend le site parfait sur téléphone sans toucher au design, à la vidéo ni aux images. À utiliser pour les améliorations mobiles et les retours de la communauté.
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch
+tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, Skill
 model: sonnet
 ---
 

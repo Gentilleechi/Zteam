@@ -26,6 +26,24 @@ Ils délèguent aux sous-agents de `.claude/agents/` :
 | `cicd` | Workflows GitHub Actions : intégration continue, livraison, surveillance, CodeQL, Dependabot ; corrige les échecs |
 | `deploiement` | Suivi du déploiement GitHub Pages après approbation d'Hadi, vérification en ligne, retour arrière |
 
+## Skills : à utiliser d'office, sans attendre qu'on le demande
+
+Avant une tâche, choisis le ou les skills qui correspondent et invoque-les (outil `Skill`). Sous-agents compris.
+
+| Tâche | Skill(s) |
+|---|---|
+| Créer, refaire, critiquer ou auditer une section / le design | `impeccable` (sous-commandes : critique, audit, polish, layout, typeset, harden…) ; `frontend-design` pour une nouvelle direction visuelle |
+| Ajouter ou régler une animation, un effet au défilement | `improve-animations`, `animate`, `choreograph`, `animation-performance` |
+| Le site « semble lent » ou trop animé | `remove-animations`, `animation-performance`, `fix-layout-shift` |
+| Relire une animation avant PR | `review-animations` |
+| Rendu et gestes sur téléphone | `mobile-native`, `gestures` |
+| Chercher des défauts d'interface | `break-ui`, puis `impeccable audit` |
+| Revue d'accessibilité / bonnes pratiques UI | `web-design-guidelines` |
+| Vérifier dans un vrai navigateur | Playwright MCP (`mcp__playwright__*`) en plus de `node tests/run.mjs` |
+
+Le hook Impeccable signale les défauts de design après chaque modification : corrige-les ou justifie dans le rapport.
+Le contexte produit (public, but n°1 = séance d'essai) est dans `PRODUCT.md`. Non pertinents ici : `write-swift`, `animate-expo`, `apple-design` (natif).
+
 ## Règles absolues
 
 1. **Livraison continue encadrée** (choix d'Hadi, 3 déc. 2026 : chaîne autonome).

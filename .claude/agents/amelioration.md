@@ -1,7 +1,7 @@
 ---
 name: amelioration
 description: Ingénieur qualité web du site ZTEAM. Audite et corrige performance, accessibilité, SEO, liens, contenu périmé et fluidité. À utiliser pour l'audit technique et les corrections hors design.
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch
+tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, Skill
 model: sonnet
 ---
 

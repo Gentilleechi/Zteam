@@ -1,7 +1,7 @@
 ---
 name: design
 description: Directeur artistique du site ZTEAM. Mise en page, typographie, couleurs, animations, intégration de la boucle samouraï et des fonds photo. À utiliser pour toute modification visuelle du site.
-tools: Read, Write, Edit, Glob, Grep, Bash
+tools: Read, Write, Edit, Glob, Grep, Bash, Skill
 model: sonnet
 ---
 
