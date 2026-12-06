@@ -15,6 +15,11 @@
  *     data-cut-time  = seconde où la lame termine la coupe (la déchirure part de là)
  *     data-loop-start = seconde où commence la partie jiujitsu, rejouée en boucle
  *
+ *  C) Samouraï seul, devant une image fixe (le vieux tatami) :
+ *     <div class="samurai-stage" data-samurai-src="video/samurai.mp4" data-cut-time="3.0"></div>
+ *     le fond de la page reste visible derrière ; après la coupe, seul ce fond demeure.
+ *     L'événement « samurai:coupe » est émis sur document au moment du coup de sabre (tous les modes).
+ *
  *  Options : data-cut="tr-bl" (haut-droite vers bas-gauche, défaut) ou "tl-br",
  *            data-*-src-mobile et data-poster-mobile pour des versions légères (largeur <= 768 px).
  */
@@ -30,13 +35,16 @@
   var pick = function (key) { return (isMobile && d[key + 'Mobile']) || d[key] || ''; };
 
   var twoClips = !!(d.samuraiSrc && d.jiujitsuSrc);
+  var samuraiOnly = !!(d.samuraiSrc && !d.jiujitsuSrc);
   var cutDir = d.cut === 'tl-br' ? 'tl-br' : 'tr-bl';
 
   // Image d'attente (toujours présente, sert aussi de repli)
   var poster = pick('poster');
   if (poster) stage.style.backgroundImage = 'url("' + poster + '")';
 
-  if (reduceMotion) { stage.classList.add('is-static'); return; }
+  function signal() { stage.classList.add('is-cut'); document.dispatchEvent(new CustomEvent('samurai:coupe')); }
+
+  if (reduceMotion) { stage.classList.add('is-static'); signal(); return; }
 
   function makeVideo(src, cls, loop) {
     var v = document.createElement('video');
@@ -55,6 +63,9 @@
   if (twoClips) {
     base = makeVideo(pick('jiujitsuSrc'), 'is-jiujitsu', true);
     sam = makeVideo(pick('samuraiSrc'), 'is-samurai', false);
+  } else if (samuraiOnly) {
+    base = null;
+    sam = makeVideo(pick('samuraiSrc'), 'is-samurai', false);
   } else if (d.videoSrc) {
     base = makeVideo(pick('videoSrc'), 'is-single', false);
   } else { return; }
@@ -65,7 +76,7 @@
 
   function safePlay(v) {
     var p = v.play();
-    if (p && p.catch) p.catch(function () { stage.classList.add('is-static'); });
+    if (p && p.catch) p.catch(function () { stage.classList.add('is-static'); if (!torn) { torn = true; signal(); } });
   }
 
   // ---------- Déchirure papier ----------
@@ -158,14 +169,15 @@
   function fireTear(from) {
     if (torn) return;
     torn = true;
-    tear(from, function () { if (sam) sam.pause(); });
+    signal();
+    tear(from, function () { if (sam) { sam.pause(); if (samuraiOnly) sam.remove(); } });
   }
 
   function run() {
     if (started || torn || document.hidden) return;
     started = true;
-    if (twoClips) {
-      if (base.paused) safePlay(base);
+    if (twoClips || samuraiOnly) {
+      if (base && base.paused) safePlay(base);
       sam.currentTime = 0;
       sam.classList.add('is-visible');
       safePlay(sam);
@@ -175,7 +187,7 @@
     }
   }
 
-  if (twoClips) {
+  if (twoClips || samuraiOnly) {
     sam.addEventListener('timeupdate', function () {
       if (cutTime > 0 && sam.currentTime >= cutTime) fireTear(sam);
     });
@@ -188,15 +200,16 @@
   }
 
   // Lancement unique
-  var first = twoClips ? sam : base;
+  var first = (twoClips || samuraiOnly) ? sam : base;
+  first.addEventListener('error', function () { stage.classList.add('is-static'); if (!torn) { torn = true; signal(); } });
   if (first.readyState >= 2) run(); else first.addEventListener('loadeddata', run, { once: true });
 
   // Économie de batterie : pause quand l'onglet est caché ou quand le fond est recouvert
   var active = true;
-  function pauseAll() { base.pause(); if (sam) sam.pause(); }
+  function pauseAll() { if (base) base.pause(); if (sam) sam.pause(); }
   function resumeAll() {
     if (document.hidden || !active) return;
-    safePlay(base);
+    if (base) safePlay(base);
     if (started && !torn && sam && sam.classList.contains('is-visible')) safePlay(sam);
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) pauseAll(); else resumeAll(); });
@@ -204,8 +217,9 @@
   // Appelé quand le visiteur quitte l'accueil : le samouraï doit avoir disparu (déchirure une seule fois, jamais rejouée)
   function finish() {
     if (torn) return;
-    if (twoClips && sam.readyState >= 2 && started) { fireTear(sam); return; }
+    if ((twoClips || samuraiOnly) && sam.readyState >= 2 && started) { fireTear(sam); return; }
     torn = true;
+    signal();
     if (sam) { sam.classList.remove('is-visible'); sam.pause(); }
     if (twoClips && !document.hidden && active) safePlay(base);
   }

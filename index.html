@@ -9,23 +9,26 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="ZTEAM Boulogne · Jiu-jitsu brésilien depuis 2002">
 <meta property="og:description" content="Jiu-jitsu brésilien et grappling à Boulogne-Billancourt, sept jours sur sept. Gi, No-Gi, enfants, ados, féminines.">
-<meta property="og:image" content="video/poster.webp">
+<meta property="og:image" content="video/dojo-1280.webp">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SportsClub","@id":"https://zteambjj.com/#club","name":"ZTEAM","url":"https://zteambjj.com/","foundingDate":"2002","description":"Club de jiu-jitsu brésilien et de grappling affilié à la GF Team.","email":"zteam.boulogne@gmail.com","sameAs":["https://www.instagram.com/zteambjj/","https://linktr.ee/zteamhq"],"location":[{"@type":"SportsActivityLocation","name":"ZTEAM Boulogne-Billancourt","description":"Cours sept jours sur sept. Horaires par cours dans le planning de la saison.","address":{"@type":"PostalAddress","streetAddress":"1674 rue du Vieux Pont de Sèvres, Espace Forum","postalCode":"92100","addressLocality":"Boulogne-Billancourt","addressCountry":"FR"},"hasMap":"https://maps.app.goo.gl/yin25PdWNdTi6LxL8","subjectOf":{"@type":"WebPage","name":"Planning des cours à Boulogne-Billancourt","url":"https://zteambjj.com/#planning"}},{"@type":"SportsActivityLocation","name":"Institut du Judo (Paris 14ᵉ)","description":"Porte de Châtillon. Accès avec l’adhésion ZTEAM du lundi au jeudi.","address":{"@type":"PostalAddress","streetAddress":"Porte de Châtillon","postalCode":"75014","addressLocality":"Paris","addressCountry":"FR"}}]}
 </script>
-<link rel="preload" as="image" href="video/poster.webp" media="(min-width: 769px)">
-<link rel="preload" as="image" href="video/poster-mobile.webp" media="(max-width: 768px)">
+<link rel="preload" as="image" type="image/avif" href="video/dojo-1920.avif" media="(min-width: 1281px)">
+<link rel="preload" as="image" type="image/avif" href="video/dojo-1280.avif" media="(min-width: 769px) and (max-width: 1280px)">
+<link rel="preload" as="image" type="image/avif" href="video/dojo-mobile.avif" media="(max-width: 768px)">
 <link rel="icon" type="image/png" href="media/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="css/samurai-scroll.css">
 <link rel="stylesheet" href="assets/css/accueil.css">
 <script src="assets/js/menu.js" defer></script>
 <script src="assets/js/animations.js" defer></script>
-<script src="assets/js/video-fond.js" defer></script>
+<script src="js/samurai-scroll.js" defer></script>
+<script src="assets/js/ouverture.js" defer></script>
 <script src="assets/js/planning.js" defer></script>
 </head>
 <body class="accueil">
@@ -34,7 +37,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="./" aria-label="ZTEAM Boulogne, accueil">
-      <img src="media/logo.png" alt="" width="40" height="38">
+      <img src="media/logo-blanc.png" alt="" width="52" height="49">
       <span><b>ZTEAM</b><small>JIU-JITSU BRÉSILIEN · DEPUIS 2002</small></span>
     </a>
     <nav class="nav" aria-label="Navigation principale">
@@ -63,21 +66,42 @@
 </div>
 <!-- /GABARIT:ENTETE -->
 
+<div class="dojo-fond" aria-hidden="true">
+  <picture class="dojo-plaque">
+    <source type="image/avif" media="(max-width: 768px)" srcset="video/dojo-mobile.avif">
+    <source type="image/webp" media="(max-width: 768px)" srcset="video/dojo-mobile.webp">
+    <source type="image/avif" srcset="video/dojo-1280.avif 1280w, video/dojo-1920.avif 1920w" sizes="100vw">
+    <img src="video/dojo-1920.webp" srcset="video/dojo-1280.webp 1280w, video/dojo-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="dojo-lumiere"></div>
+  <div class="dojo-voile"></div>
+  <!-- Le samouraï apparaît devant le vieux tatami, porte son coup de sabre (déchirure), puis disparaît : js/samurai-scroll.js -->
+  <div class="samurai-stage" data-samurai-src="video/samurai.mp4" data-samurai-src-mobile="video/samurai-mobile.mp4" data-cut-time="3.0"></div>
+</div>
+
 <main id="contenu">
   <section class="hero" id="accueil" aria-labelledby="heroTitre">
-    <video class="hero-video" data-src="video/jiujitsu.mp4" data-src-mobile="video/jiujitsu-mobile.mp4" poster="video/poster.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
-    <div class="hero-veil" aria-hidden="true"></div>
-    <button class="hero-pause" type="button" aria-label="Pause de la vidéo de fond" hidden>Pause</button>
     <div class="wrap hero-in">
-      <p class="kicker hero-k">ZTEAM · Boulogne-Billancourt · depuis 2002</p>
-      <h1 id="heroTitre">La technique<br>avant la <em>force.</em></h1>
-      <p class="hero-sub">Jiu-jitsu brésilien et grappling, sept jours sur sept. Que vous montiez sur un tatami pour la première fois ou que vous prépariez un championnat, vous avez votre place ici.</p>
-      <div class="hero-cta">
-        <a class="btn" href="tarifs/">S’inscrire</a>
-        <a class="btn ghost" href="#planning">Voir le planning</a>
-      </div>
+      <h1 class="zt" id="heroTitre" aria-label="Z-TEAM">
+        <svg viewBox="0 0 1000 290" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="arcTop" d="M 40 300 Q 500 100 960 300"/>
+            <linearGradient id="lac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8414f"/><stop offset="1" stop-color="#a3172a"/></linearGradient>
+          </defs>
+          <text font-family="Anton, Impact, 'Arial Narrow', sans-serif" font-weight="400" font-size="285" letter-spacing="4" text-anchor="middle" fill="url(#lac)" stroke="#0b0b0d" stroke-width="10" stroke-linejoin="round" paint-order="stroke"><textPath href="#arcTop" startOffset="50%">Z-TEAM</textPath></text>
+        </svg>
+      </h1>
       <p class="hero-motto">The Legacy of Warriors</p>
+      <div class="hero-bas">
+        <p class="kicker hero-k">Jiu-jitsu brésilien · Boulogne-Billancourt · depuis 2002</p>
+        <p class="hero-sub">Jiu-jitsu brésilien et grappling, sept jours sur sept. Que vous montiez sur un tatami pour la première fois ou que vous prépariez un championnat, vous avez votre place ici.</p>
+        <div class="hero-cta">
+          <a class="btn" href="tarifs/">S’inscrire</a>
+          <a class="btn ghost" href="#planning">Voir le planning</a>
+        </div>
+      </div>
     </div>
+    <button class="hero-pause" type="button" aria-pressed="false" aria-label="Mettre en pause le mouvement du fond">Pause</button>
   </section>
 
   <section class="section jjb" id="jjb" aria-labelledby="jjbTitre">
@@ -144,7 +168,7 @@
         <h2 id="profTitre">Ceux qui vous <em>transmettent.</em></h2>
       </div>
       <ul class="profs-grid">
-        <li class="reveal"><a href="professeurs/#mehdi"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/mehdi-480.avif 480w, assets/img/opt/mehdi-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/mehdi-480.webp 480w, assets/img/opt/mehdi-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/mehdi.webp" alt="Mehdi, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Mehdi</b><small>Ceinture noire 2ᵉ degré · professeur principal</small></a></li>
+        <li class="reveal"><a href="professeurs/#mehdi"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/mehdi-480.avif 480w, assets/img/opt/mehdi-720.avif 720w" sizes="(min-width:1200px) 28vw, 100vw"><img srcset="assets/img/opt/mehdi-480.webp 480w, assets/img/opt/mehdi-720.webp 720w" sizes="(min-width:1200px) 28vw, 100vw" src="media/equipe/mehdi.webp" alt="Mehdi, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Mehdi</b><small>Ceinture noire 2ᵉ degré · professeur principal</small></a></li>
         <li class="reveal" data-delay="60"><a href="professeurs/#ilyes"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/ilyes-480.avif 480w, assets/img/opt/ilyes-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/ilyes-480.webp 480w, assets/img/opt/ilyes-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/ilyes.webp" alt="Ilyes, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Ilyes</b><small>Ceinture noire 2ᵉ degré</small></a></li>
         <li class="reveal" data-delay="120"><a href="professeurs/#momen"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/momen-480.avif 480w, assets/img/opt/momen-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/momen-480.webp 480w, assets/img/opt/momen-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/momen.webp" alt="Momen, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Momen</b><small>Ceinture noire 2ᵉ degré</small></a></li>
         <li class="reveal" data-delay="180"><a href="professeurs/#hadi"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/hadi-480.avif 480w, assets/img/opt/hadi-720.avif 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw"><img srcset="assets/img/opt/hadi-480.webp 480w, assets/img/opt/hadi-720.webp 720w" sizes="(min-width:1200px) 16vw, (min-width:600px) 33vw, 50vw" src="media/equipe/hadi.webp" alt="Hadi, professeur de la ZTEAM" width="720" height="900" loading="lazy" decoding="async"></picture></figure><b>Hadi</b><small>Ceinture noire 2ᵉ degré</small></a></li>
@@ -190,7 +214,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="./"><img src="media/logo.png" alt="" width="40" height="38"><span><b>ZTEAM</b><small>THE LEGACY OF WARRIORS</small></span></a>
+        <a class="brand" href="./"><img src="media/logo-blanc.png" alt="" width="52" height="49"><span><b>ZTEAM</b><small>THE LEGACY OF WARRIORS</small></span></a>
         <p style="margin-top:16px">Jiu-jitsu brésilien et grappling depuis 2002. Club affilié à la GF Team.</p>
       </div>
       <div>
