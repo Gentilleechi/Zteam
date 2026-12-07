@@ -83,7 +83,7 @@ Explique simplement :
 - Il est ensuite passé au **jiu-jitsu brésilien** avec **Hakim**
   ([@hakim.aito](https://www.instagram.com/hakim.aito/), « Aito Hakim » sur Instagram ; instructeur
   BJJ et MMA, coach certifié) `[À CONFIRMER : orthographe exacte du nom de famille]`.
-- Puis **Zakaria Arabe** `[À VÉRIFIER : orthographe]` a été professeur du club pendant de longues années.
+- Puis **Zakaria Arab** `[À VÉRIFIER : orthographe]` a été professeur du club pendant de longues années.
 - Le club a formé **une cinquantaine de ceintures noires**, qui avaient commencé chez nous en ceinture
   de couleur, et dont plusieurs ont ensuite ouvert leurs propres clubs.
 - Hadi présente le club comme l'un de ceux qui ont délivré le plus de ceintures noires en France,
@@ -110,7 +110,7 @@ Garde l'orthographe des prénoms **telle qu'elle figure déjà sur le site**. En
 | **Mehdi Allaoui** | [@mehdi_lna](https://www.instagram.com/mehdi_lna/) | 2010, chez Mbongo | Ceinture noire depuis **juin 2018**, coach à la Z Team | Noire `[degré à compléter]` |
 | **Basile Nonote** | [@basilebjj](https://www.instagram.com/basilebjj/) | `[À COMPLÉTER]` | Compétiteur et instructeur GF Team / Z Team, **membre de l'équipe de France**. A fondé un club dans les Yvelines (78), puis a rejoint la Z Team comme adhérent, puis comme professeur | `[À COMPLÉTER]` |
 
-Hadi, Momen, Ilyes et Mehdi ont reçu leur **ceinture noire en 2018** des mains de **Zakaria Arabe**,
+Hadi, Momen, Ilyes et Mehdi ont reçu leur **ceinture noire en 2018** des mains de **Zakaria Arab**,
 ceinture validée par **Julio Cesar Pereira**, maître de la GF Team.
 Les palmarès ci-dessus viennent des bios Instagram (relevées le 6 décembre 2026). Les années de ces
 titres ne sont pas indiquées : mets `[année à compléter]` si tu les cites avec une date.
