@@ -80,7 +80,7 @@ servir "$W/bon"
 verifier v0.0.1 "$(empr "$W/bon")" && ok "version saine vérifiée en ligne (simulation)" || { bad "version saine refusée"; cat "$W/verif.txt"; }
 
 SORTIE="$W/casse" bash scripts/construire.sh v0.0.2 HEAD >/dev/null 2>&1
-rm -f "$W/casse/video/samurai.mp4"   # vidéo de l'ouverture (data-samurai-src)
+rm -f "$W/casse/video/galion-1344.mp4"   # vidéo officielle de l’ouverture (data-src)
 servir "$W/casse"
 verifier v0.0.2 "$(empr "$W/casse")" && bad "vidéo manquante non détectée" || ok "version cassée détectée (vidéo manquante : $(grep -c ÉCHEC "$W/verif.txt") échec)"
 
