@@ -336,3 +336,17 @@ html:not(.intro) .zt,html:not(.intro) .hero-motto,html:not(.intro) #zt-lame,html
 }
 /* Survol du rail : plus de transition de filtre */
 .saison-rail img{transition:transform .7s var(--ease-out)}
+
+/* ---- Sprint 03, contrôle qualité ---- */
+/* Jamais d'écran noir : pendant la déchirure (sombre), la vidéo s'efface à moitié sur le tatami */
+.ouverture-video video{transition:opacity .25s linear}
+.video-joue.video-sombre .ouverture-video video{opacity:.42}
+/* Accroches rouges des bandes : voile local derrière le texte (contraste ≥ 3:1 pour les grands titres) */
+.bande-txt{position:relative}
+.bande-txt::before{content:"";position:absolute;inset:-8% -6%;z-index:-1;background:radial-gradient(closest-side,rgba(8,8,10,.9),rgba(8,8,10,.75) 60%,rgba(8,8,10,0));pointer-events:none}
+.bande-txt h2 em{color:var(--accent-text)}
+/* Accroche sur la vidéo, téléphone : dégradé plus dense */
+@media (max-width:540px){.hero::after{height:72%;background:linear-gradient(to top,rgba(8,8,10,.95) 0%,rgba(8,8,10,.82) 50%,rgba(8,8,10,0) 100%)}}
+/* Galeries courtes (1 ou 2 photos) : en grille sur téléphone aussi, jamais de défilement caché */
+@media (max-width:45.99rem){.galerie-courte{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none}.galerie-courte:not(:has(>li:nth-child(2))){grid-template-columns:minmax(0,320px)}}
+.champ-ed-txt p:not([class]){color:var(--paper)}

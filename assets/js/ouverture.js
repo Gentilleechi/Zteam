@@ -19,7 +19,13 @@
   var FIN = 7.0; // secondes : le galion est encore net, le fondu au noir de la vidéo n'a pas commencé
   var delai = null;
 
-  var surTemps = function () { if (video && video.currentTime >= FIN) ouvrir(); };
+  // La déchirure de la vidéo passe presque au noir (≈ 4,1–4,5 s) : on laisse alors transparaître le tatami
+  var surTemps = function () {
+    if (!video) return;
+    var t = video.currentTime;
+    html.classList.toggle('video-sombre', t >= 3.95 && t < 4.7);
+    if (t >= FIN) ouvrir();
+  };
   var surJoue = function () { if (video && !html.classList.contains('ouvert')) html.classList.add('video-joue'); };
 
   // Décharge la vidéo (immédiatement en repli, après le fondu sinon) et retire tous ses écouteurs
