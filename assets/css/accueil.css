@@ -235,3 +235,65 @@ body.accueil{background:transparent}
   .ouvert #zt-team{animation-delay:.65s}
   .ouvert .hero-motto{animation-delay:.95s}
 }
+
+/* ---- Sprint 03 : compositions photo (direction artistique : cinéma, streetwear, dojo japonais) ---- */
+/* Champions : mise en page éditoriale asymétrique, grande photo + chiffre géant + photo secondaire décalée */
+.champ-ed{display:grid;gap:clamp(16px,2.4vw,32px);margin-top:clamp(40px,6vw,88px);align-items:center}
+.champ-ed figure{margin:0;overflow:hidden;background:var(--ink-2)}
+.champ-ed img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.06)}
+.champ-ed-grand{aspect-ratio:4/5}
+.champ-ed-petit{aspect-ratio:4/5;width:min(62%,320px);justify-self:end;margin-top:-18%;position:relative;z-index:1;box-shadow:0 30px 60px rgba(0,0,0,.6);outline:1px solid rgba(255,255,255,.08)}
+.champ-ed-txt{position:relative;z-index:2;max-width:46ch}
+.champ-ed-chiffre{font:400 clamp(5.5rem,4rem + 9vw,12rem)/.8 var(--f-display);color:var(--accent);font-style:italic;letter-spacing:-.02em;margin:0 0 .1em;text-shadow:0 12px 40px rgba(0,0,0,.6)}
+.champ-ed-txt h3{font:400 var(--t-2xl)/.95 var(--f-display);text-transform:uppercase;margin:0 0 12px}
+.champ-ed-titre{font-size:var(--t-lg);font-weight:600;color:var(--paper);margin:0 0 10px}
+.champ-ed-txt p:not([class]){color:var(--paper-dim)}
+@media (min-width:900px){
+  .champ-ed{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:auto auto}
+  .champ-ed-grand{grid-row:1/3;aspect-ratio:4/5;max-height:86vh}
+  .champ-ed-txt{grid-column:2;align-self:end;padding:28px 0}
+  .champ-ed-chiffre{margin-left:-22%}
+  .champ-ed-inverse .champ-ed-chiffre{margin-left:0;margin-right:-22%}
+  .champ-ed-petit{grid-column:2;grid-row:2;margin-top:0;justify-self:start;width:min(70%,300px)}
+  .champ-ed-inverse{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+  .champ-ed-inverse .champ-ed-grand{grid-column:2}
+  .champ-ed-inverse .champ-ed-txt{grid-column:1;grid-row:1;text-align:right;justify-self:end}
+  .champ-ed-inverse .champ-ed-petit{grid-column:1;justify-self:end}
+}
+.champ-ed-txt::before{content:"";position:absolute;inset:-28px -36px;z-index:-1;background:radial-gradient(closest-side,rgba(8,8,10,.82),rgba(8,8,10,0));pointer-events:none}
+
+/* La saison : rail horizontal (défilement natif, accroche douce, clavier) */
+.saison{margin-top:clamp(56px,8vw,120px)}
+.saison-tete{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.saison-tete h3{font:400 var(--t-xl)/1 var(--f-display);text-transform:uppercase;margin:0}
+.saison-tete h3 em{font-style:normal;color:var(--silver)}
+.saison-tete p{color:var(--paper-dim);margin:0;font-size:var(--t-sm)}
+.saison-rail{list-style:none;margin:20px 0 0;padding:0 max(clamp(16px,3vw,48px),calc((100vw - var(--maxw,1240px))/2)) 18px;display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,340px);gap:clamp(12px,1.6vw,20px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:max(clamp(16px,3vw,48px),calc((100vw - var(--maxw,1240px))/2));scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.saison-rail:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.saison-rail li{scroll-snap-align:start}
+.saison-rail:nth-child(n) li:nth-child(even) figure{margin-top:clamp(18px,3vw,44px)}
+.saison-rail a{display:block;color:inherit;text-decoration:none}
+.saison-rail figure{margin:0;position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--ink-2)}
+.saison-rail img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .5s var(--ease-out),transform .7s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.saison-rail a:hover img{filter:grayscale(0);transform:scale(1.03)}}
+.saison-rail figcaption{position:absolute;inset:auto 0 0;padding:64px 14px 14px;display:grid;gap:4px;background:linear-gradient(to top,rgba(8,8,10,.96) 0%,rgba(8,8,10,.85) 45%,rgba(8,8,10,0) 100%)}
+.saison-rail b{font:400 var(--t-lg)/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.saison-rail small{font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--paper)}
+
+/* Bandes plein écran : photo immersive, texte posé dessus */
+.bande{position:relative;isolation:isolate;min-height:min(92svh,860px);display:grid;align-items:end;overflow:clip}
+.bande-photo{position:absolute;inset:0;margin:0;z-index:-1}
+.bande-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.5) contrast(1.08) brightness(.8)}
+.bande::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(8,8,10,.95) 0%,rgba(8,8,10,.55) 38%,rgba(8,8,10,.1) 70%,rgba(8,8,10,.55) 100%)}
+.bande-txt{padding-block:clamp(48px,8vw,120px);display:grid;gap:14px;justify-items:start;max-width:none}
+.bande-txt h2{font:400 clamp(3rem,2rem + 6vw,7.5rem)/.88 var(--f-display);text-transform:uppercase;font-style:italic;letter-spacing:-.01em;margin:0;max-width:12ch;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.bande-txt h2 em{color:var(--accent);font-style:inherit}
+.bande-txt p{max-width:44ch;font-size:var(--t-lg);color:var(--paper);text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.bande-gauche .bande-txt{justify-items:start}
+/* Profondeur : la photo glisse plus lentement que la page (navigateurs compatibles, transform seul) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .bande-photo img{animation:bande-profondeur linear both;animation-timeline:view();animation-range:cover 0% cover 100%;transform-origin:50% 50%}
+    @keyframes bande-profondeur{from{transform:scale(1.14) translateY(-5%)}to{transform:scale(1.14) translateY(5%)}}
+  }
+}

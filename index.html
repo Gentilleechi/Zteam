@@ -86,7 +86,7 @@
 <main id="contenu">
   <section class="hero" id="accueil" aria-labelledby="heroTitre">
     <div class="wrap hero-in">
-      <h1 class="zt" id="heroTitre" aria-label="Z-TEAM">
+      <h1 class="zt" id="heroTitre"><span class="sr-only">Z-TEAM</span>
         <svg viewBox="0 6 1000 420" aria-hidden="true" focusable="false"><defs><linearGradient id="zt-laque" x1="0" y1="10" x2="0" y2="410" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e8414f"/><stop offset="1" stop-color="#a3172a"/></linearGradient><linearGradient id="zt-fil" x1="560" y1="0" x2="20" y2="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ef4b59"/><stop offset=".7" stop-color="#c42335"/><stop offset="1" stop-color="#a3172a"/></linearGradient></defs><g id="zt-z"><use href="#zt-z-d" x="7" y="8" fill="#0b0b0d"/><g fill="url(#zt-laque)" stroke="#0b0b0d" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="3" paint-order="stroke"><path id="zt-z-d" d="M236 40l310 -22l-142 96l-390 26zM84 312l362 -19l-146 99l-234 8z"/></g></g><g id="zt-lame"><use href="#zt-lame-d" x="7" y="8" fill="#0b0b0d"/><g fill="url(#zt-fil)" stroke="#0b0b0d" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="3" paint-order="stroke"><path id="zt-lame-d" d="M546 18l-24 18l-28 20.7l-27.4 21l-27.6 21l-27.4 21l-27.3 21.5l-27 21.6l-27 21.7l-26.7 22l-26.5 22.3l-26.4 22.4l-26 22.7l-26 23l-26 23l-25.6 23l-28.4 20l-32.4 15.5l-32 15.7l-32 16l0 0l2 -50.7l18.3 -32l22 -27.5l24.6 -24.5l25 -24l25 -24l25 -24l25.6 -23.4l25.6 -23.3l25.7 -23l26 -23l26 -23l26.4 -22.3l26.5 -22l26.7 -22.3l3.7 -3z"/></g><path d="M413.7 18l-35 29.3l-39.3 33l-39 33.4l-38.5 33.6l-38.5 34l-38 34l-38 34.4l-38 34.6l-37.6 35l0 0l36.4 -36.4l36.7 -36l37 -35.3l38 -35l38 -34l39 -33l39.4 -33l40 -32l34 -26.6z" fill="#ffd9dd" opacity=".75"/></g><g id="zt-team"><use href="#zt-team-d" x="7" y="8" fill="#0b0b0d"/><g fill="url(#zt-laque)" stroke="#0b0b0d" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="3" paint-order="stroke"><path id="zt-team-d" d="M519 298l66 -4.6l-35.7 30.4l-69.4 4.6zM591.5 232l89.3 0l-44.3 38l8 0l-29.7 102.7l-54.5 18l46 -120.7l-59 0zM692 232l80 0l-44.3 38l-8.6 0l-6.6 23l26 0l-37 32l2 0l-7 23l52 0l-44.5 38l-69 4.6zM726 390.6l98 -158.6l44 0l-26 154l-40 0l30 -99l-63 99zM725 360.5l120 -36l-27.5 23.5l-78 22zM840.3 390.6l57 -158.6l41.7 0l-4.7 80l41 -80l42 0l-44 154l-38 0l26.3 -92.4l-29 77l-30.3 0l15 -77l-28 92.4z"/></g></g></svg>
       </h1>
       <p class="hero-motto">The Legacy of Warriors</p>
@@ -117,6 +117,16 @@
       </ol>
     </div>
   </section>
+
+  <div class="bande bande-gauche">
+    <figure class="bande-photo"><picture><source type="image/avif" srcset="assets/img/opt/s3-zteam-cours-feminin-480.avif 480w, assets/img/opt/s3-zteam-cours-feminin-960.avif 960w" sizes="100vw"><img src="assets/img/opt/s3-zteam-cours-feminin-960.webp" srcset="assets/img/opt/s3-zteam-cours-feminin-480.webp 480w, assets/img/opt/s3-zteam-cours-feminin-960.webp 960w" sizes="100vw" alt="Deux pratiquantes en kimono sombre travaillent au sol pendant le cours féminin." width="960" height="961" loading="lazy" decoding="async" style="object-position:50% 55%"></picture></figure>
+    <div class="wrap bande-txt reveal">
+      <p class="kicker">Cours féminin</p>
+      <h2 id="bande1Titre">Le tatami est <em>à vous aussi.</em></h2>
+      <p>Un cours réservé aux femmes, encadré par Laurie, ceinture noire. Toutes les débutantes sont les bienvenues.</p>
+      <a class="textlink" href="#planning">Voir l’horaire <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
 
   <section class="section histoire" id="histoire" aria-labelledby="histTitre">
     <div class="wrap histoire-grid">
@@ -185,13 +195,57 @@
         <p class="kicker">En compétition</p>
         <h2 id="champTitre">Du dojo aux <em>championnats du monde.</em></h2>
       </div>
-      <ul class="champs-grid">
-        <li class="reveal"><a href="champions/#seif"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/seif-v2-480.avif 480w, assets/img/opt/seif-v2-720.avif 720w, assets/img/opt/seif-v2-960.avif 960w" sizes="(min-width:900px) 50vw, 100vw"><img srcset="assets/img/opt/seif-v2-480.webp 480w, assets/img/opt/seif-v2-720.webp 720w, assets/img/opt/seif-v2-960.webp 960w" sizes="(min-width:900px) 50vw, 100vw" src="assets/img/opt/seif-v2-960.webp" alt="Seif-Eddine Houmine, médaille au cou" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><div><b>Seif-Eddine Houmine</b><small>Double champion du monde en ceinture noire adulte</small></div></a></li>
-        <li class="reveal" data-delay="100"><a href="champions/#camille"><figure class="reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/camille-v2-480.avif 480w, assets/img/opt/camille-v2-720.avif 720w, assets/img/opt/camille-v2-960.avif 960w" sizes="(min-width:900px) 50vw, 100vw"><img srcset="assets/img/opt/camille-v2-480.webp 480w, assets/img/opt/camille-v2-720.webp 720w, assets/img/opt/camille-v2-960.webp 960w" sizes="(min-width:900px) 50vw, 100vw" src="assets/img/opt/camille-v2-960.webp" alt="Camille Mai-Tam Coué, médaille d’or à la main" width="960" height="1200" loading="lazy" decoding="async"></picture></figure><div><b>Camille Mai-Tam Coué</b><small>Championne toutes catégories au Paris Fall 2026 de l’IBJJF · Équipe de France</small></div></a></li>
+      <article class="champ-ed">
+        <figure class="champ-ed-grand reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/s3-seif-the-crown-01-480.avif 480w, assets/img/opt/s3-seif-the-crown-01-960.avif 960w" sizes="(min-width:900px) 52vw, 100vw"><img src="assets/img/opt/s3-seif-the-crown-01-960.webp" srcset="assets/img/opt/s3-seif-the-crown-01-480.webp 480w, assets/img/opt/s3-seif-the-crown-01-960.webp 960w" sizes="(min-width:900px) 52vw, 100vw" alt="Seif-Eddine Houmine sur le tapis rouge de The Crown, une médaille dans son écrin." width="960" height="1206" loading="lazy" decoding="async"></picture></figure>
+        <div class="champ-ed-txt reveal">
+          <p class="champ-ed-chiffre" aria-hidden="true">2×</p>
+          <h3>Seif-Eddine Houmine</h3>
+          <p class="champ-ed-titre">Champion du monde IBJJF en ceinture noire adulte, ultra-lourds, en 2024 et en 2026.</p>
+          <p>Champion d’Europe et champion panaméricain IBJJF en 2026.</p>
+          <a class="textlink" href="champions/#seif">Son palmarès <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="champ-ed-petit reveal-mask" data-delay="120"><picture><source type="image/avif" srcset="assets/img/opt/s3-seif-the-crown-02-480.avif 480w, assets/img/opt/s3-seif-the-crown-02-960.avif 960w" sizes="(min-width:900px) 22vw, 60vw"><img src="assets/img/opt/s3-seif-the-crown-02-960.webp" srcset="assets/img/opt/s3-seif-the-crown-02-480.webp 480w, assets/img/opt/s3-seif-the-crown-02-960.webp 960w" sizes="(min-width:900px) 22vw, 60vw" alt="Seif-Eddine Houmine et deux proches autour de l’écrin de sa médaille, à The Crown." width="960" height="1280" loading="lazy" decoding="async"></picture></figure>
+      </article>
+      <article class="champ-ed champ-ed-inverse">
+        <figure class="champ-ed-grand reveal-mask"><picture><source type="image/avif" srcset="assets/img/opt/s3-camille-master-480.avif 480w, assets/img/opt/s3-camille-master-960.avif 960w, assets/img/opt/s3-camille-master-1600.avif 1600w" sizes="(min-width:900px) 52vw, 100vw"><img src="assets/img/opt/s3-camille-master-960.webp" srcset="assets/img/opt/s3-camille-master-480.webp 480w, assets/img/opt/s3-camille-master-960.webp 960w, assets/img/opt/s3-camille-master-1600.webp 1600w" sizes="(min-width:900px) 52vw, 100vw" alt="Camille Mai-Tam Coué en kimono noir, deux médailles à la main, devant l’inscription « National »." width="1600" height="1667" loading="lazy" decoding="async"></picture></figure>
+        <div class="champ-ed-txt reveal">
+          <p class="champ-ed-chiffre" aria-hidden="true">Open</p>
+          <h3>Camille Mai-Tam Coué</h3>
+          <p class="champ-ed-titre">Championne toutes catégories en ceinture noire adulte à l’IBJJF Paris Fall 2026.</p>
+          <p>Championne du monde JJIF en 2025 et médaillée d’or au Paris Grand Prix avec l’équipe de France.</p>
+          <a class="textlink" href="champions/#camille">Son palmarès <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="champ-ed-petit reveal-mask" data-delay="120"><picture><source type="image/avif" srcset="assets/img/opt/s3-camille-93-480.avif 480w, assets/img/opt/s3-camille-93-960.avif 960w" sizes="(min-width:900px) 22vw, 60vw"><img src="assets/img/opt/s3-camille-93-960.webp" srcset="assets/img/opt/s3-camille-93-480.webp 480w, assets/img/opt/s3-camille-93-960.webp 960w" sizes="(min-width:900px) 22vw, 60vw" alt="Camille Mai-Tam Coué, médaille au cou, devant le panneau du championnat." width="960" height="1322" loading="lazy" decoding="async"></picture></figure>
+      </article>
+    </div>
+    <div class="saison" aria-labelledby="saisonTitre">
+      <div class="wrap saison-tete">
+        <h3 id="saisonTitre">La saison <em>en compétition</em></h3>
+        <p>Faites défiler les photos : la Z Team sur les tatamis de 2025 et 2026.</p>
+      </div>
+      <ul class="saison-rail" tabindex="0" aria-label="Photos de la saison, défilement horizontal">
+        <li><a href="professeurs/#ilyes"><figure><picture><source type="image/avif" srcset="assets/img/opt/s3-ilyes-medaille-2026-480.avif 480w" sizes="(min-width:900px) 30vw, 78vw"><img src="assets/img/opt/s3-ilyes-medaille-2026-480.webp" srcset="assets/img/opt/s3-ilyes-medaille-2026-480.webp 480w" sizes="(min-width:900px) 30vw, 78vw" alt="Ilyes Barafane en kimono noir, médaille au cou, devant l’inscription « Championnat national »." width="480" height="633" loading="lazy" decoding="async"></picture><figcaption><b>Ilyes Barafane</b><small>Championnat national CFJJB 2026</small></figcaption></figure></a></li>
+        <li><a href="professeurs/#momen"><figure><picture><source type="image/avif" srcset="assets/img/opt/s3-momen-lisbonne-2026-480.avif 480w" sizes="(min-width:900px) 30vw, 78vw"><img src="assets/img/opt/s3-momen-lisbonne-2026-480.webp" srcset="assets/img/opt/s3-momen-lisbonne-2026-480.webp 480w" sizes="(min-width:900px) 30vw, 78vw" alt="Momen Ferrah en kimono noir tient sa médaille des deux mains, devant le panneau du championnat d’Europe IBJJF." width="480" height="640" loading="lazy" decoding="async"></picture><figcaption><b>Momen Ferrah</b><small>Championnat d’Europe IBJJF 2026, Lisbonne</small></figcaption></figure></a></li>
+        <li><a href="professeurs/#mehdi"><figure><picture><source type="image/avif" srcset="assets/img/opt/s3-mehdi-competition-2026-480.avif 480w, assets/img/opt/s3-mehdi-competition-2026-960.avif 960w" sizes="(min-width:900px) 30vw, 78vw"><img src="assets/img/opt/s3-mehdi-competition-2026-960.webp" srcset="assets/img/opt/s3-mehdi-competition-2026-480.webp 480w, assets/img/opt/s3-mehdi-competition-2026-960.webp 960w" sizes="(min-width:900px) 30vw, 78vw" alt="Mehdi Allaoui crie de joie, les bras levés, derrière la barrière d’une compétition." width="960" height="1200" loading="lazy" decoding="async"></picture><figcaption><b>Mehdi Allaoui</b><small>En bord de tatami, janvier 2026</small></figcaption></figure></a></li>
+        <li><a href="professeurs/#basile"><figure><picture><source type="image/avif" srcset="assets/img/opt/s3-basile-combat-2026-480.avif 480w, assets/img/opt/s3-basile-combat-2026-960.avif 960w" sizes="(min-width:900px) 30vw, 78vw"><img src="assets/img/opt/s3-basile-combat-2026-960.webp" srcset="assets/img/opt/s3-basile-combat-2026-480.webp 480w, assets/img/opt/s3-basile-combat-2026-960.webp 960w" sizes="(min-width:900px) 30vw, 78vw" alt="Basile Nonote en kimono noir contrôle un adversaire en kimono bleu." width="960" height="1201" loading="lazy" decoding="async"></picture><figcaption><b>Basile Nonote</b><small>En combat, saison 2026</small></figcaption></figure></a></li>
+        <li><a href="champions/#camille"><figure><picture><source type="image/avif" srcset="assets/img/opt/s3-camille-92-480.avif 480w, assets/img/opt/s3-camille-92-960.avif 960w" sizes="(min-width:900px) 30vw, 78vw"><img src="assets/img/opt/s3-camille-92-960.webp" srcset="assets/img/opt/s3-camille-92-480.webp 480w, assets/img/opt/s3-camille-92-960.webp 960w" sizes="(min-width:900px) 30vw, 78vw" alt="Une compétitrice en kimono blanc touche le poing de son adversaire avant le combat." width="960" height="641" loading="lazy" decoding="async"></picture><figcaption><b>Camille Mai-Tam Coué</b><small>Le salut avant le combat</small></figcaption></figure></a></li>
+        <li><a href="champions/#camille"><figure><picture><source type="image/avif" srcset="assets/img/opt/s3-camille-43-02-480.avif 480w" sizes="(min-width:900px) 30vw, 78vw"><img src="assets/img/opt/s3-camille-43-02-480.webp" srcset="assets/img/opt/s3-camille-43-02-480.webp 480w" sizes="(min-width:900px) 30vw, 78vw" alt="Deux compétitrices en kimono noir engagées au sol." width="480" height="640" loading="lazy" decoding="async"></picture><figcaption><b>Camille Mai-Tam Coué</b><small>Au sol, en compétition IBJJF</small></figcaption></figure></a></li>
+        <li><a href="club/"><figure><picture><source type="image/avif" srcset="assets/img/opt/s3-zteam-championnat-france-480.avif 480w, assets/img/opt/s3-zteam-championnat-france-960.avif 960w" sizes="(min-width:900px) 30vw, 78vw"><img src="assets/img/opt/s3-zteam-championnat-france-960.webp" srcset="assets/img/opt/s3-zteam-championnat-france-480.webp 480w, assets/img/opt/s3-zteam-championnat-france-960.webp 960w" sizes="(min-width:900px) 30vw, 78vw" alt="Des supporters de la Z Team lèvent les bras dans les tribunes du championnat de France." width="960" height="1200" loading="lazy" decoding="async"></picture><figcaption><b>La Z Team</b><small>Championnat de France 2025</small></figcaption></figure></a></li>
       </ul>
+    </div>
+    <div class="wrap">
       <p class="liens"><a class="textlink" href="champions/">Voir les palmarès <span aria-hidden="true">→</span></a> <a class="textlink" href="club/#cours">Découvrir la Z Pro Team <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
+
+  <div class="bande">
+    <figure class="bande-photo"><picture><source type="image/avif" srcset="assets/img/opt/s3-zteam-groupe-dojo-480.avif 480w, assets/img/opt/s3-zteam-groupe-dojo-960.avif 960w" sizes="100vw"><img src="assets/img/opt/s3-zteam-groupe-dojo-960.webp" srcset="assets/img/opt/s3-zteam-groupe-dojo-480.webp 480w, assets/img/opt/s3-zteam-groupe-dojo-960.webp 960w" sizes="100vw" alt="Le groupe de la Z Team en kimonos de plusieurs couleurs, réuni au Dojo de Paris." width="960" height="720" loading="lazy" decoding="async" style="object-position:50% 40%"></picture></figure>
+    <div class="wrap bande-txt reveal">
+      <h2 id="bandeTitre">Une seule équipe. <em>Deux dojos.</em></h2>
+      <p>Boulogne-Billancourt et Paris 14ᵉ, avec la même adhésion. Venez voir par vous-même.</p>
+      <a class="btn" href="tarifs/">Préparer votre essai</a>
+    </div>
+  </div>
 
   <section class="section tarifs-apercu" id="tarifs" aria-labelledby="tarTitre">
     <div class="wrap tarifs-box reveal">

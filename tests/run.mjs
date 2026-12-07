@@ -160,7 +160,7 @@ function lirePage(details) {
       // Vidéo officielle (version ordinateur + version portrait), affiche, tatami historique en fond, titre Z-TEAM vectoriel
       ouverture: Boolean(scene?.dataset.src && scene.dataset.srcMobile && scene.muted && scene.hasAttribute('playsinline') &&
         document.querySelector('.ouverture-video img')?.getAttribute('src') &&
-        plaque?.getAttribute('src') && document.querySelector('#accueil h1.zt')?.getAttribute('aria-label') === 'Z-TEAM' &&
+        plaque?.getAttribute('src') && document.querySelector('#accueil h1.zt')?.textContent.trim() === 'Z-TEAM' &&
         document.querySelector('#accueil h1.zt svg')),
       logoBlanc: [...document.querySelectorAll('header.site-header .brand img')].every(i => /logo-blanc\.png$/.test(i.getAttribute('src'))),
     },
