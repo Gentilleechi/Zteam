@@ -52,6 +52,14 @@
     }, { rootMargin: '-45% 0px 0px 0px' }).observe(hero);
   }
 
+  // Flèches du rail « La saison » (souris) : défilement d'environ un écran de photos
+  var rail = document.querySelector('.saison-rail');
+  document.querySelectorAll('.rail-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (rail) rail.scrollBy({ left: Number(b.dataset.rail) * rail.clientWidth * 0.8, behavior: reduit.matches ? 'auto' : 'smooth' });
+    });
+  });
+
   var bouton = document.querySelector('.hero-pause');
   if (!bouton) return;
   var maj = function () { bouton.hidden = reduit.matches; };

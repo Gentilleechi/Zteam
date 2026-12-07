@@ -297,3 +297,30 @@ body.accueil{background:transparent}
     @keyframes bande-profondeur{from{transform:scale(1.14) translateY(-5%)}to{transform:scale(1.14) translateY(5%)}}
   }
 }
+
+/* ---- Sprint 03, revue design ---- */
+/* R2 : la lame entre en diagonale, bord d'entrée perpendiculaire à la coupe */
+@keyframes zt-lame{from{clip-path:polygon(110% -10%,110% -10%,110% -10%,110% -10%)}to{clip-path:polygon(-150% -10%,110% -10%,110% 250%,110% 250%)}}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){#zt-lame{clip-path:polygon(110% -10%,110% -10%,110% -10%,110% -10%);animation-duration:.22s}}
+/* R3 : respiration sous la devise */
+.hero-motto{margin-bottom:clamp(16px,4vh,40px)}
+/* R4 : le chiffre géant chevauche réellement la photo */
+@media (min-width:900px){.champ-ed-chiffre{margin-left:calc(-1*clamp(120px,14vw,220px))}.champ-ed-inverse .champ-ed-chiffre{margin-left:0;margin-right:calc(-1*clamp(120px,14vw,220px))}}
+@media (max-width:899px){.champ-ed-chiffre{margin-top:-.62em;position:relative}}
+/* R5 : bande cours féminin, texte à droite (hors du visage) */
+@media (min-width:768px){
+  .bande-droite .bande-txt{justify-items:end;text-align:right}
+  .bande-droite .bande-txt h2,.bande-droite .bande-txt p{margin-inline-start:auto}
+  .bande-droite::after{background:linear-gradient(to left,rgba(8,8,10,.9),rgba(8,8,10,.35) 45%,rgba(8,8,10,0) 70%),linear-gradient(to top,rgba(8,8,10,.9),rgba(8,8,10,0) 50%)}
+}
+/* R6 : rail aligné sur le titre, barre discrète, flèches pour la souris */
+.saison-rail{padding-inline:max(clamp(16px,3vw,48px),calc((100% - 1240px)/2));scroll-padding-inline:max(clamp(16px,3vw,48px),calc((100% - 1240px)/2));scrollbar-color:rgba(243,241,238,.28) transparent}
+.rail-fleches{display:none;gap:8px}
+@media (hover:hover) and (pointer:fine){.rail-fleches{display:flex}}
+.rail-btn{width:44px;height:44px;border:1px solid var(--line-strong);background:rgba(8,8,10,.55);color:var(--paper);font-size:18px;cursor:pointer;transition:background .2s,border-color .2s}
+.rail-btn:hover{background:var(--accent);border-color:var(--accent)}
+.rail-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* R8 : traitement photo unifié en noir et blanc, le rouge reste à la typographie */
+.champ-ed img{filter:grayscale(1) contrast(1.1) brightness(.92)}
+/* R10 : créneaux du planning sans barre latérale épaisse */
+.ss{border-left-width:1px;border-top:2px solid var(--c);border-radius:0}
