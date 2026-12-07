@@ -33,7 +33,7 @@ Signature · The Legacy of Warriors
 
 **Titre** · Des premières luttes aux *ceintures noires.*
 
-Flavio Peroba lance la pratique du grappling au club en 2002. [Hakim](https://www.instagram.com/hakim.aito/) y introduit le jiu-jitsu brésilien. Zakaria Arabe enseigne ensuite à plusieurs générations d’élèves.
+Flavio Peroba lance la pratique du grappling au club en 2002. [Hakim](https://www.instagram.com/hakim.aito/) y introduit le jiu-jitsu brésilien. Zakaria Arab enseigne ensuite à plusieurs générations d’élèves.
 
 Une cinquantaine de personnes sont arrivées en ceinture de couleur et ont progressé ici jusqu’à la ceinture noire. Plusieurs ont ouvert leur propre club. La ZTEAM est affiliée à la GF Team.
 
