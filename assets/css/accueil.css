@@ -324,3 +324,15 @@ body.accueil{background:transparent}
 .champ-ed img{filter:grayscale(1) contrast(1.1) brightness(.92)}
 /* R10 : créneaux du planning sans barre latérale épaisse */
 .ss{border-left-width:1px;border-top:2px solid var(--c);border-radius:0}
+
+/* ---- Sprint 03, relecture croisée Codex ---- */
+/* Sans JavaScript (ou si ouverture.js ne se charge pas) : ni calque vidéo ni bouton Pause, tatami et titre tout de suite */
+html:not(.intro) .ouverture-video,html:not(.intro) .hero-pause{display:none}
+html:not(.intro) .zt,html:not(.intro) .hero-motto,html:not(.intro) #zt-lame,html:not(.intro) #zt-z,html:not(.intro) #zt-team{opacity:1;transform:none;clip-path:none;animation:none}
+/* La lame entre le long de sa propre diagonale (transform + opacity seulement, règle du projet) */
+@keyframes zt-lame-tr{from{opacity:0;transform:translate(22%,-22%)}to{opacity:1;transform:none}}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
+  #zt-lame{clip-path:none;opacity:0;animation-name:zt-lame-tr;animation-duration:.24s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+}
+/* Survol du rail : plus de transition de filtre */
+.saison-rail img{transition:transform .7s var(--ease-out)}

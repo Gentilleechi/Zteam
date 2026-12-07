@@ -205,7 +205,7 @@ function contratAccueil(doc, base) {
   verifier('Accueil : titre du héros, bouton Tarifs et bouton « Voir le planning »',
     doc.hero.h1.length === 1 && vers(doc.hero.liens.map(l => l.href), 'tarifs/') &&
     doc.hero.liens.some(l => l.href === new URL('#planning', base).href && /voir le planning/i.test(l.nom)));
-  verifier('Accueil : ouverture samouraï devant le tatami (scène, image du dojo) et titre Z-TEAM en arc', doc.hero.ouverture);
+  verifier('Accueil : ouverture : vidéo officielle (2 formats), affiche, tatami historique et titre Z-TEAM vectoriel', doc.hero.ouverture);
   verifier('Accueil : logo blanc dans la barre du haut', doc.hero.logoBlanc);
   verifier('Accueil : planning rendu avec filtres par assets/js/planning.js', doc.planning);
   verifier('Accueil : liens des aperçus et bouton HelloAsso officiel',

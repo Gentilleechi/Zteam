@@ -1,11 +1,13 @@
 /* Ouverture de l'accueil (sprint 03)
  * - La vidéo officielle (samouraï, coup de sabre en croix, déchirure, galion dans la tempête) joue une fois, muette,
- *   en plein écran, devant le tatami historique.
- * - Juste avant son fondu au noir (≈ 7 s), elle s'efface : le tatami apparaît et le titre Z-TEAM frappe (classe « ouvert »).
- *   Jamais d'écran noir : le tatami est toujours derrière, et l'affiche (1re image) couvre l'attente du chargement.
- * - Replis : mouvement réduit ou données économisées → pas de vidéo ; vidéo bloquée → ouverture après 9 s ;
- *   défilement sous l'ouverture → ouverture immédiate. Repli CSS à 10 s si ce script ne se charge pas.
- * - Bouton pause : arrête la vidéo et le lent mouvement du fond (critère WCAG 2.2.2).
+ *   en plein écran, devant le tatami historique. Juste avant son fondu au noir (≈ 7 s), elle s'efface : le tatami
+ *   apparaît et le titre Z-TEAM frappe (classe « ouvert »). Jamais d'écran noir : le tatami est toujours derrière.
+ * - Le calque vidéo et le bouton Pause n'existent visuellement que si ce script s'exécute (classe « intro ») :
+ *   sans JavaScript, ou si ce fichier ne se charge pas, la page s'ouvre directement sur le tatami et le titre.
+ * - Replis : mouvement réduit (au chargement ou activé en cours de lecture), données économisées → pas de vidéo ;
+ *   lecture refusée ou erreur → tatami ; vidéo bloquée → ouverture à 9 s ; défilement sous l'ouverture → immédiat.
+ * - Bouton Pause : pendant la vidéo, il passe directement au tatami ; ensuite il arrête le lent mouvement du fond
+ *   (critère WCAG 2.2.2).
  */
 (function () {
   'use strict';
@@ -15,33 +17,52 @@
   var economie = navigator.connection && navigator.connection.saveData;
   var video = document.querySelector('.ouverture-video video');
   var FIN = 7.0; // secondes : le galion est encore net, le fondu au noir de la vidéo n'a pas commencé
+  var delai = null;
 
-  var retirer = function () {
+  var surTemps = function () { if (video && video.currentTime >= FIN) ouvrir(); };
+  var surJoue = function () { if (video && !html.classList.contains('ouvert')) html.classList.add('video-joue'); };
+
+  // Décharge la vidéo (immédiatement en repli, après le fondu sinon) et retire tous ses écouteurs
+  var retirer = function (tout_de_suite) {
+    if (delai) { clearTimeout(delai); delai = null; }
     if (!video) return;
     var v = video; video = null;
-    setTimeout(function () { v.pause(); v.removeAttribute('src'); v.load(); }, 1200);
+    v.removeEventListener('timeupdate', surTemps);
+    v.removeEventListener('playing', surJoue);
+    v.removeEventListener('ended', ouvrir);
+    v.removeEventListener('error', ouvrir);
+    var decharger = function () { v.pause(); v.removeAttribute('src'); v.load(); };
+    if (tout_de_suite) decharger(); else setTimeout(decharger, 1200);
   };
-  var ouvrir = function () {
+  function ouvrir() {
     if (html.classList.contains('ouvert')) return;
     html.classList.add('ouvert');
-    retirer();
+    retirer(false);
+  }
+  var sansVideo = function () {
+    html.classList.add('sans-video');
+    retirer(true);
+    html.classList.add('ouvert');
   };
 
+  html.classList.add('intro');
   if (!video || reduit.matches || economie) {
-    html.classList.add('sans-video');
-    if (video) { video.removeAttribute('autoplay'); video.preload = 'none'; }
-    ouvrir();
+    if (video) video.removeAttribute('autoplay');
+    sansVideo();
   } else {
     video.src = video.getAttribute(portrait.matches ? 'data-src-mobile' : 'data-src');
     video.muted = true;
-    var lancer = video.play();
-    if (lancer && lancer.catch) lancer.catch(ouvrir); // lecture automatique refusée : on ouvre sur le tatami
-    video.addEventListener('playing', function () { html.classList.add('video-joue'); }, { once: true });
-    video.addEventListener('timeupdate', function () { if (video && video.currentTime >= FIN) ouvrir(); });
+    video.addEventListener('playing', surJoue);
+    video.addEventListener('timeupdate', surTemps);
     video.addEventListener('ended', ouvrir);
     video.addEventListener('error', ouvrir);
-    setTimeout(ouvrir, 9000);
+    var lancer = video.play();
+    if (lancer && lancer.catch) lancer.catch(function () { ouvrir(); }); // lecture refusée : tatami
+    delai = setTimeout(ouvrir, 9000);
   }
+  // Mouvement réduit activé pendant la lecture : arrêt immédiat
+  var surReduit = function () { if (reduit.matches) sansVideo(); };
+  if (reduit.addEventListener) reduit.addEventListener('change', surReduit);
 
   var hero = document.getElementById('accueil');
   if (hero && 'IntersectionObserver' in window) {
@@ -66,11 +87,11 @@
   maj();
   if (reduit.addEventListener) reduit.addEventListener('change', maj);
   bouton.addEventListener('click', function () {
+    if (video) { ouvrir(); } // pendant la vidéo : passer directement au tatami
     var arret = !html.classList.contains('fond-arret');
     html.classList.toggle('fond-arret', arret);
-    if (video) { if (arret) video.pause(); else video.play().catch(function () {}); }
     bouton.setAttribute('aria-pressed', String(arret));
     bouton.textContent = arret ? 'Lecture' : 'Pause';
-    bouton.setAttribute('aria-label', arret ? 'Relancer le mouvement' : 'Mettre en pause le mouvement');
+    bouton.setAttribute('aria-label', arret ? 'Relancer le mouvement du fond' : 'Arrêter la vidéo et le mouvement du fond');
   });
 })();
