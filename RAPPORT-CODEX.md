@@ -108,3 +108,32 @@ Les sorties sont dans `assets/img/opt/`. Chaque couple donne le poids en octets,
 - L’inventaire des références HTML confirme que les 100 nouvelles variantes sont utilisées et que les images référencées par les quatre pages de détail se situent sous le seuil de 250 Ko.
 - Codex a piloté le lot, rédigé et intégré les pages, puis vérifié le rendu. Un sous-agent standard a préparé les médias et contrôlé la source vidéo. Temps exact et nombre de tokens non mesurés.
 - Commits du lot sur `codex/textes-v2` · `f84ae3f` (textes), `fff2155` (photos et plan de reprise). Aucun push, aucune fusion, aucune PR.
+
+## Sprint 03
+
+### Galion
+
+La source locale `assets/video/officielle-galion.mp4` pèse 7 959 668 octets avec sa piste audio.
+
+| Fichier dans `video/` | Dimensions | Poids (octets) | Cible (octets) |
+| --- | --- | ---: | ---: |
+| `galion-1344.mp4` | 1344 × 768 | 1 426 575 | 1 600 000 |
+| `galion-mobile.mp4` | 432 × 768 | 728 258 | 900 000 |
+| `galion-poster.webp` | 1344 × 768 | 41 422 | 80 000 |
+| `galion-poster-mobile.webp` | 432 × 768 | 18 024 | 80 000 |
+| `galion-fin.webp` | 1344 × 768 | 31 562 | 120 000 |
+
+`ffprobe` confirme 8,000 s à 24 i/s, 192 images, H.264 High, yuv420p et une seule piste vidéo par MP4. L’atome `moov` est à l’octet 32, avant `mdat` à 2 265 et 3 009 respectivement. Le plein format passe à CRF 26 pour tenir le budget. Le portrait reste à CRF 24. Les extractions comparées de 0 à 7,6 s montrent le samouraï et le galion centrés dans le cadre mobile. Les deux affiches d’ouverture reprennent la première image. L’affiche de transition montre le galion vers 7,3 s, avant le fondu.
+
+### Photos et fiches
+
+- Le dossier contient **21 photos** (4 194 118 octets) et deux relevés de sources. Le lot annonçait 22 photos. Les 21 ont été conservées. Les deux Ilyes partagent une URL mais montrent un portrait avec médaille et un combat au sol. Leur distance ImageMagick PHASH est de 55,3913. La comparaison dHash des 210 paires n’a signalé aucun doublon évident.
+- Les 76 variantes sous `assets/img/opt/s3-*` pèsent 2 765 089 octets au total, dont 926 917 en AVIF et 1 838 172 en WebP. En prenant seulement le plus grand palier de chaque photo, l’ensemble pèse 648 875 octets en AVIF ou 1 348 534 en WebP. La variante la plus lourde est `s3-basile-combat-2026-960.webp` (137 574 octets pour une cible de 220 000).
+- Le pipeline `scripts/medias-s03.sh` applique les paliers 480, 960 et 1 600 px jusqu’à la largeur orientée de chaque source. Il corrige l’orientation, supprime les métadonnées et applique le même gamma léger à l’ensemble. Le visuel « Championnat de France » est déjà en noir et blanc dans la source. Le WebP est encodé par ImageMagick et l’AVIF par FFmpeg/libaom, car ImageMagick n’a pas de délégué AVIF sur cette machine. Pour le H.264, `FFMPEG` a pointé vers le FFmpeg avec libx264 fourni par le runtime Flatpak local.
+- Les [fiches Markdown](contenus/medias-s03.md) et leur [version JSON](contenus/medias-s03.json) recensent 26 médias et les 81 fichiers livrés. Sept photos fournies directement par Hadi n’ont pas d’URL d’origine. Pour Hadi 23 et 24, l’association vient du nom de fichier et sa position dans le groupe reste incertaine. Les trois grands textes incrustés sont signalés. Aucun téléchargement Instagram et aucun traitement des deux reels du relevé. L’autorisation et sa réserve sur les droits de réutilisation sont reprises dans les fiches.
+
+### Tatami et contrôles
+
+- Les images à 0, 1 et 2 s de `git show 1d313a4:video/samurai.mp4` montrent les mêmes lanternes, shoji et plancher que `video/dojo-1920.webp` et le cadrage de `dojo-mobile.webp`. Les vidéos de `5f10385` et `426912d` montrent aussi ce décor. `video/tatami.webp` en est une version floutée. Le commit `8641db4` est absent du dépôt local. La recherche dans l’historique disponible n’a révélé aucune ressource « Son Goku ».
+- `bash tests/mentions.sh` passe. `node tests/run.mjs` passe avec 139 contrôles sur 139 dans une copie temporaire avec les médias livrés. Le premier lancement depuis le dépôt a rencontré une restriction `spawnSync bash EPERM` et a actualisé le journal de test ignoré par Git. Playwright a décodé les 79 images et lu les deux vidéos sur une page temporaire locale.
+- Codex a préparé le pipeline, encodé et vérifié les médias. Deux sous-agents standard ont produit les fiches et contrôlé le tatami. Le cadrage a suivi `chef-de-projet` et le volet médias d’`ameliorer-site`. Le contrôle du tatami a utilisé `watch` en local.
