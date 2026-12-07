@@ -347,6 +347,4 @@ html:not(.intro) .zt,html:not(.intro) .hero-motto,html:not(.intro) #zt-lame,html
 .bande-txt h2 em{color:var(--accent-text)}
 /* Accroche sur la vidéo, téléphone : dégradé plus dense */
 @media (max-width:540px){.hero::after{height:72%;background:linear-gradient(to top,rgba(8,8,10,.95) 0%,rgba(8,8,10,.82) 50%,rgba(8,8,10,0) 100%)}}
-/* Galeries courtes (1 ou 2 photos) : en grille sur téléphone aussi, jamais de défilement caché */
-@media (max-width:45.99rem){.galerie-courte{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none}.galerie-courte:not(:has(>li:nth-child(2))){grid-template-columns:minmax(0,320px)}}
 .champ-ed-txt p:not([class]){color:var(--paper)}

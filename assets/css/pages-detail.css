@@ -381,3 +381,6 @@
   .galerie-courte{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,320px));overflow:visible;scroll-snap-type:none}
 }
 .galerie-rail img{filter:grayscale(1) contrast(1.08)}
+
+/* Galeries courtes (1 ou 2 photos) : en grille sur téléphone aussi, jamais de défilement caché */
+@media (max-width:45.99rem){.galerie-courte{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none}.galerie-courte:not(:has(>li:nth-child(2))){grid-template-columns:minmax(0,320px)}}
