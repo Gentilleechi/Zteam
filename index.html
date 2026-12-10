@@ -15,8 +15,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SportsClub","@id":"https://zteambjj.com/#club","name":"ZTEAM","url":"https://zteambjj.com/","foundingDate":"2002","description":"Club de jiu-jitsu brésilien et de grappling affilié à la GF Team.","email":"zteam.boulogne@gmail.com","sameAs":["https://www.instagram.com/zteambjj/","https://linktr.ee/zteamhq"],"location":[{"@type":"SportsActivityLocation","name":"ZTEAM Boulogne-Billancourt","description":"Cours sept jours sur sept. Horaires par cours dans le planning de la saison.","address":{"@type":"PostalAddress","streetAddress":"1674 rue du Vieux Pont de Sèvres, Espace Forum","postalCode":"92100","addressLocality":"Boulogne-Billancourt","addressCountry":"FR"},"hasMap":"https://maps.app.goo.gl/yin25PdWNdTi6LxL8","subjectOf":{"@type":"WebPage","name":"Planning des cours à Boulogne-Billancourt","url":"https://zteambjj.com/#planning"}},{"@type":"SportsActivityLocation","name":"Institut du Judo (Paris 14ᵉ)","description":"Porte de Châtillon. Accès avec l’adhésion ZTEAM du lundi au jeudi.","address":{"@type":"PostalAddress","streetAddress":"Porte de Châtillon","postalCode":"75014","addressLocality":"Paris","addressCountry":"FR"}}]}
 </script>
-<link rel="preload" as="image" type="image/webp" href="video/galion-poster.webp" media="(min-aspect-ratio: 801/1000)">
-<link rel="preload" as="image" type="image/webp" href="video/galion-poster-mobile.webp" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" as="image" type="image/webp" href="video/jjb-hero-13e33a70-poster.webp" fetchpriority="high">
 <link rel="icon" type="image/png" href="media/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +25,7 @@
 <link rel="stylesheet" href="assets/css/accueil.css">
 <script src="assets/js/menu.js" defer></script>
 <script src="assets/js/animations.js" defer></script>
-<script src="assets/js/ouverture.js" defer></script>
+<script src="assets/js/hero-video.js" defer></script>
 <script src="assets/js/planning.js" defer></script>
 </head>
 <body class="accueil">
@@ -74,20 +73,21 @@
   <div class="dojo-lumiere"></div>
   <div class="dojo-voile"></div>
 </div>
-<!-- Vidéo officielle d'ouverture (samouraï → coup de sabre → galion), jouée une fois puis effacée sur le tatami : assets/js/ouverture.js -->
-<div class="ouverture-video" aria-hidden="true">
-  <picture class="ouverture-affiche">
-    <source type="image/webp" media="(max-aspect-ratio: 4/5)" srcset="video/galion-poster-mobile.webp">
-    <img src="video/galion-poster.webp" alt="" width="1344" height="768" fetchpriority="high" decoding="async">
-  </picture>
-  <video muted playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" data-src="video/galion-1344.mp4" data-src-mobile="video/galion-mobile.mp4"></video>
-</div>
-
 <main id="contenu">
   <section class="hero" id="accueil" aria-labelledby="heroTitre">
+    <!-- Vidéo du héros (assets/js/hero-video.js) : chargée et lue seulement quand le héros est à l'écran -->
+    <div class="hero-media" aria-hidden="true">
+      <video class="hero-video" poster="video/jjb-hero-13e33a70-poster.webp" data-src="video/jjb-hero-13e33a70.mp4" playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" width="1280" height="720"></video>
+    </div>
     <div class="wrap hero-in">
-      <h1 class="zt" id="heroTitre"><span class="sr-only">Z-TEAM</span>
-        <svg viewBox="0 6 1032 420" aria-hidden="true" focusable="false"><defs><linearGradient id="zt-laque" x1="0" y1="10" x2="0" y2="410" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e8414f"/><stop offset="1" stop-color="#a3172a"/></linearGradient><linearGradient id="zt-fil" x1="560" y1="0" x2="20" y2="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ef4b59"/><stop offset=".7" stop-color="#c42335"/><stop offset="1" stop-color="#a3172a"/></linearGradient></defs><g id="zt-z"><use href="#zt-z-d" x="7" y="8" fill="#0b0b0d"/><g fill="url(#zt-laque)" stroke="#0b0b0d" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="3" paint-order="stroke"><path id="zt-z-d" d="M236 40l310 -22l-142 96l-390 26zM84 312l362 -19l-146 99l-234 8z"/></g></g><g id="zt-lame"><use href="#zt-lame-d" x="7" y="8" fill="#0b0b0d"/><g fill="url(#zt-fil)" stroke="#0b0b0d" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="3" paint-order="stroke"><path id="zt-lame-d" d="M546 18l-24 18l-28 20.7l-27.4 21l-27.6 21l-27.4 21l-27.3 21.5l-27 21.6l-27 21.7l-26.7 22l-26.5 22.3l-26.4 22.4l-26 22.7l-26 23l-26 23l-25.6 23l-28.4 20l-32.4 15.5l-32 15.7l-32 16l0 0l2 -50.7l18.3 -32l22 -27.5l24.6 -24.5l25 -24l25 -24l25 -24l25.6 -23.4l25.6 -23.3l25.7 -23l26 -23l26 -23l26.4 -22.3l26.5 -22l26.7 -22.3l3.7 -3z"/></g><path d="M413.7 18l-35 29.3l-39.3 33l-39 33.4l-38.5 33.6l-38.5 34l-38 34l-38 34.4l-38 34.6l-37.6 35l0 0l36.4 -36.4l36.7 -36l37 -35.3l38 -35l38 -34l39 -33l39.4 -33l40 -32l34 -26.6z" fill="#ffd9dd" opacity=".75"/></g><g id="zt-team"><use href="#zt-team-d" x="7" y="8" fill="#0b0b0d"/><g fill="url(#zt-laque)" stroke="#0b0b0d" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="3" paint-order="stroke"><path id="zt-team-d" d="M519 298l66 -4.6l-35.7 30.4l-69.4 4.6zM591.5 232l89.3 0l-44.3 38l8 0l-29.7 102.7l-54.5 18l46 -120.7l-59 0zM692 232l80 0l-44.3 38l-8.6 0l-6.6 23l26 0l-37 32l2 0l-7 23l52 0l-44.5 38l-69 4.6zM726 390.6l98 -158.6l44 0l-26 154l-40 0l30 -99l-63 99zM725 360.5l120 -36l-27.5 23.5l-78 22zM840.3 390.6l57 -158.6l41.7 0l-4.7 80l41 -80l42 0l-44 154l-38 0l26.3 -92.4l-29 77l-30.3 0l15 -77l-28 92.4z"/></g></g></svg>
+      <h1 class="zt" id="heroTitre" aria-label="Z-TEAM">
+        <svg viewBox="0 0 1000 290" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="arcTop" d="M 40 300 Q 500 100 960 300"/>
+            <linearGradient id="lac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8414f"/><stop offset="1" stop-color="#a3172a"/></linearGradient>
+          </defs>
+          <text font-family="Anton, Impact, 'Arial Narrow', sans-serif" font-weight="400" font-size="285" letter-spacing="4" text-anchor="middle" fill="url(#lac)" stroke="#0b0b0d" stroke-width="10" stroke-linejoin="round" paint-order="stroke"><textPath href="#arcTop" startOffset="50%">Z-TEAM</textPath></text>
+        </svg>
       </h1>
       <p class="hero-motto">The Legacy of Warriors</p>
       <div class="hero-bas">
@@ -98,7 +98,10 @@
         </div>
       </div>
     </div>
-    <button class="hero-pause" type="button" aria-pressed="false" aria-label="Arrêter la vidéo et le mouvement du fond">Pause</button>
+    <div class="hero-commandes" role="group" aria-label="Vidéo du club" hidden>
+      <button class="hero-lecture" type="button">Lecture</button>
+      <button class="hero-son" type="button">Activer le son</button>
+    </div>
   </section>
 
   <section class="section jjb" id="jjb" aria-labelledby="jjbTitre">
@@ -300,7 +303,7 @@
     <div class="footer-legal">
       <span>© ZTEAM Boulogne-Billancourt</span>
       <span>Photographies : Clément Adou</span>
-      <span>Vidéo d’ambiance générée par IA (samouraï et jiujitsukas fictifs)</span>
+      <span>Vidéo d’accueil : <a class="ext" href="https://www.youtube.com/watch?v=USB_X-U2zZs" target="_blank" rel="noreferrer">« Brazilian Jiu Jitsu Highlights »</a>, publiée par Jakub Ceg</span>
     </div>
   </div>
 </footer>

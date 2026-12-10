@@ -2,7 +2,7 @@
 .accueil .site-header{position:fixed;inset:0 0 auto;background:linear-gradient(to bottom,rgba(8,8,10,.85),rgba(8,8,10,0));border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .accueil.scrolled .site-header{background:rgba(8,8,10,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--line)}
 
-/* 1. Ouverture : la vidéo officielle (samouraï → galion) devant le tatami historique fixe, puis le titre Z-TEAM */
+/* 1. Héros : la vidéo JJB occupe le premier écran ; le tatami historique (fixe) reste le fond des sections */
 body.accueil{background:transparent}
 .dojo-fond{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#17120d;pointer-events:none}
 .dojo-plaque img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 62%;transform:scale(1.04);animation:dojo-camera 52s ease-in-out infinite alternate}
@@ -10,16 +10,9 @@ body.accueil{background:transparent}
 /* Lumière des lanternes qui respire très lentement (opacité seule) */
 .dojo-lumiere{position:absolute;inset:0;background:radial-gradient(22% 30% at 19% 30%,rgba(255,190,110,.20),transparent 70%),radial-gradient(22% 30% at 80% 30%,rgba(255,190,110,.20),transparent 70%);opacity:.5;animation:dojo-lumiere 9s ease-in-out infinite alternate}
 @keyframes dojo-lumiere{to{opacity:1}}
-/* Voile : léger pendant l'ouverture, plus présent sous les sections (le tatami reste visible) */
+/* Voile du tatami : plus présent sous les sections (le tatami reste visible) */
 .dojo-voile{position:absolute;inset:0;background:rgba(8,8,10,.5);opacity:.3;transition:opacity .8s var(--ease-out)}
 .apres-hero .dojo-voile{opacity:1}
-/* Vidéo officielle d'ouverture, devant le tatami : affiche (1re image) puis vidéo, effacées ensemble à l'ouverture */
-.ouverture-video{position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity 1.1s cubic-bezier(.4,0,.2,1),visibility 0s linear 1.1s}
-.ouverture-video img,.ouverture-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.ouverture-video video{opacity:0;transition:opacity .25s linear}
-.video-joue .ouverture-video video{opacity:1}
-.ouvert .ouverture-video{opacity:0;visibility:hidden}
-.sans-video .ouverture-video{display:none}
 .fond-arret .dojo-plaque img,.fond-arret .dojo-lumiere{animation-play-state:paused}
 
 .hero{position:relative;min-height:100svh;display:grid;align-items:stretch;padding-block:calc(var(--header-h) + 16px) clamp(32px,6vh,72px)}
@@ -34,14 +27,6 @@ body.accueil{background:transparent}
 .hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:4px}
 .hero .btn.ghost{background:rgba(8,8,10,.55)}
 @media (max-width:540px){.hero-cta .btn{flex:1 1 100%}.hero-motto{letter-spacing:.3em}}
-/* Le titre attend le coup de sabre ; repli à 6 s sans script, et l'événement le fait venir tout de suite */
-@keyframes zt-entree{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
-@keyframes zt-entree-coupe{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
-@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
-  .zt,.hero-motto{opacity:0;animation:zt-entree .9s var(--ease-out) 10s forwards}
-  .ouvert .zt{animation-name:zt-entree-coupe;animation-delay:.12s}
-  .ouvert .hero-motto{animation-name:zt-entree-coupe;animation-delay:.5s}
-}
 
 /* Lisibilité sur le tatami : les sections sont transparentes, un voile localisé se pose derrière les blocs de texte */
 .accueil main > section:not(.hero){background:transparent;overflow-x:clip}
@@ -151,9 +136,6 @@ body.accueil{background:transparent}
 .accueil.scrolled .site-header{background:transparent}
 /* Contraste AA des petits libellés rouges sur fond sombre (5,2:1) */
 .day h3 small{color:var(--accent-text)}
-/* Bouton pause du mouvement du fond */
-.hero-pause{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:3;min-height:44px;padding:0 14px;background:rgba(8,8,10,.6);color:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius);font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.hero-pause:hover{background:rgba(8,8,10,.85)}
 /* Mehdi, professeur principal : carte mise en avant (pleine largeur sur mobile et tablette, colonne plus large sur ordinateur) */
 .profs-grid > li:first-child{grid-column:1/-1}
 .profs-grid > li:first-child figure{aspect-ratio:3/2}
@@ -170,15 +152,6 @@ body.accueil{background:transparent}
 .pl-cta{margin-top:28px}
 
 /* ---- Revue design V2 (agent design, 6 déc. 2026) ---- */
-/* 1. Mobile : le bouton Pause ne chevauche plus les boutons de l'ouverture */
-@media (max-width:540px){
-  .hero{padding-bottom:calc(clamp(32px,6vh,72px) + 60px)}
-  .hero-pause{bottom:max(12px,env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px))}
-}
-/* 2. Le titre frappe une fois la déchirure retombée ; le texte du bas s'affirme ensuite */
-@keyframes zt-entree-coupe{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
-.ouvert .zt{animation-duration:.55s;animation-delay:.42s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
-.ouvert .hero-motto{animation-duration:.5s;animation-delay:.8s}
 @media (prefers-reduced-motion:no-preference){.reveal:not(.is-in){transform:translateY(12px)}.reveal{transition-duration:.5s}}
 /* 3. Professeurs : Mehdi sur sa propre ligne (photo + texte), les cinq autres alignés par le haut */
 .profs-grid{align-items:start}
@@ -220,21 +193,6 @@ body.accueil{background:transparent}
 /* ---- Sprint 03 : titre Z-TEAM graffiti, le Z tranché comme un coup de katana (agent design) ---- */
 .zt{width:min(100%,1080px)}
 .zt svg{filter:drop-shadow(0 10px 28px rgba(0,0,0,.6))}
-#zt-z,#zt-lame,#zt-team{transform-box:fill-box}
-@keyframes zt-lame{from{clip-path:polygon(100% 0,100% 0,100% 0,100% 0)}to{clip-path:polygon(-20% -20%,120% -20%,120% 120%,-20% 120%)}}
-@keyframes zt-barre-h{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-@keyframes zt-mot{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
-@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
-  /* Le h1 reste visible : ce sont ses trois groupes qui entrent, après la vidéo (ou à 10 s sans script) */
-  .zt,.ouvert .zt{opacity:1;animation:none}
-  #zt-lame{clip-path:polygon(100% 0,100% 0,100% 0,100% 0);animation:zt-lame .26s cubic-bezier(.16,1,.3,1) 10s forwards}
-  #zt-z{opacity:0;animation:zt-barre-h .32s cubic-bezier(.22,1,.36,1) 10.12s forwards}
-  #zt-team{opacity:0;animation:zt-mot .32s cubic-bezier(.22,1,.36,1) 10.3s forwards}
-  .ouvert #zt-lame{animation-delay:.35s}
-  .ouvert #zt-z{animation-delay:.47s}
-  .ouvert #zt-team{animation-delay:.65s}
-  .ouvert .hero-motto{animation-delay:.95s}
-}
 
 /* ---- Sprint 03 : compositions photo (direction artistique : cinéma, streetwear, dojo japonais) ---- */
 /* Champions : mise en page éditoriale asymétrique, grande photo + chiffre géant + photo secondaire décalée */
@@ -299,9 +257,6 @@ body.accueil{background:transparent}
 }
 
 /* ---- Sprint 03, revue design ---- */
-/* R2 : la lame entre en diagonale, bord d'entrée perpendiculaire à la coupe */
-@keyframes zt-lame{from{clip-path:polygon(110% -10%,110% -10%,110% -10%,110% -10%)}to{clip-path:polygon(-150% -10%,110% -10%,110% 250%,110% 250%)}}
-@media (scripting:enabled) and (prefers-reduced-motion:no-preference){#zt-lame{clip-path:polygon(110% -10%,110% -10%,110% -10%,110% -10%);animation-duration:.22s}}
 /* R3 : respiration sous la devise */
 .hero-motto{margin-bottom:clamp(16px,4vh,40px)}
 /* R4 : le chiffre géant chevauche réellement la photo */
@@ -326,21 +281,10 @@ body.accueil{background:transparent}
 .ss{border-left-width:1px;border-top:2px solid var(--c);border-radius:0}
 
 /* ---- Sprint 03, relecture croisée Codex ---- */
-/* Sans JavaScript (ou si ouverture.js ne se charge pas) : ni calque vidéo ni bouton Pause, tatami et titre tout de suite */
-html:not(.intro) .ouverture-video,html:not(.intro) .hero-pause{display:none}
-html:not(.intro) .zt,html:not(.intro) .hero-motto,html:not(.intro) #zt-lame,html:not(.intro) #zt-z,html:not(.intro) #zt-team{opacity:1;transform:none;clip-path:none;animation:none}
-/* La lame entre le long de sa propre diagonale (transform + opacity seulement, règle du projet) */
-@keyframes zt-lame-tr{from{opacity:0;transform:translate(22%,-22%)}to{opacity:1;transform:none}}
-@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
-  #zt-lame{clip-path:none;opacity:0;animation-name:zt-lame-tr;animation-duration:.24s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
-}
 /* Survol du rail : plus de transition de filtre */
 .saison-rail img{transition:transform .7s var(--ease-out)}
 
 /* ---- Sprint 03, contrôle qualité ---- */
-/* Jamais d'écran noir : pendant la déchirure (sombre), la vidéo s'efface à moitié sur le tatami */
-.ouverture-video video{transition:opacity .25s linear}
-.video-joue.video-sombre .ouverture-video video{opacity:.42}
 /* Accroches rouges des bandes : voile local derrière le texte (contraste ≥ 3:1 pour les grands titres) */
 .bande-txt{position:relative}
 .bande-txt::before{content:"";position:absolute;inset:-8% -6%;z-index:-1;background:radial-gradient(closest-side,rgba(8,8,10,.9),rgba(8,8,10,.75) 60%,rgba(8,8,10,0));pointer-events:none}
@@ -348,3 +292,33 @@ html:not(.intro) .zt,html:not(.intro) .hero-motto,html:not(.intro) #zt-lame,html
 /* Accroche sur la vidéo, téléphone : dégradé plus dense */
 @media (max-width:540px){.hero::after{height:72%;background:linear-gradient(to top,rgba(8,8,10,.95) 0%,rgba(8,8,10,.82) 50%,rgba(8,8,10,0) 100%)}}
 .champ-ed-txt p:not([class]){color:var(--paper)}
+
+/* ---- Héros vidéo JJB (« Brazilian Jiu Jitsu Highlights », Jakub Ceg) ---- */
+/* La vidéo vit dans le héros : plein cadre au repos, elle défile avec lui ; en dessous, le tatami fixe reprend */
+.hero{isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:transparent}
+/* Contraste : voile léger partout, plus dense en haut (barre de navigation) et en bas (texte et boutons) */
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,10,.62) 0%,rgba(8,8,10,.18) 26%,rgba(8,8,10,.22) 55%,rgba(8,8,10,.5) 100%)}
+.hero-echec .hero-media::after{background:rgba(8,8,10,.35)}
+/* Commandes de la vidéo : toujours atteignables au clavier, jamais par-dessus les boutons du héros */
+.hero-commandes{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:3;display:flex;gap:8px}
+.hero-commandes[hidden]{display:none}
+.hero-commandes button{min-height:44px;padding:0 14px;background:rgba(8,8,10,.62);color:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius);font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .2s,border-color .2s}
+.hero-commandes button:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.hero-commandes button:hover{background:rgba(8,8,10,.88);border-color:var(--paper)}}
+@media (max-width:540px){
+  .hero{padding-bottom:calc(clamp(32px,6vh,72px) + 60px)}
+  .hero-commandes{bottom:max(12px,env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px))}
+}
+/* Arrivée : la vidéo seule une fraction de seconde, puis le titre en arc se projette, la devise, le texte,
+   les boutons et la navigation suivent. Opacité et transform seulement ; tout reste cliquable pendant l'entrée. */
+@keyframes hero-projection{from{opacity:0;transform:scale(1.16)}to{opacity:1;transform:none}}
+@keyframes hero-monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes hero-apparait{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .hero .zt{transform-origin:50% 60%;animation:hero-projection .7s cubic-bezier(.16,1,.3,1) .6s both}
+  .hero-motto{animation:hero-monte .5s cubic-bezier(.16,1,.3,1) .95s both}
+  .hero-bas{animation:hero-monte .55s cubic-bezier(.16,1,.3,1) 1.1s both}
+  .accueil .site-header,.hero-commandes{animation:hero-apparait .5s ease-out 1.25s both}
+}

@@ -142,7 +142,7 @@ function lirePage(details) {
     if (image) refs.push({ valeur: image, clic: false });
   }
   const titres = liste('h1,h2,h3,h4,h5,h6').map(e => Number(e.tagName[1]));
-  const scene = document.querySelector('.ouverture-video video');
+  const scene = document.querySelector('#accueil .hero-media video.hero-video');
   const plaque = document.querySelector('.dojo-fond .dojo-plaque img');
   const sections = liste('section');
   const derniere = sections.at(-1), footer = document.querySelector('footer.site-footer');
@@ -157,11 +157,16 @@ function lirePage(details) {
     hero: {
       h1: textes('#accueil h1'),
       liens: liste('#accueil a[href]').map(a => ({ href: a.href, nom: a.textContent.trim() })),
-      // Vidéo officielle (version ordinateur + version portrait), affiche, tatami historique en fond, titre Z-TEAM vectoriel
-      ouverture: Boolean(scene?.dataset.src && scene.dataset.srcMobile && scene.muted && scene.hasAttribute('playsinline') &&
-        document.querySelector('.ouverture-video img')?.getAttribute('src') &&
-        plaque?.getAttribute('src') && document.querySelector('#accueil h1.zt')?.textContent.trim() === 'Z-TEAM' &&
-        document.querySelector('#accueil h1.zt svg')),
+      // Vidéo JJB dans le héros (affiche, playsinline, commandes), tatami historique hors du héros, titre Z-TEAM en arc
+      video: Boolean(scene && /\.mp4$/.test(scene.dataset.src || '') && /\.webp$/.test(scene.getAttribute('poster') || '') &&
+        scene.hasAttribute('playsinline') && scene.hasAttribute('loop') &&
+        document.querySelector('#accueil .hero-commandes .hero-lecture') && document.querySelector('#accueil .hero-commandes .hero-son')),
+      separation: Boolean(plaque?.getAttribute('src') && !plaque.closest('#accueil') && !document.querySelector('.ouverture-video') &&
+        getComputedStyle(document.querySelector('.dojo-fond')).position === 'fixed' &&
+        getComputedStyle(document.querySelector('#accueil .hero-media')).position === 'absolute'),
+      titre: Boolean(document.querySelector('#accueil h1.zt')?.textContent.trim() === 'Z-TEAM' &&
+        document.querySelector('#accueil h1.zt svg textPath[href="#arcTop"]') &&
+        /Anton/.test(document.querySelector('#accueil h1.zt svg text')?.getAttribute('font-family') || '')),
       logoBlanc: [...document.querySelectorAll('header.site-header .brand img')].every(i => /logo-blanc\.png$/.test(i.getAttribute('src'))),
     },
     histoire: liens('#histoire a[href]'),
@@ -205,7 +210,9 @@ function contratAccueil(doc, base) {
   verifier('Accueil : titre du héros, bouton Tarifs et bouton « Voir le planning »',
     doc.hero.h1.length === 1 && vers(doc.hero.liens.map(l => l.href), 'tarifs/') &&
     doc.hero.liens.some(l => l.href === new URL('#planning', base).href && /voir le planning/i.test(l.nom)));
-  verifier('Accueil : ouverture : vidéo officielle (2 formats), affiche, tatami historique et titre Z-TEAM vectoriel', doc.hero.ouverture);
+  verifier('Accueil : héros vidéo JJB (affiche, playsinline, boucle, commandes lecture et son)', doc.hero.video);
+  verifier('Accueil : séparation héros / tatami (vidéo dans le héros, tatami fixe hors du héros, ancienne ouverture absente)', doc.hero.separation);
+  verifier('Accueil : titre Z-TEAM en arc (textPath #arcTop, police Anton)', doc.hero.titre);
   verifier('Accueil : logo blanc dans la barre du haut', doc.hero.logoBlanc);
   verifier('Accueil : planning rendu avec filtres par assets/js/planning.js', doc.planning);
   verifier('Accueil : liens des aperçus et bouton HelloAsso officiel',
@@ -397,12 +404,17 @@ function observer(navigateur) {
   navigateur.on('Network.responseReceived', ({ requestId, response, type }) => {
     if (response.status >= 400) erreurs.add(`HTTP ${response.status} ${response.url}`);
     const url = (type === 'Media' || response.mimeType?.startsWith('video/')) ? response.url : '';
-    requetes.set(requestId, { url, taille: 0 });
+    requetes.set(requestId, { url, taille: 0, recu: 0 });
     if (url) {
       const entetes = new Map(Object.entries(response.headers).map(([k, v]) => [k.toLowerCase(), v]));
       const taille = Number(entetes.get('content-range')?.split('/').at(-1) || entetes.get('content-length'));
-      if (taille > 0) poidsVideo.set(url, Math.max(taille, poidsVideo.get(url) || 0));
+      if (taille > 0) poidsVideo.set(url, { taille, partiel: response.status === 206 });
     }
+  });
+  // Octets réellement reçus : une vidéo lue en flux (requêtes partielles) ne compte que ce qui a été téléchargé
+  navigateur.on('Network.dataReceived', ({ requestId, encodedDataLength }) => {
+    const requete = requetes.get(requestId);
+    if (requete) requete.recu = (requete.recu || 0) + encodedDataLength;
   });
   navigateur.on('Network.loadingFinished', ({ requestId, encodedDataLength }) => {
     const requete = requetes.get(requestId);
@@ -417,8 +429,10 @@ function observer(navigateur) {
       poidsVideo.clear();
     },
     poids() {
-      return [...requetes.values()].filter(r => !poidsVideo.has(r.url)).reduce((acc, r) => acc + r.taille, 0) +
-        [...poidsVideo.values()].reduce((acc, taille) => acc + taille, 0);
+      return [...requetes.values()].reduce((acc, r) => acc + Math.max(r.taille, r.recu || 0), 0);
+    },
+    videos() {
+      return [...poidsVideo.entries()].map(([url, v]) => ({ url, ...v }));
     },
   };
 }
@@ -432,12 +446,14 @@ async function mouvementReduit(navigateur, base, pages) {
         const css = getComputedStyle(e);
         return Number(css.opacity) === 1 && css.clipPath === 'none' && css.transform === 'none';
       });
-      // Mouvement réduit : pas de vidéo chargée, image fixe du tatami, titre visible
-      const scene = document.querySelector('.ouverture-video video');
+      // Mouvement réduit : vidéo ni chargée ni lue (affiche seule, lecture sur action), tatami fixe, titre visible
+      const scene = document.querySelector('#accueil .hero-video');
       const plaque = document.querySelector('.dojo-fond .dojo-plaque img');
       const titre = document.querySelector('#accueil h1.zt');
+      const lecture = document.querySelector('#accueil .hero-lecture');
       const affiche = Boolean(scene && plaque && plaque.complete && plaque.naturalWidth > 0 &&
-        !scene.currentSrc && document.documentElement.classList.contains('sans-video') &&
+        !scene.currentSrc && scene.paused && scene.getAttribute('poster') &&
+        lecture && !lecture.closest('[hidden]') && /lire/i.test(lecture.getAttribute('aria-label') || '') &&
         titre && Number(getComputedStyle(titre).opacity) === 1);
       return {
         media: matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -498,6 +514,122 @@ async function clavier(navigateur, base) {
   verifier('Clavier : le premier élément atteint avec Tab a un focus visible', visible);
 }
 
+// Héros vidéo JJB : lecture au premier écran, arrêt (son compris) hors du héros, reprise au retour, ancres profondes,
+// retour arrière, pause, lecture muette si le son est refusé, échec de la vidéo. Le tatami reste le fond des sections.
+async function heroVideo(navigateur, base) {
+  const etat = () => navigateur.evaluer(() => {
+    const v = document.querySelector('#accueil .hero-video');
+    return v ? { joue: !v.paused && v.currentTime > 0.2, pause: v.paused, muet: v.muted, src: v.currentSrc, t: v.currentTime,
+      apres: document.documentElement.classList.contains('apres-hero'), y: scrollY,
+      lecture: document.querySelector('.hero-lecture')?.getAttribute('aria-label'),
+      son: document.querySelector('.hero-son')?.textContent } : null;
+  });
+  const attendreEtat = (test, delai = 8_000) => attendre(async () => { const e = await etat(); return e && test(e) ? e : null; }, delai);
+  const defiler = cible => navigateur.evaluer(c => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    if (c === 0) scrollTo(0, 0); else document.querySelector(c).scrollIntoView();
+  }, cible);
+
+  for (const dimensions of [VUES[2], VUES[0]]) {
+    const ecran = dimensions.width + ' px';
+    await vue(navigateur, dimensions);
+    await navigateur.ouvrir(base);
+    const depart = await attendreEtat(e => e.joue);
+    verifier(`Héros (${ecran}) : la vidéo démarre seule au premier écran, avec le son si le navigateur l’autorise`,
+      depart && !depart.muet && /couper/i.test(depart.son), JSON.stringify(depart || await etat()));
+    await sleep(2_200);
+    const entree = await navigateur.evaluer(() => {
+      const visible = s => { const e = document.querySelector(s); return e && Number(getComputedStyle(e).opacity) === 1; };
+      const cta = document.querySelector('#accueil .hero-cta .btn'), r = cta.getBoundingClientRect();
+      const dessus = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      const cmd = document.querySelector('.hero-commandes').getBoundingClientRect();
+      const chevauche = [...document.querySelectorAll('#accueil .hero-cta .btn')].some(b => {
+        const q = b.getBoundingClientRect();
+        return !(q.right <= cmd.left || q.left >= cmd.right || q.bottom <= cmd.top || q.top >= cmd.bottom);
+      });
+      return { titre: visible('#accueil .zt'), devise: visible('.hero-motto'), bas: visible('.hero-bas'), entete: visible('.site-header'),
+        cliquable: Boolean(dessus && cta.contains(dessus)), chevauche };
+    });
+    verifier(`Héros (${ecran}) : titre en arc, devise, texte, boutons et menu affichés en moins de 2,5 s, boutons cliquables`,
+      entree.titre && entree.devise && entree.bas && entree.entete && entree.cliquable && !entree.chevauche, JSON.stringify(entree));
+
+    await defiler('#planning');
+    const hors = await attendreEtat(e => e.pause && e.apres, 2_000);
+    const tatami = await navigateur.evaluer(() => {
+      const f = document.querySelector('.dojo-fond'), r = document.querySelector('#accueil').getBoundingClientRect();
+      return getComputedStyle(f).display !== 'none' && r.bottom <= innerHeight / 2;
+    });
+    verifier(`Héros (${ecran}) : hors du héros, vidéo et son arrêtés, le tatami reste le fond`, hors && tatami, JSON.stringify(await etat()));
+    await defiler(0);
+    verifier(`Héros (${ecran}) : retour au héros, la vidéo reprend`, await attendreEtat(e => e.joue && !e.apres, 4_000), JSON.stringify(await etat()));
+  }
+
+  // Lien vers une ancre : arrêt immédiat, avant même le défilement
+  const clic = await navigateur.evaluer(() => {
+    const v = document.querySelector('#accueil .hero-video');
+    const avant = !v.paused;
+    document.querySelector('#accueil .hero-cta a[href="#planning"]').click();
+    return { avant, apres: v.paused };
+  });
+  verifier('Héros : clic sur « Voir le planning », vidéo arrêtée immédiatement', clic.avant && clic.apres, JSON.stringify(clic));
+
+  // Pause choisie : la vidéo ne reprend pas toute seule au retour dans le héros
+  await defiler(0);
+  await attendreEtat(e => e.joue, 4_000);
+  await navigateur.evaluer(() => document.querySelector('.hero-lecture').click());
+  const enPause = await attendreEtat(e => e.pause && /lire/i.test(e.lecture), 1_000);
+  await defiler('#planning'); await sleep(300); await defiler(0); await sleep(600);
+  const resteEnPause = await etat();
+  await navigateur.evaluer(() => document.querySelector('.hero-lecture').click());
+  const relance = await attendreEtat(e => e.joue && /pause/i.test(e.lecture), 3_000);
+  verifier('Héros : bouton Pause / Lecture accessible, la pause choisie est respectée au retour',
+    enPause && resteEnPause.pause && relance, JSON.stringify({ enPause, resteEnPause, relance }));
+
+  // Ancre profonde : rien ne se lance hors du héros (ni image ni son)
+  await navigateur.ouvrir(base + '?arrivee=ancre#planning');
+  await sleep(1_500);
+  const profonde = await etat();
+  verifier('Héros : arrivée directe sur #planning, la vidéo ne se lance pas', profonde.pause && !profonde.src && profonde.y > 0, JSON.stringify(profonde));
+
+  // Retour arrière depuis une page intérieure vers l'accueil défilé : pas de son hors du héros
+  await navigateur.ouvrir(base);
+  await attendreEtat(e => e.joue, 6_000);
+  await defiler('#professeurs');
+  await attendreEtat(e => e.pause, 2_000);
+  await navigateur.evaluer(() => { location.href = document.querySelector('header .nav a[href="club/"]').href; });
+  await attendre(() => navigateur.evaluer(() => /\/club\/$/.test(location.pathname) && document.readyState === 'complete').catch(() => false), 5_000);
+  await navigateur.evaluer(() => history.back());
+  await attendre(() => navigateur.evaluer(() => !/\/club\/$/.test(location.pathname) && document.readyState === 'complete').catch(() => false), 5_000);
+  await sleep(1_500);
+  const retour = await etat();
+  verifier('Héros : navigation arrière vers l’accueil défilé, la vidéo reste arrêtée', retour && (retour.pause || !retour.src) && retour.y > 0, JSON.stringify(retour));
+
+  // Le navigateur refuse le son : lecture muette et commande explicite pour l'activer (aucun contournement)
+  const { identifier } = await navigateur.send('Page.addScriptToEvaluateOnNewDocument', { source: `
+    (() => { const jouer = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        return this.muted ? jouer.call(this) : Promise.reject(new DOMException('son refusé', 'NotAllowedError'));
+      }; })();` });
+  await navigateur.ouvrir(base);
+  const muet = await attendreEtat(e => e.joue && e.muet, 6_000);
+  verifier('Héros : son refusé par le navigateur, lecture muette avec le bouton « Activer le son »',
+    muet && /activer/i.test(muet.son), JSON.stringify(muet || await etat()));
+  await navigateur.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+
+  // Échec de la vidéo : affiche et contenu, commandes retirées, liens intacts
+  await navigateur.send('Network.setBlockedURLs', { urls: ['*jjb-hero-*.mp4'] });
+  await navigateur.ouvrir(base);
+  const echec = await attendre(() => navigateur.evaluer(() => document.documentElement.classList.contains('hero-echec') && {
+    commandes: document.querySelector('.hero-commandes').hidden,
+    affiche: Boolean(document.querySelector('.hero-video').getAttribute('poster')),
+    liens: document.querySelectorAll('#accueil .hero-cta a[href]').length,
+    menu: document.querySelectorAll('header .nav a[href]').length,
+  }), 6_000);
+  verifier('Héros : vidéo indisponible, affiche et liens conservés, commandes retirées',
+    echec && echec.commandes && echec.affiche && echec.liens === 2 && echec.menu === 5, JSON.stringify(echec));
+  await navigateur.send('Network.setBlockedURLs', { urls: [] });
+}
+
 async function parcours(navigateur, observateur, base, pages, complet) {
   const docs = [];
   for (const dimensions of complet ? VUES : [VUES[0]]) {
@@ -532,8 +664,12 @@ async function parcours(navigateur, observateur, base, pages, complet) {
         if (!chemin) {
           await indiquerMesures(navigateur, page);
           const poids = observateur.poids();
-          verifier(page + ' : moins de 5 Mo au chargement, vidéo comprise', poids > 0 && poids < 5_000_000,
+          verifier(page + ' : moins de 5 Mo reçus au chargement, vidéo comprise', poids > 0 && poids < 5_000_000,
             (poids / 1e6).toFixed(2) + ' Mo');
+          const videos = observateur.videos();
+          verifier(page + ' : vidéo du héros demandée et servie par parties (lecture en flux)',
+            videos.length === 1 && /jjb-hero-[0-9a-f]+\.mp4$/.test(videos[0].url) && videos[0].partiel,
+            JSON.stringify(videos.map(v => ({ ...v, url: v.url.split('/').pop() }))));
         }
         const violations = await navigateur.evaluer(() => window.__zteamViolationsCsp);
         verifier(page + ' : aucune erreur console ni violation CSP', !observateur.erreurs.size && !violations.length,
@@ -551,6 +687,7 @@ async function parcours(navigateur, observateur, base, pages, complet) {
     const externes = await liensInternes(docs, base, navigateur);
     await navigation(navigateur, base, pages.filter(p => p !== 'planning/'));
     await clavier(navigateur, base);
+    await heroVideo(navigateur, base);
     await mouvementReduit(navigateur, base, pages);
     if (args.has('--liens-externes')) await liensExternes(externes);
   }
