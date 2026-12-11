@@ -570,7 +570,7 @@ async function heroVideo(navigateur, base) {
       });
       return Boolean(dessus && cta.contains(dessus)) && !chevauche;
     });
-    await jusqua(6_600);
+    await jusqua(6_800); // séquence finie à 6 s après l'initialisation du script (chargé en defer)
     const apres = await opacites();
     verifier(`Héros (${ecran}) : titre en arc absent avant 5 s, projeté translucide entre 5 et 6 s, menu et boutons ensuite, boutons cliquables`,
       avant.titre < 0.05 && avant.entete < 0.05 && apres.titre >= 0.85 && apres.titre < 1 && apres.devise === 1 && apres.bas === 1 &&
