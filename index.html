@@ -63,22 +63,12 @@
 </div>
 <!-- /GABARIT:ENTETE -->
 
-<div class="dojo-fond" aria-hidden="true">
-  <picture class="dojo-plaque">
-    <source type="image/avif" media="(max-width: 768px)" srcset="video/dojo-mobile.avif">
-    <source type="image/webp" media="(max-width: 768px)" srcset="video/dojo-mobile.webp">
-    <source type="image/avif" srcset="video/dojo-1280.avif 1280w, video/dojo-1920.avif 1920w" sizes="100vw">
-    <img src="video/dojo-1920.webp" srcset="video/dojo-1280.webp 1280w, video/dojo-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async">
-  </picture>
-  <div class="dojo-lumiere"></div>
-  <div class="dojo-voile"></div>
+<!-- Vidéo de l'accueil (assets/js/hero-video.js) : une seule vidéo, fixée en fond de toute la page, muette sous le premier écran -->
+<div class="hero-media" aria-hidden="true">
+  <video class="hero-video" poster="video/jjb-hero-13e33a70-poster.webp" data-src="video/jjb-hero-faa57b13.mp4" playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" width="1280" height="720"></video>
 </div>
 <main id="contenu">
   <section class="hero" id="accueil" aria-labelledby="heroTitre">
-    <!-- Vidéo du héros (assets/js/hero-video.js) : chargée et lue seulement quand le héros est à l'écran -->
-    <div class="hero-media" aria-hidden="true">
-      <video class="hero-video" poster="video/jjb-hero-13e33a70-poster.webp" data-src="video/jjb-hero-13e33a70.mp4" playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" width="1280" height="720"></video>
-    </div>
     <div class="wrap hero-in">
       <h1 class="zt" id="heroTitre" aria-label="Z-TEAM">
         <svg viewBox="0 0 1000 290" aria-hidden="true" focusable="false">

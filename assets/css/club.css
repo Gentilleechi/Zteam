@@ -50,3 +50,7 @@
 
 .cours-grid .tag{color:var(--accent-text)}
 .page-hero h1{font-size:min(var(--t-3xl),6rem)}
+/* Photo de groupe : couleurs d'origine, groupe entier visible (aucun recadrage), place réservée par ses dimensions */
+.club-groupe{margin:clamp(28px,4vw,48px) 0 0;background:var(--ink-2);outline:1px solid var(--line)}
+.club-groupe img{width:100%;height:auto;aspect-ratio:1540/824}
+@media (max-width:540px){.club-groupe{margin-inline:calc(50% - 50vw);outline:0}}

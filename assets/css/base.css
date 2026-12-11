@@ -2,6 +2,18 @@
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--ink);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--header-h) + 12px)}
 body{margin:0;background:var(--ink);color:var(--paper);font:400 var(--t-md)/1.65 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+/* Pages intérieures (Club, Professeurs, Champions, Tarifs) : le tatami historique en fond fixe, sous un voile de contraste.
+   Image statique (aucune animation), chemins relatifs à ce fichier : valables à la racine comme sous /Zteam/. */
+body:not(.accueil){background:transparent}
+body:not(.accueil)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#17120d;
+  background-image:linear-gradient(rgba(8,8,10,.8),rgba(8,8,10,.88)),url("../../video/dojo-1920.webp");
+  background-image:linear-gradient(rgba(8,8,10,.8),rgba(8,8,10,.88)),image-set(url("../../video/dojo-1920.avif") type("image/avif"),url("../../video/dojo-1920.webp") type("image/webp"));
+  background-size:cover;background-position:50% 62%}
+@media (max-width:768px){
+  body:not(.accueil)::before{
+    background-image:linear-gradient(rgba(8,8,10,.8),rgba(8,8,10,.88)),url("../../video/dojo-mobile.webp");
+    background-image:linear-gradient(rgba(8,8,10,.8),rgba(8,8,10,.88)),image-set(url("../../video/dojo-mobile.avif") type("image/avif"),url("../../video/dojo-mobile.webp") type("image/webp"))}
+}
 img,video,svg{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:.2em}
 h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.02;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance;margin:0}

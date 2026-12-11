@@ -142,8 +142,8 @@ function lirePage(details) {
     if (image) refs.push({ valeur: image, clic: false });
   }
   const titres = liste('h1,h2,h3,h4,h5,h6').map(e => Number(e.tagName[1]));
-  const scene = document.querySelector('#accueil .hero-media video.hero-video');
-  const plaque = document.querySelector('.dojo-fond .dojo-plaque img');
+  const scene = document.querySelector('.hero-media video.hero-video');
+  const fondPage = getComputedStyle(document.body, '::before');
   const sections = liste('section');
   const derniere = sections.at(-1), footer = document.querySelector('footer.site-footer');
   return {
@@ -151,19 +151,22 @@ function lirePage(details) {
     refs,
     baseURI: document.baseURI,
     sections: sections.map(e => e.id),
+    // Pages intérieures : tatami historique en fond fixe (pseudo-élément du body), aucune vidéo dans la page
+    fondTatami: fondPage.position === 'fixed' && /dojo-(1920|mobile)\.(avif|webp)/.test(fondPage.backgroundImage),
+    nbVideos: document.querySelectorAll('video').length,
     footerApres: Boolean(derniere && footer && (derniere.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING)),
     nav: liens('header.site-header .nav a[href]'),
     retour: liens('main a[href]'),
     hero: {
       h1: textes('#accueil h1'),
       liens: liste('#accueil a[href]').map(a => ({ href: a.href, nom: a.textContent.trim() })),
-      // Vidéo JJB dans le héros (affiche, playsinline, commandes), tatami historique hors du héros, titre Z-TEAM en arc
+      // Vidéo JJB (affiche, playsinline, commandes), une seule, fixée en fond de toute la page ; titre Z-TEAM en arc
       video: Boolean(scene && /\.mp4$/.test(scene.dataset.src || '') && /\.webp$/.test(scene.getAttribute('poster') || '') &&
         scene.hasAttribute('playsinline') && scene.hasAttribute('loop') &&
         document.querySelector('#accueil .hero-commandes .hero-lecture') && document.querySelector('#accueil .hero-commandes .hero-son')),
-      separation: Boolean(plaque?.getAttribute('src') && !plaque.closest('#accueil') && !document.querySelector('.ouverture-video') &&
-        getComputedStyle(document.querySelector('.dojo-fond')).position === 'fixed' &&
-        getComputedStyle(document.querySelector('#accueil .hero-media')).position === 'absolute'),
+      separation: Boolean(scene && document.querySelectorAll('video').length === 1 && !document.querySelector('.ouverture-video,.dojo-fond') &&
+        !/samurai|galion/.test(document.documentElement.outerHTML) &&
+        getComputedStyle(document.querySelector('.hero-media')).position === 'fixed'),
       titre: Boolean(document.querySelector('#accueil h1.zt')?.textContent.trim() === 'Z-TEAM' &&
         document.querySelector('#accueil h1.zt svg textPath[href="#arcTop"]') &&
         /Anton/.test(document.querySelector('#accueil h1.zt svg text')?.getAttribute('font-family') || '')),
@@ -211,7 +214,7 @@ function contratAccueil(doc, base) {
     doc.hero.h1.length === 1 && vers(doc.hero.liens.map(l => l.href), 'tarifs/') &&
     doc.hero.liens.some(l => l.href === new URL('#planning', base).href && /voir le planning/i.test(l.nom)));
   verifier('Accueil : héros vidéo JJB (affiche, playsinline, boucle, commandes lecture et son)', doc.hero.video);
-  verifier('Accueil : séparation héros / tatami (vidéo dans le héros, tatami fixe hors du héros, ancienne ouverture absente)', doc.hero.separation);
+  verifier('Accueil : une seule vidéo, fixée en fond de toute la page (ni tatami, ni samouraï, ni galion à l’ouverture)', doc.hero.separation);
   verifier('Accueil : titre Z-TEAM en arc (textPath #arcTop, police Anton)', doc.hero.titre);
   verifier('Accueil : logo blanc dans la barre du haut', doc.hero.logoBlanc);
   verifier('Accueil : planning rendu avec filtres par assets/js/planning.js', doc.planning);
@@ -446,15 +449,14 @@ async function mouvementReduit(navigateur, base, pages) {
         const css = getComputedStyle(e);
         return Number(css.opacity) === 1 && css.clipPath === 'none' && css.transform === 'none';
       });
-      // Mouvement réduit : vidéo ni chargée ni lue (affiche seule, lecture sur action), tatami fixe, titre visible
-      const scene = document.querySelector('#accueil .hero-video');
-      const plaque = document.querySelector('.dojo-fond .dojo-plaque img');
+      // Mouvement réduit : vidéo ni chargée ni lue (affiche seule, lecture sur action), titre et navigation visibles d'emblée
+      const scene = document.querySelector('.hero-video');
       const titre = document.querySelector('#accueil h1.zt');
       const lecture = document.querySelector('#accueil .hero-lecture');
-      const affiche = Boolean(scene && plaque && plaque.complete && plaque.naturalWidth > 0 &&
-        !scene.currentSrc && scene.paused && scene.getAttribute('poster') &&
+      const affiche = Boolean(scene && !scene.currentSrc && scene.paused && scene.getAttribute('poster') &&
         lecture && !lecture.closest('[hidden]') && /lire/i.test(lecture.getAttribute('aria-label') || '') &&
-        titre && Number(getComputedStyle(titre).opacity) === 1);
+        titre && Number(getComputedStyle(titre).opacity) >= 0.85 &&
+        Number(getComputedStyle(document.querySelector('.site-header')).opacity) === 1);
       return {
         media: matchMedia('(prefers-reduced-motion: reduce)').matches,
         mouvement: document.getAnimations().some(a => Number(a.effect?.getTiming().duration) > 100 && a.playState === 'running'),
@@ -514,32 +516,51 @@ async function clavier(navigateur, base) {
   verifier('Clavier : le premier élément atteint avec Tab a un focus visible', visible);
 }
 
-// Héros vidéo JJB : lecture au premier écran, arrêt (son compris) hors du héros, reprise au retour, ancres profondes,
-// retour arrière, pause, lecture muette si le son est refusé, échec de la vidéo. Le tatami reste le fond des sections.
+// Vidéo de l'accueil : lecture au premier écran (son si autorisé), entrée du titre entre 5 et 6 s, son coupé au
+// défilement mais vidéo muette jusqu'au pied de page (même élément, jamais relancée), ancres, pause, onglet masqué,
+// sortie vers une autre page, retour arrière muet, son refusé, échec de la vidéo.
 async function heroVideo(navigateur, base) {
   const etat = () => navigateur.evaluer(() => {
-    const v = document.querySelector('#accueil .hero-video');
+    const v = document.querySelector('.hero-video');
     return v ? { joue: !v.paused && v.currentTime > 0.2, pause: v.paused, muet: v.muted, src: v.currentSrc, t: v.currentTime,
-      apres: document.documentElement.classList.contains('apres-hero'), y: scrollY,
+      apres: document.documentElement.classList.contains('apres-hero'), y: scrollY, nb: document.querySelectorAll('video').length,
       lecture: document.querySelector('.hero-lecture')?.getAttribute('aria-label'),
-      son: document.querySelector('.hero-son')?.textContent } : null;
+      son: document.querySelector('.hero-son')?.textContent, sonVisible: !document.querySelector('.hero-son')?.hidden } : null;
   });
   const attendreEtat = (test, delai = 8_000) => attendre(async () => { const e = await etat(); return e && test(e) ? e : null; }, delai);
+  // Page vierge entre deux ouvertures : l'ancienne page (et sa vidéo) est entièrement déchargée
+  const ouvrir = async url => { await navigateur.ouvrir('about:blank').catch(() => {}); await navigateur.ouvrir(url); };
   const defiler = cible => navigateur.evaluer(c => {
     document.documentElement.style.scrollBehavior = 'auto';
     if (c === 0) scrollTo(0, 0); else document.querySelector(c).scrollIntoView();
   }, cible);
+  // Instant (ms depuis l'ouverture de la page) atteint avant la mesure
+  const jusqua = ms => attendre(() => navigateur.evaluer(m => performance.now() >= m, ms), ms + 4_000);
+  const opacites = () => navigateur.evaluer(() => {
+    const o = s => Number(getComputedStyle(document.querySelector(s)).opacity);
+    return { t: Math.round(performance.now()), titre: o('#accueil .zt'), devise: o('.hero-motto'), bas: o('.hero-bas'), entete: o('.site-header') };
+  });
 
   for (const dimensions of [VUES[2], VUES[0]]) {
     const ecran = dimensions.width + ' px';
     await vue(navigateur, dimensions);
-    await navigateur.ouvrir(base);
+    await ouvrir(base);
     const depart = await attendreEtat(e => e.joue);
     verifier(`Héros (${ecran}) : la vidéo démarre seule au premier écran, avec le son si le navigateur l’autorise`,
-      depart && !depart.muet && /couper/i.test(depart.son), JSON.stringify(depart || await etat()));
-    await sleep(2_200);
-    const entree = await navigateur.evaluer(() => {
-      const visible = s => { const e = document.querySelector(s); return e && Number(getComputedStyle(e).opacity) === 1; };
+      depart && !depart.muet && /couper/i.test(depart.son) && depart.sonVisible, JSON.stringify(depart || await etat()));
+    // Commandes son et lecture au premier plan dès la lecture, avant la projection du titre (WCAG 1.4.2)
+    const commandesTot = await navigateur.evaluer(() => {
+      const c = document.querySelector('.hero-commandes'), s = document.querySelector('.hero-son'), r = s.getBoundingClientRect();
+      const dessus = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { t: Math.round(performance.now()), opacite: Number(getComputedStyle(c).opacity), cliquable: Boolean(dessus && s.contains(dessus)),
+        titre: Number(getComputedStyle(document.querySelector('#accueil .zt')).opacity) };
+    });
+    verifier(`Héros (${ecran}) : commandes son et pause visibles et cliquables dès le départ, avant le titre`,
+      commandesTot.t < 4_800 && commandesTot.opacite === 1 && commandesTot.cliquable && commandesTot.titre < 0.05, JSON.stringify(commandesTot));
+    // Entrée : la vidéo seule jusqu'à 5 s, puis titre en projection translucide, devise, menu, texte et boutons avant 6,5 s
+    await jusqua(4_600);
+    const avant = await opacites();
+    const cliquable = await navigateur.evaluer(() => {
       const cta = document.querySelector('#accueil .hero-cta .btn'), r = cta.getBoundingClientRect();
       const dessus = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
       const cmd = document.querySelector('.hero-commandes').getBoundingClientRect();
@@ -547,35 +568,42 @@ async function heroVideo(navigateur, base) {
         const q = b.getBoundingClientRect();
         return !(q.right <= cmd.left || q.left >= cmd.right || q.bottom <= cmd.top || q.top >= cmd.bottom);
       });
-      return { titre: visible('#accueil .zt'), devise: visible('.hero-motto'), bas: visible('.hero-bas'), entete: visible('.site-header'),
-        cliquable: Boolean(dessus && cta.contains(dessus)), chevauche };
+      return Boolean(dessus && cta.contains(dessus)) && !chevauche;
     });
-    verifier(`Héros (${ecran}) : titre en arc, devise, texte, boutons et menu affichés en moins de 2,5 s, boutons cliquables`,
-      entree.titre && entree.devise && entree.bas && entree.entete && entree.cliquable && !entree.chevauche, JSON.stringify(entree));
+    await jusqua(6_600);
+    const apres = await opacites();
+    verifier(`Héros (${ecran}) : titre en arc absent avant 5 s, projeté translucide entre 5 et 6 s, menu et boutons ensuite, boutons cliquables`,
+      avant.titre < 0.05 && avant.entete < 0.05 && apres.titre >= 0.85 && apres.titre < 1 && apres.devise === 1 && apres.bas === 1 &&
+      apres.entete === 1 && cliquable, JSON.stringify({ avant, apres, cliquable }));
 
+    // Défilement : son coupé, la même vidéo continue muette sous les sections, jusqu'au pied de page
+    const t0 = (await etat()).t;
     await defiler('#planning');
-    const hors = await attendreEtat(e => e.pause && e.apres, 2_000);
-    const tatami = await navigateur.evaluer(() => {
-      const f = document.querySelector('.dojo-fond'), r = document.querySelector('#accueil').getBoundingClientRect();
-      return getComputedStyle(f).display !== 'none' && r.bottom <= innerHeight / 2;
-    });
-    verifier(`Héros (${ecran}) : hors du héros, vidéo et son arrêtés, le tatami reste le fond`, hors && tatami, JSON.stringify(await etat()));
+    const planning = await attendreEtat(e => e.joue && e.muet && e.apres && !e.sonVisible, 2_000);
+    await defiler('footer.site-footer');
+    await sleep(1_200);
+    const pied = await etat();
+    verifier(`Héros (${ecran}) : au défilement, son coupé, la vidéo continue muette jusqu’au pied de page (un seul élément, sans redémarrage)`,
+      planning && pied.joue && pied.muet && pied.nb === 1 && pied.t > t0 && pied.src === depart?.src, JSON.stringify({ planning, pied }));
     await defiler(0);
-    verifier(`Héros (${ecran}) : retour au héros, la vidéo reprend`, await attendreEtat(e => e.joue && !e.apres, 4_000), JSON.stringify(await etat()));
+    const haut = await attendreEtat(e => !e.apres && e.sonVisible, 2_000);
+    verifier(`Héros (${ecran}) : retour en haut, la vidéo tourne toujours, le son ne revient pas seul (« Activer le son » proposé)`,
+      haut && haut.joue && haut.muet && /activer/i.test(haut.son), JSON.stringify(haut || await etat()));
   }
 
-  // Lien vers une ancre : arrêt immédiat, avant même le défilement
+  // Réactivation volontaire en haut, puis lien vers une ancre basse : son coupé immédiatement, la vidéo continue
+  await navigateur.evaluer(() => document.querySelector('.hero-son').click());
+  const sonRemis = await attendreEtat(e => !e.muet && e.joue, 2_000);
   const clic = await navigateur.evaluer(() => {
-    const v = document.querySelector('#accueil .hero-video');
-    const avant = !v.paused;
+    const v = document.querySelector('.hero-video');
     document.querySelector('#accueil .hero-cta a[href="#planning"]').click();
-    return { avant, apres: v.paused };
+    return { muet: v.muted, joue: !v.paused };
   });
-  verifier('Héros : clic sur « Voir le planning », vidéo arrêtée immédiatement', clic.avant && clic.apres, JSON.stringify(clic));
+  verifier('Héros : son réactivé par le visiteur en haut, clic sur « Voir le planning » → son coupé tout de suite, vidéo maintenue',
+    sonRemis && clic.muet && clic.joue, JSON.stringify({ sonRemis, clic }));
 
-  // Pause choisie : la vidéo ne reprend pas toute seule au retour dans le héros
+  // Pause choisie : respectée au défilement et au retour en haut
   await defiler(0);
-  await attendreEtat(e => e.joue, 4_000);
   await navigateur.evaluer(() => document.querySelector('.hero-lecture').click());
   const enPause = await attendreEtat(e => e.pause && /lire/i.test(e.lecture), 1_000);
   await defiler('#planning'); await sleep(300); await defiler(0); await sleep(600);
@@ -585,24 +613,62 @@ async function heroVideo(navigateur, base) {
   verifier('Héros : bouton Pause / Lecture accessible, la pause choisie est respectée au retour',
     enPause && resteEnPause.pause && relance, JSON.stringify({ enPause, resteEnPause, relance }));
 
-  // Ancre profonde : rien ne se lance hors du héros (ni image ni son)
-  await navigateur.ouvrir(base + '?arrivee=ancre#planning');
-  await sleep(1_500);
-  const profonde = await etat();
-  verifier('Héros : arrivée directe sur #planning, la vidéo ne se lance pas', profonde.pause && !profonde.src && profonde.y > 0, JSON.stringify(profonde));
+  // Onglet masqué (simulé) : suspension ; au retour, reprise muette sous le héros
+  await defiler('#planning');
+  await attendreEtat(e => e.apres, 1_500);
+  const masque = await navigateur.evaluer(async () => {
+    const v = document.querySelector('.hero-video');
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
+    document.dispatchEvent(new Event('visibilitychange'));
+    const suspendu = v.paused;
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' });
+    document.dispatchEvent(new Event('visibilitychange'));
+    await new Promise(r => setTimeout(r, 800));
+    return { suspendu, repris: !v.paused, muet: v.muted };
+  });
+  verifier('Héros : onglet masqué → vidéo suspendue ; onglet revenu → reprise muette', masque.suspendu && masque.repris && masque.muet, JSON.stringify(masque));
 
-  // Retour arrière depuis une page intérieure vers l'accueil défilé : pas de son hors du héros
-  await navigateur.ouvrir(base);
+  // Ancre profonde : la vidéo tourne en fond, muette, sans entrée de titre
+  await ouvrir(base + '?arrivee=ancre#planning');
+  const profonde = await attendreEtat(e => e.joue, 6_000);
+  const entreeFinie = await navigateur.evaluer(() => document.documentElement.classList.contains('entree-finie'));
+  verifier('Héros : arrivée directe sur #planning, vidéo muette en fond, contenus affichés d’emblée',
+    profonde && profonde.muet && profonde.y > 0 && profonde.apres && entreeFinie, JSON.stringify({ profonde: profonde || await etat(), entreeFinie }));
+
+  // Interaction pendant l'entrée : titre, menu et boutons affichés immédiatement
+  await ouvrir(base);
+  await navigateur.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+  await navigateur.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+  await sleep(150);
+  const interrompue = await opacites();
+  verifier('Héros : une interaction (Tab) met fin à l’entrée, titre et menu visibles immédiatement',
+    interrompue.t < 4_500 && interrompue.titre >= 0.85 && interrompue.entete === 1 && interrompue.bas === 1, JSON.stringify(interrompue));
+
+  // Vers une autre page : lecture et son coupés au clic ; la page intérieure ne demande aucune vidéo
+  await attendreEtat(e => e.joue, 6_000);
+  const sortie = await navigateur.evaluer(() => {
+    const v = document.querySelector('.hero-video');
+    document.querySelector('#accueil .hero-cta a[href="tarifs/"]').addEventListener('click', e => e.preventDefault(), { once: true });
+    document.querySelector('#accueil .hero-cta a[href="tarifs/"]').click();
+    return { pause: v.paused, muet: v.muted };
+  });
+  verifier('Héros : clic vers une autre page → lecture et son coupés immédiatement', sortie.pause && sortie.muet, JSON.stringify(sortie));
+
+  // Retour arrière depuis une page intérieure vers l'accueil défilé : jamais de son
+  await ouvrir(base);
   await attendreEtat(e => e.joue, 6_000);
   await defiler('#professeurs');
-  await attendreEtat(e => e.pause, 2_000);
+  await attendreEtat(e => e.muet && e.apres, 2_000);
   await navigateur.evaluer(() => { location.href = document.querySelector('header .nav a[href="club/"]').href; });
   await attendre(() => navigateur.evaluer(() => /\/club\/$/.test(location.pathname) && document.readyState === 'complete').catch(() => false), 5_000);
+  const club = await navigateur.evaluer(() => ({ videos: document.querySelectorAll('video').length,
+    medias: performance.getEntriesByType('resource').filter(r => /\.mp4/.test(r.name)).length }));
   await navigateur.evaluer(() => history.back());
   await attendre(() => navigateur.evaluer(() => !/\/club\/$/.test(location.pathname) && document.readyState === 'complete').catch(() => false), 5_000);
   await sleep(1_500);
   const retour = await etat();
-  verifier('Héros : navigation arrière vers l’accueil défilé, la vidéo reste arrêtée', retour && (retour.pause || !retour.src) && retour.y > 0, JSON.stringify(retour));
+  verifier('Héros : page Club sans vidéo ; retour arrière vers l’accueil défilé, la vidéo reste muette',
+    club.videos === 0 && club.medias === 0 && retour && retour.muet && retour.y > 0, JSON.stringify({ club, retour }));
 
   // Le navigateur refuse le son : lecture muette et commande explicite pour l'activer (aucun contournement)
   const { identifier } = await navigateur.send('Page.addScriptToEvaluateOnNewDocument', { source: `
@@ -610,7 +676,7 @@ async function heroVideo(navigateur, base) {
       HTMLMediaElement.prototype.play = function () {
         return this.muted ? jouer.call(this) : Promise.reject(new DOMException('son refusé', 'NotAllowedError'));
       }; })();` });
-  await navigateur.ouvrir(base);
+  await ouvrir(base);
   const muet = await attendreEtat(e => e.joue && e.muet, 6_000);
   verifier('Héros : son refusé par le navigateur, lecture muette avec le bouton « Activer le son »',
     muet && /activer/i.test(muet.son), JSON.stringify(muet || await etat()));
@@ -618,16 +684,34 @@ async function heroVideo(navigateur, base) {
 
   // Échec de la vidéo : affiche et contenu, commandes retirées, liens intacts
   await navigateur.send('Network.setBlockedURLs', { urls: ['*jjb-hero-*.mp4'] });
-  await navigateur.ouvrir(base);
+  await ouvrir(base);
   const echec = await attendre(() => navigateur.evaluer(() => document.documentElement.classList.contains('hero-echec') && {
     commandes: document.querySelector('.hero-commandes').hidden,
     affiche: Boolean(document.querySelector('.hero-video').getAttribute('poster')),
     liens: document.querySelectorAll('#accueil .hero-cta a[href]').length,
     menu: document.querySelectorAll('header .nav a[href]').length,
+    t: Math.round(performance.now()),
+    titre: Number(getComputedStyle(document.querySelector('#accueil .zt')).opacity),
+    entete: Number(getComputedStyle(document.querySelector('.site-header')).opacity),
   }), 6_000);
-  verifier('Héros : vidéo indisponible, affiche et liens conservés, commandes retirées',
-    echec && echec.commandes && echec.affiche && echec.liens === 2 && echec.menu === 5, JSON.stringify(echec));
+  await sleep(100); // fin de la frame en cours après l'arrêt des animations
+  const apresEchec = await opacites();
+  verifier('Héros : vidéo indisponible, affiche et liens conservés, commandes retirées, titre et menu affichés sans attendre',
+    echec && echec.commandes && echec.affiche && echec.liens === 2 && echec.menu === 5 && echec.t < 4_800 &&
+    apresEchec.titre >= 0.85 && apresEchec.entete === 1, JSON.stringify({ echec, apresEchec }));
   await navigateur.send('Network.setBlockedURLs', { urls: [] });
+
+  // Sans JavaScript : aucune séquence d'entrée, titre et navigation disponibles d'emblée, affiche seule
+  await navigateur.send('Emulation.setScriptExecutionDisabled', { value: true });
+  await ouvrir(base);
+  const sansJs = await navigateur.evaluer(() => {
+    const o = s => Number(getComputedStyle(document.querySelector(s)).opacity);
+    return { titre: o('#accueil .zt'), entete: o('.site-header'), bas: o('.hero-bas'),
+      affiche: Boolean(document.querySelector('.hero-video').getAttribute('poster')), src: document.querySelector('.hero-video').currentSrc };
+  }).catch(e => ({ erreur: e.message }));
+  await navigateur.send('Emulation.setScriptExecutionDisabled', { value: false });
+  verifier('Héros : sans JavaScript, titre, menu et boutons visibles d’emblée sur l’affiche, aucune vidéo chargée',
+    sansJs.titre >= 0.85 && sansJs.entete === 1 && sansJs.bas === 1 && sansJs.affiche && !sansJs.src, JSON.stringify(sansJs));
 }
 
 async function parcours(navigateur, observateur, base, pages, complet) {
@@ -670,6 +754,10 @@ async function parcours(navigateur, observateur, base, pages, complet) {
           verifier(page + ' : vidéo du héros demandée et servie par parties (lecture en flux)',
             videos.length === 1 && /jjb-hero-[0-9a-f]+\.mp4$/.test(videos[0].url) && videos[0].partiel,
             JSON.stringify(videos.map(v => ({ ...v, url: v.url.split('/').pop() }))));
+        } else if (chemin !== 'planning/') {
+          verifier(page + ' : tatami historique en fond, aucune vidéo demandée ni présente',
+            doc.fondTatami && doc.nbVideos === 0 && observateur.videos().length === 0,
+            JSON.stringify({ fond: doc.fondTatami, videos: doc.nbVideos, requetes: observateur.videos().length }));
         }
         const violations = await navigateur.evaluer(() => window.__zteamViolationsCsp);
         verifier(page + ' : aucune erreur console ni violation CSP', !observateur.erreurs.size && !violations.length,
