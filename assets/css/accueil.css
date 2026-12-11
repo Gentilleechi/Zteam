@@ -301,6 +301,23 @@ body.accueil{background:transparent}
 .hero-commandes button{min-height:44px;padding:0 14px;background:rgba(8,8,10,.62);color:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius);font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .2s,border-color .2s}
 .hero-commandes button:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
 @media (hover:hover) and (pointer:fine){.hero-commandes button:hover{background:rgba(8,8,10,.88);border-color:var(--paper)}}
+/* Portrait et écrans étroits (téléphone, tablette verticale) : la vidéo 16:9 est montrée entière, pleine largeur, à sa proportion.
+   Plus de rognage ni d'agrandissement (cover donnait ~26 % de la largeur à 3,9x : flou). Le reste du fond est noir (--ink).
+   La bande est calée sous l'en-tête, derrière le titre Z-TEAM ; texte et boutons du héros posent en dessous, sur le noir.
+   Hauteur réservée par aspect-ratio : aucun décalage de mise en page. L'affiche suit le même cadrage (object-fit:contain). */
+@media (max-aspect-ratio:1/1){
+  .hero-media{--bande-top:calc(max(var(--header-h,64px),12svh) + 10svh)}
+  /* Composition resserrée : titre, bande, texte et boutons forment un bloc, centré dans le premier écran (texte placé à la suite de la bande) */
+  .hero-in{grid-template-rows:auto auto auto;align-content:start;padding-top:10svh}
+  .hero-in .zt{margin-top:0;margin-block-start:calc(var(--bande-top) - var(--header-h,64px) - 16px - 10svh + 6px)}
+  .hero-bas{grid-row:3;margin-top:max(0px,calc(29vw - 18px))}
+  .hero-video{inset:auto;top:var(--bande-top);left:0;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--ink)}
+  /* Voile de la bande : mêmes teintes, bords fondus vers le noir (dégradés statiques, pas de blur) */
+  .hero-media::before{inset:auto;top:var(--bande-top);left:0;right:0;aspect-ratio:16/9;background:linear-gradient(to bottom,var(--ink) 0%,rgba(8,8,10,0) 16%,rgba(8,8,10,0) 84%,var(--ink) 100%),linear-gradient(to bottom,rgba(8,8,10,.45) 0%,rgba(8,8,10,.2) 40%,rgba(8,8,10,.3) 100%)}
+  .hero-echec .hero-media::before{background:linear-gradient(to bottom,var(--ink) 0%,rgba(8,8,10,0) 16%,rgba(8,8,10,0) 84%,var(--ink) 100%),rgba(8,8,10,.25)}
+  /* Texte du bas sur noir : le dégradé du héros reste, il sert de transition */
+  .hero::after{height:58%}
+}
 @media (max-width:540px){
   .hero{padding-bottom:calc(clamp(32px,6vh,72px) + 60px)}
   .hero-commandes{bottom:max(12px,env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px))}

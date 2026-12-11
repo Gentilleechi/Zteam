@@ -110,3 +110,14 @@ picture{display:contents}
 .brand small{font-size:11px;letter-spacing:.16em}
 @media (min-width:1024px){.brand img{width:60px}.site-header .brand b{font-size:26px}}
 .btn,.chip{touch-action:manipulation}
+
+/* Mobile : cibles tactiles ≥ 44 px, encoches des deux côtés, titres sur deux lignes sans collision (WCAG 2.5.8, web.dev) */
+.site-header .wrap{padding-right:max(clamp(16px,3vw,48px),env(safe-area-inset-right,0px))}
+.menu-panel{padding-right:max(20px,env(safe-area-inset-right,0px));padding-bottom:calc(var(--s-6) + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+.site-footer a{min-height:44px}
+.site-footer ul{gap:0}
+.footer-legal a{min-height:44px}
+@media (max-width:767px){
+  h1,h2,h3{line-height:1.1}
+  .page-hero h1{overflow-wrap:break-word}
+}
