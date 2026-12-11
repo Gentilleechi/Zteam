@@ -1,0 +1,7 @@
+AUTORISE=oui
+Source : « Brazilian Jiu Jitsu Highlights », publiée par Jakub Ceg (https://www.youtube.com/watch?v=USB_X-U2zZs).
+Périmètre : la vidéo intégrale ET sa bande-son, utilisées en fond de la page d'accueil du site du club
+(fichier video/jjb-hero-faa57b13.mp4 et son affiche dérivée), sur zteambjj.com et son miroir GitHub Pages.
+Confirmation : Hadi déclare disposer de l'autorisation pour la vidéo ainsi que pour la musique (confirmation écrite
+dans la session de travail du 11 décembre 2026). La pièce d'autorisation elle-même est conservée par le club, hors dépôt.
+Attribution conservée dans le pied de page du site.
