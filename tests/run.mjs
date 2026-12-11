@@ -21,6 +21,7 @@ const VUES = [
   { width: 390, height: 844, mobile: true },
   { width: 768, height: 1024, mobile: true },
   { width: 1440, height: 900, mobile: false },
+  { width: 360, height: 800, mobile: true },
 ];
 const ACCUEIL = ['accueil', 'jjb', 'histoire', 'planning', 'professeurs', 'champions', 'tarifs'];
 const HELLOASSO = 'https://www.helloasso.com/associations/a-m-j-boulogne-billancourt/adhesions/z-team-boulogne-adhesion-saison-2026-2027-2';
@@ -189,6 +190,8 @@ function lirePage(details) {
     ],
     debordement: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     ecran: innerWidth,
+    petitesCibles: liste('.site-footer a, .menu-toggle, .site-header .brand').map(e => [e, e.getBoundingClientRect()])
+      .filter(([e, r]) => r.width && r.height && r.height < 43.5).map(([e, r]) => (e.textContent.trim().slice(0, 20) || e.className) + ' ' + Math.round(r.height) + ' px'),
   };
 }
 
@@ -738,6 +741,8 @@ async function parcours(navigateur, observateur, base, pages, complet) {
         if (!complet) continue;
         verifier(page + ' : aucun débordement horizontal', doc.debordement <= 0 && doc.ecran === dimensions.width,
           `viewport ${doc.ecran} px, dépassement ${doc.debordement} px`);
+        if (dimensions.mobile) verifier(page + ' : cibles tactiles de l’en-tête et du pied de page ≥ 44 px (WCAG 2.5.8)',
+          !doc.petitesCibles.length, doc.petitesCibles.join(' | '));
         if (CAPTURES) await capture(navigateur, dimensions.width + '-' + (chemin.replace(/\/$/, '') || 'accueil'));
         if (dimensions === VUES[0]) {
           verifier(page + ' : contrôle de base des textes alternatifs, noms de liens et titres',
