@@ -709,10 +709,14 @@ async function heroVideo(navigateur, base) {
   await ouvrir(base);
   const sansJs = await navigateur.evaluer(() => {
     const o = s => Number(getComputedStyle(document.querySelector(s)).opacity);
-    return { titre: o('#accueil .zt'), entete: o('.site-header'), bas: o('.hero-bas'),
+    return { jours: document.querySelectorAll('#week details[open]').length,
+      seances: document.querySelectorAll('#week .ss time').length,
+      titre: o('#accueil .zt'), entete: o('.site-header'), bas: o('.hero-bas'),
       affiche: Boolean(document.querySelector('.hero-video').getAttribute('poster')), src: document.querySelector('.hero-video').currentSrc };
   }).catch(e => ({ erreur: e.message }));
   await navigateur.send('Emulation.setScriptExecutionDisabled', { value: false });
+  verifier('Planning : 24 créneaux sur sept jours ouverts sans JavaScript',
+    sansJs.jours === 7 && sansJs.seances === 24, JSON.stringify(sansJs));
   verifier('Héros : sans JavaScript, titre, menu et boutons visibles d’emblée sur l’affiche, aucune vidéo chargée',
     sansJs.titre >= 0.85 && sansJs.entete === 1 && sansJs.bas === 1 && sansJs.affiche && !sansJs.src, JSON.stringify(sansJs));
 }
