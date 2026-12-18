@@ -1,9 +1,10 @@
 // Menu mobile commun (lot Claude) : ouverture, Échap, défilement verrouillé, focus rendu au bouton.
 (() => {
-  document.documentElement.classList.add('js');
   const btn = document.querySelector('.menu-toggle'), panel = document.getElementById('menu-panel');
   if (!btn || !panel) return;
+  const fond = document.querySelectorAll('.skip, .site-header .wrap > :not(.menu-toggle), main, footer, .hero-media');
   const set = open => {
+    for (const element of fond) element.inert = open;
     btn.setAttribute('aria-expanded', String(open));
     btn.textContent = open ? 'Fermer' : 'Menu';
     panel.classList.toggle('open', open);
@@ -24,10 +25,11 @@
   // Passage en largeur bureau menu ouvert : on ferme et on libère le défilement
   matchMedia('(min-width: 1024px)').addEventListener('change', m => {
     if (m.matches && panel.classList.contains('open')) {
-      btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menu';
-      panel.classList.remove('open'); document.body.style.overflow = '';
+      set(false);
+      document.querySelector('.nav a')?.focus({ preventScroll: true });
     }
   });
+  document.documentElement.classList.add('menu-pret');
   // lien de la page courante
   const here = location.pathname.replace(/index\.html$/, '');
   for (const a of document.querySelectorAll('.nav a, .menu-panel a')) {

@@ -1,0 +1,137 @@
+/* Défilement immersif de l'accueil (sprint 04, lot Claude).
+   La page se construit au fil du défilement : chaque scène est liée à la position de défilement
+   (animation-timeline: view()/scroll()), sans script, sans librairie, défilement natif conservé.
+   - Navigateurs sans prise en charge (Firefox) : les révélations simples d'animations.js restent en place.
+   - prefers-reduced-motion: reduce : rien de ce fichier ne s'applique, la page est complète et immobile.
+   - Uniquement transform et opacity. Le planning et les tarifs restent sobres : l'information d'abord.
+   Chorégraphie : un seul mouvement par conteneur ; le titre de chaque section mène, le reste suit plus court,
+   les ornements ne font que fondre. Le décalage entre éléments vient de leur position dans la page
+   ou d'une plage de défilement décalée, jamais d'un délai en millisecondes. */
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 50%) {
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 0. Les révélations au chargement cèdent la place aux scènes liées au défilement :
+        aucun contenu n'attend un script pour devenir visible. */
+  html .reveal.reveal,
+  html .reveal-mask.reveal-mask { opacity: 1; transform: none; clip-path: none; transition: none; }
+  html .reveal-mask.reveal-mask img { transform: none; transition: none; }
+
+  @keyframes zi-monte   { from { opacity: 0; transform: translateY(var(--zi-d, 40px)); } to { opacity: 1; transform: none; } }
+  @keyframes zi-fondu   { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes zi-zoom    { from { transform: scale(var(--zi-z, 1.22)); } to { transform: none; } }
+  @keyframes zi-carte   { from { opacity: 0; transform: translateY(72px) scale(.94); } to { opacity: 1; transform: none; } }
+  @keyframes zi-gauche  { from { opacity: 0; transform: translateX(-14%); } to { opacity: 1; transform: none; } }
+  @keyframes zi-droite  { from { opacity: 0; transform: translateX(14%); } to { opacity: 1; transform: none; } }
+  @keyframes zi-derive  { from { transform: translateX(-10%); } to { transform: translateX(8%); } }
+  @keyframes zi-derive-inverse { from { transform: translateX(10%); } to { transform: translateX(-8%); } }
+  @keyframes zi-flotte  { from { transform: translateY(16%); } to { transform: translateY(-16%); } }
+  @keyframes zi-rail    { from { opacity: 0; transform: translateX(28%); } to { opacity: 1; transform: none; } }
+  @keyframes zi-hero-sortie { to { opacity: 0; transform: translateY(-8vh); } }
+  @keyframes zi-hero-titre  { to { transform: scale(1.3); } }
+  @keyframes zi-progres { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* Règle générale : tout bloc .reveal monte et apparaît pendant qu'il entre dans l'écran.
+     Il est en place quand il est entièrement visible ; remonter la page rejoue la scène à l'envers. */
+  .accueil .reveal {
+    animation: zi-monte linear both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 85%;
+  }
+
+  /* Fil de lecture : une barre rouge fine en haut de l'écran suit la progression dans la page. */
+  .accueil #contenu::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: 3px; z-index: 1000;
+    background: var(--accent); transform-origin: 0 50%; pointer-events: none;
+    animation: zi-progres linear both; animation-timeline: scroll(root block);
+  }
+
+  /* 1. Héros → la suite : en descendant, le titre Z-TEAM grandit (meneur) pendant que le bloc du héros
+        s'efface et remonte (même moment, même plage) : on entre dans le club. */
+  .accueil .hero { view-timeline: --zi-hero block; }
+  .accueil .hero-in {
+    animation: zi-hero-sortie linear both;
+    animation-timeline: --zi-hero;
+    animation-range: exit 10% exit 85%;
+  }
+  .accueil .hero .zt svg {
+    transform-origin: 50% 80%;
+    animation: zi-hero-titre linear both;
+    animation-timeline: --zi-hero;
+    animation-range: exit 0% exit 100%;
+  }
+
+  /* 2. En-têtes de section : un seul mouvement par conteneur. Le titre mène (plus long trajet),
+        le surtitre ne fait que fondre, le bouton suit plus court. */
+  .accueil .section-head.reveal { animation: none; }
+  .accueil .section-head .kicker { animation: zi-fondu linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  .accueil .section-head h2      { --zi-d: 72px; animation: zi-monte linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  .accueil .section-head .btn    { --zi-d: 24px; animation: zi-monte linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
+
+  /* 3. « Que se passe-t-il au sol ? » : les quatre cartes arrivent l'une après l'autre (leur position fait le décalage).
+        Sur téléphone, elles arrivent alternativement de gauche et de droite. Pas d'empilement collant :
+        avec un texte agrandi, une carte collée masquerait la fin de la précédente (revue Codex, sprint 04). */
+  .accueil .jjb-points li.reveal { animation-name: zi-carte; animation-range: entry 0% entry 100%; }
+  @media (max-width: 699px) {
+    .accueil .jjb-points li.reveal:nth-child(odd)  { animation-name: zi-gauche; animation-range: entry 0% entry 90%; }
+    .accueil .jjb-points li.reveal:nth-child(even) { animation-name: zi-droite; animation-range: entry 0% entry 90%; }
+  }
+
+  /* 4. Bandes plein écran (cours féminin, deux dojos) : les deux moitiés du titre se rejoignent,
+        le texte et le bouton suivent. La photo garde sa profondeur (accueil.css). */
+  .accueil .bande-txt.reveal { animation: none; }
+  .accueil .bande-txt h2 { animation: zi-gauche linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+  .accueil .bande-txt h2 em { display: inline-block; animation: zi-droite linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+  .accueil .bande-txt > :not(h2) { --zi-d: 24px; animation: zi-monte linear both; animation-timeline: view(); animation-range: entry 30% cover 45%; }
+
+  /* 5. Histoire : la photo se découvre en reculant (zoom arrière lié au défilement) ;
+        les trois chiffres s'assemblent l'un après l'autre. */
+  .accueil .histoire-ph img { --zi-z: 1.3; animation: zi-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+  .accueil .histoire-chiffres.reveal { animation: none; }
+  .accueil .histoire-chiffres > div { --zi-d: 48px; animation: zi-monte linear both; animation-timeline: view(); }
+  .accueil .histoire-chiffres > div:nth-child(1) { animation-range: entry 0% entry 70%; }
+  .accueil .histoire-chiffres > div:nth-child(2) { animation-range: entry 20% entry 90%; }
+  .accueil .histoire-chiffres > div:nth-child(3) { animation-range: entry 40% cover 30%; }
+
+  /* 6. Professeurs : Mehdi d'abord (plus grand trajet), puis les portraits en vague, chacun sur sa propre plage. */
+  .accueil .profs-grid > li.reveal { animation-name: zi-carte; }
+  .accueil .profs-grid > li:nth-child(1) { animation-range: entry 0% cover 30%; }
+  .accueil .profs-grid > li:nth-child(2) { animation-range: entry 0% entry 80%; }
+  .accueil .profs-grid > li:nth-child(3) { animation-range: entry 10% entry 90%; }
+  .accueil .profs-grid > li:nth-child(4) { animation-range: entry 20% entry 100%; }
+  .accueil .profs-grid > li:nth-child(5) { animation-range: entry 30% cover 25%; }
+  .accueil .profs-grid > li:nth-child(6) { animation-range: entry 40% cover 30%; }
+  .accueil .profs-grid figure img { --zi-z: 1.18; animation: zi-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+
+  /* 7. Champions : « 2× » et « Open » glissent en continu avec le défilement (calque rapide),
+        la grande photo recule, la petite flotte plus vite que la page : effet de profondeur. */
+  .accueil .champ-ed-chiffre { animation: zi-derive linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  .accueil .champ-ed-inverse .champ-ed-chiffre { animation-name: zi-derive-inverse; }
+  .accueil .champ-ed-grand img { --zi-z: 1.25; animation: zi-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+  .accueil .champ-ed-petit { animation: zi-flotte linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+
+  /* 8. La saison : les premières photos du rail arrivent de la droite en vague.
+        Le rail reste un défilement horizontal au doigt, à la souris et au clavier (pas de détournement du défilement). */
+  .accueil .saison { view-timeline: --zi-saison block; }
+  .accueil .saison-rail > li { animation: zi-rail linear both; animation-timeline: --zi-saison; }
+  .accueil .saison-rail > li:nth-child(1) { animation-range: entry 10% entry 70%; }
+  .accueil .saison-rail > li:nth-child(2) { animation-range: entry 20% entry 80%; }
+  .accueil .saison-rail > li:nth-child(3) { animation-range: entry 30% entry 90%; }
+  .accueil .saison-rail > li:nth-child(n+4) { animation-range: entry 40% entry 100%; }
+
+  /* 9. Planning et tarifs : pas de mise en scène, l'information est lue sans attendre.
+        La boîte des tarifs garde la règle générale (simple montée). */
+
+  /* 10. Clavier et liens directs : un élément qui reçoit le focus, ses ancêtres animés, et tout le contenu
+         de la section visée par une ancre (#professeurs…) s'affichent aussitôt en entier, sans animation.
+         !important : une animation en cours prime sinon sur toute déclaration ordinaire (revue Codex, sprint 04). */
+  .accueil :is(.reveal, .reveal-mask, .section-head > *, .bande-txt > *, .bande-txt h2 em, .histoire-chiffres > div,
+               .jjb-points li, .profs-grid > li, .profs-grid figure img, .saison-rail > li, .champ-ed-petit, .hero-in):focus-within,
+  .accueil :target,
+  .accueil :target :is(.reveal, .reveal-mask, .section-head > *, .bande-txt > *, .bande-txt h2 em, .histoire-chiffres > div,
+               .jjb-points li, .profs-grid > li, .profs-grid figure img, .saison-rail > li, .champ-ed-petit, .champ-ed-grand img,
+               .champ-ed-chiffre, .histoire-ph img) {
+    animation: none !important; opacity: 1 !important; transform: none !important;
+  }
+}
+}

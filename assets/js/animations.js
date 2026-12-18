@@ -3,7 +3,10 @@
   document.documentElement.classList.add('js');
   const els = document.querySelectorAll('.reveal, .reveal-mask');
   if (!els.length) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+  // Sur l'accueil, les navigateurs qui lient les animations au défilement prennent le relais (assets/css/immersif.css) :
+  // pas d'observateur, l'état final est posé tout de suite.
+  const scrollLie = document.body.classList.contains('accueil') && window.CSS && CSS.supports('animation-timeline: view()');
+  if (scrollLie || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
     els.forEach(el => el.classList.add('is-in')); return;
   }
   // Un .reveal-mask est entièrement masqué par son clip-path tant qu'il n'est pas révélé : Chrome le juge alors
