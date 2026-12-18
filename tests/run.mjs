@@ -552,11 +552,24 @@ async function heroVideo(navigateur, base) {
     const depart = await attendreEtat(e => e.joue);
     const source = await navigateur.evaluer(mobile => {
       const video = document.querySelector('.hero-video');
-      return new URL(mobile ? video.dataset.mobile : video.dataset.src, location.href).href;
+      return new URL(mobile ? video.dataset.mobile : (video.dataset.ecran || video.dataset.src), location.href).href;
     }, dimensions.mobile);
     verifier(`Héros (${ecran}) : lecture muette, source et commandes adaptées`,
       depart && depart.muet && depart.src === source && depart.sonVisible === !dimensions.mobile &&
       /activer/i.test(depart.son), JSON.stringify(depart || await etat()));
+    // Grand écran : l'extrait est muet ; « Activer le son » charge le film intégral, seul à porter la musique.
+    if (!dimensions.mobile) {
+      const integral = await navigateur.evaluer(() => {
+        const video = document.querySelector('.hero-video');
+        document.querySelector('.hero-son').click();
+        return new URL(video.dataset.src, location.href).href;
+      });
+      const sonore = await attendreEtat(e => e.src === integral && !e.muet);
+      verifier(`Héros (${ecran}) : « Activer le son » passe au film intégral, son actif`,
+        Boolean(sonore) && /couper/i.test(sonore.son), JSON.stringify(sonore || await etat()));
+      await ouvrir(base);
+      await attendreEtat(e => e.joue);
+    }
     const cliquable = await navigateur.evaluer(() => {
       const cta = document.querySelector('#accueil .hero-cta .btn'), r = cta.getBoundingClientRect();
       const dessus = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);

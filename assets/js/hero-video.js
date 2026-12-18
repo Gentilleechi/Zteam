@@ -1,4 +1,5 @@
-// Extrait muet sur téléphone, version intégrale avec son à la demande sur grand écran.
+// Extrait court et muet par défaut (téléphone : 704 px, ordinateur : 1280 px, ~3 à 4 Mo) ;
+// sur grand écran, « Activer le son » charge la version intégrale avec sa musique.
 (function () {
   'use strict';
   const html = document.documentElement;
@@ -56,7 +57,7 @@
     if (!video.hasAttribute('src')) {
       const mobile = matchMedia('(max-width: 1023px), (pointer: coarse) and (max-height: 600px)').matches;
       btnSon.hidden = mobile;
-      video.src = mobile ? video.dataset.mobile : video.dataset.src;
+      video.src = mobile ? video.dataset.mobile : (video.dataset.ecran || video.dataset.src);
     }
     if (video.paused) video.play().catch(libelles);
   }
@@ -73,6 +74,15 @@
     synchroniser();
   });
   btnSon.addEventListener('click', () => {
+    // Premier son demandé : on passe de l'extrait muet au film intégral (seule version avec musique).
+    if (video.muted && video.dataset.src && !video.currentSrc.endsWith(video.dataset.src)) {
+      video.src = video.dataset.src;
+      video.muted = false;
+      pauseChoisie = false;
+      video.play().catch(libelles);
+      libelles();
+      return;
+    }
     video.muted = !video.muted;
     libelles();
   });
