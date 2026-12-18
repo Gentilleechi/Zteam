@@ -190,8 +190,8 @@ function lirePage(details) {
     ],
     debordement: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     ecran: innerWidth,
-    petitesCibles: liste('.site-footer a, .menu-toggle, .site-header .brand').map(e => [e, e.getBoundingClientRect()])
-      .filter(([e, r]) => r.width && r.height && r.height < 43.5).map(([e, r]) => (e.textContent.trim().slice(0, 20) || e.className) + ' ' + Math.round(r.height) + ' px'),
+    petitesCibles: liste('.site-footer a, .menu-toggle, .site-header .brand, .chip, .pl-note a, .textlink, .day summary').map(e => [e, e.getBoundingClientRect()])
+      .filter(([e, r]) => r.width && r.height && (r.height < 43.5 || r.width < 43.5)).map(([e, r]) => (e.textContent.trim().slice(0, 20) || e.className) + ' ' + Math.round(r.height) + ' px'),
   };
 }
 
@@ -600,6 +600,7 @@ async function heroVideo(navigateur, base) {
 
   // Pause choisie : respectée au défilement et au retour en haut
   await defiler(0);
+  await attendreEtat(e => e.joue && !e.apres, 2_000);
   await navigateur.evaluer(() => document.querySelector('.hero-lecture').click());
   const enPause = await attendreEtat(e => e.pause && /lecture/i.test(e.lecture), 1_000);
   await defiler('#planning'); await sleep(300); await defiler(0); await sleep(600);
@@ -737,7 +738,7 @@ async function parcours(navigateur, observateur, base, pages, complet) {
         if (!complet) continue;
         verifier(page + ' : aucun débordement horizontal', doc.debordement <= 0 && doc.ecran === dimensions.width,
           `viewport ${doc.ecran} px, dépassement ${doc.debordement} px`);
-        if (dimensions.mobile) verifier(page + ' : cibles tactiles de l’en-tête et du pied de page ≥ 44 px (WCAG 2.5.8)',
+        if (dimensions.mobile) verifier(page + ' : cibles tactiles de navigation et du planning ≥ 44 px (WCAG 2.5.8)',
           !doc.petitesCibles.length, doc.petitesCibles.join(' | '));
         if (CAPTURES) await capture(navigateur, dimensions.width + '-' + (chemin.replace(/\/$/, '') || 'accueil'));
         if (dimensions === VUES[0]) {

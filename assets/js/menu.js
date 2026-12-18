@@ -1,6 +1,5 @@
 // Menu mobile commun (lot Claude) : ouverture, Échap, défilement verrouillé, focus rendu au bouton.
 (() => {
-  document.documentElement.classList.add('js');
   const btn = document.querySelector('.menu-toggle'), panel = document.getElementById('menu-panel');
   if (!btn || !panel) return;
   const fond = document.querySelectorAll('.skip, .site-header .wrap > :not(.menu-toggle), main, footer, .hero-media');
