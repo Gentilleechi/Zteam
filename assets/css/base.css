@@ -36,7 +36,7 @@ ul,ol{margin:0;padding:0}
 .section-head{display:grid;gap:var(--s-4);margin-bottom:clamp(32px,5vw,56px);max-width:70ch}
 
 /* Boutons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:700 var(--t-sm)/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:var(--radius);cursor:pointer;transition:background .2s,border-color .2s,transform .2s var(--ease-out)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:700 var(--t-sm)/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:var(--radius);cursor:pointer;transition:transform .2s var(--ease-out)}
 .btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
 .btn:active{transform:scale(.97)}
 .btn.ghost{background:transparent;border-color:var(--line-strong);color:var(--paper)}
@@ -55,7 +55,7 @@ ul,ol{margin:0;padding:0}
 .brand b{font:400 22px/1 var(--f-display);letter-spacing:.12em}
 .brand small{display:block;margin-top:3px;font:700 9px/1.2 var(--f-body);letter-spacing:.22em;color:var(--paper-mute)}
 .nav{display:none;gap:clamp(14px,2vw,28px)}
-.nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--paper-dim);transition:color .2s}
+.nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--paper-dim)}
 .nav a:hover,.nav a[aria-current="page"]{color:var(--paper)}
 .nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--accent)}
 .header-cta{display:none}
@@ -76,7 +76,7 @@ ul,ol{margin:0;padding:0}
 @media (min-width:768px){.footer-grid{grid-template-columns:1.2fr 1fr 1fr 1fr}}
 .site-footer h2{font-size:var(--t-lg);letter-spacing:.06em;color:var(--paper);margin-bottom:var(--s-4)}
 .site-footer ul{list-style:none;display:grid;gap:6px}
-.site-footer a{text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+.site-footer a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .site-footer a:hover{color:var(--paper)}
 .site-footer address{font-style:normal;display:grid;gap:var(--s-4)}
 .site-footer address b{color:var(--paper);display:block}
@@ -91,7 +91,7 @@ ul,ol{margin:0;padding:0}
 .reveal-mask.is-in img{transform:none}
 html:not(.js) .reveal,html:not(.js) .reveal-mask{opacity:1;transform:none;clip-path:none}
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  *,*::before,*::after{transition-delay:0s !important;animation-delay:0s !important;animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
   .reveal,.reveal.is-in,.reveal-mask,.reveal-mask.is-in,.reveal-mask img,.reveal-mask.is-in img{opacity:1;transform:none;clip-path:none}
 }
 
@@ -114,10 +114,23 @@ picture{display:contents}
 /* Mobile : cibles tactiles ≥ 44 px, encoches des deux côtés, titres sur deux lignes sans collision (WCAG 2.5.8, web.dev) */
 .site-header .wrap{padding-right:max(clamp(16px,3vw,48px),env(safe-area-inset-right,0px))}
 .menu-panel{padding-right:max(20px,env(safe-area-inset-right,0px));padding-bottom:calc(var(--s-6) + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
-.site-footer a{min-height:44px}
 .site-footer ul{gap:0}
 .footer-legal a{min-height:44px}
 @media (max-width:767px){
   h1,h2,h3{line-height:1.1}
   .page-hero h1{overflow-wrap:break-word}
+}
+
+/* Sans gestionnaire de menu, les liens restent dans le flux. */
+@media (width < 1024px){
+  html:not(.menu-pret) .menu-toggle{display:none}
+  html:not(.menu-pret) .site-header{position:relative;height:auto;background:var(--ink)}
+  html:not(.menu-pret) .site-header .wrap{flex-wrap:wrap;gap:4px;padding-block:8px}
+  html:not(.menu-pret) .nav{display:flex;flex-wrap:wrap;gap:0 16px;width:100%}
+}
+.pl-note a{display:inline-flex;align-items:center;min-height:44px}
+:is(.reveal,.reveal-mask):is(:focus-within,:target),
+a:focus-within .reveal-mask,:target .reveal-mask,
+:target .reveal,.reveal-mask:focus-within img{
+  opacity:1;transform:none;clip-path:none;transition:none !important
 }
