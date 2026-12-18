@@ -134,3 +134,8 @@ a:focus-within .reveal-mask,:target .reveal-mask,
 :target .reveal,.reveal-mask:focus-within img{
   opacity:1;transform:none;clip-path:none;transition:none !important
 }
+
+/* Texte agrandi (police du navigateur à 200 %, écran de 320 px) : le pied de page ne déborde plus ;
+   les blocs peuvent rétrécir sous la largeur de leur plus long mot, les longues adresses se coupent. */
+.site-footer :is(.wrap,.wrap *){min-width:0}
+.site-footer :is(a,h2,address,p,li){overflow-wrap:anywhere}

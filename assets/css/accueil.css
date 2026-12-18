@@ -358,3 +358,7 @@ body.accueil{background:transparent}
 }
 /* B3 : sous le héros, la vidéo (à l'arrêt) reste un fond discret : plus de filigrane ni de plans lumineux derrière les textes. */
 .hero-media::after{background:rgba(8,8,10,.88)}
+/* Texte agrandi (200 %) à 320 px : aucun bloc de l'accueil ne force de défilement horizontal
+   (WCAG 1.4.10) ; les très grands titres peuvent couper un mot plutôt que de sortir de l'écran. */
+.accueil main :is(.wrap,.wrap *):not(a,button,summary,.chip){min-width:0}
+.accueil main :is(h2,h3,dd,.kicker,.champ-ed-chiffre,.pl-facts b,.pl-facts span){overflow-wrap:anywhere}
