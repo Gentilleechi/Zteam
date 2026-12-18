@@ -69,18 +69,12 @@
   .accueil .section-head .btn    { --zi-d: 24px; animation: zi-monte linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
 
   /* 3. « Que se passe-t-il au sol ? » : les quatre cartes arrivent l'une après l'autre (leur position fait le décalage).
-        Sur téléphone, elles s'empilent : chaque carte se pose sur la précédente en haut de l'écran. */
+        Sur téléphone, elles arrivent alternativement de gauche et de droite. Pas d'empilement collant :
+        avec un texte agrandi, une carte collée masquerait la fin de la précédente (revue Codex, sprint 04). */
   .accueil .jjb-points li.reveal { animation-name: zi-carte; animation-range: entry 0% entry 100%; }
-  @media (max-width: 699px) and (min-height: 600px) {
-    .accueil .jjb-points { background: none; border: 0; gap: 14px; }
-    .accueil .jjb-points li {
-      position: sticky; top: calc(var(--header-h, 64px) + 12px);
-      background: #0e0e11; border: 1px solid var(--line);
-      box-shadow: 0 -18px 40px rgba(0, 0, 0, .55);
-    }
-    .accueil .jjb-points li:nth-child(2) { top: calc(var(--header-h, 64px) + 24px); }
-    .accueil .jjb-points li:nth-child(3) { top: calc(var(--header-h, 64px) + 36px); }
-    .accueil .jjb-points li:nth-child(4) { top: calc(var(--header-h, 64px) + 48px); }
+  @media (max-width: 699px) {
+    .accueil .jjb-points li.reveal:nth-child(odd)  { animation-name: zi-gauche; animation-range: entry 0% entry 90%; }
+    .accueil .jjb-points li.reveal:nth-child(even) { animation-name: zi-droite; animation-range: entry 0% entry 90%; }
   }
 
   /* 4. Bandes plein écran (cours féminin, deux dojos) : les deux moitiés du titre se rejoignent,
@@ -127,5 +121,17 @@
 
   /* 9. Planning et tarifs : pas de mise en scène, l'information est lue sans attendre.
         La boîte des tarifs garde la règle générale (simple montée). */
+
+  /* 10. Clavier et liens directs : un élément qui reçoit le focus, ses ancêtres animés, et tout le contenu
+         de la section visée par une ancre (#professeurs…) s'affichent aussitôt en entier, sans animation.
+         !important : une animation en cours prime sinon sur toute déclaration ordinaire (revue Codex, sprint 04). */
+  .accueil :is(.reveal, .reveal-mask, .section-head > *, .bande-txt > *, .bande-txt h2 em, .histoire-chiffres > div,
+               .jjb-points li, .profs-grid > li, .profs-grid figure img, .saison-rail > li, .champ-ed-petit, .hero-in):focus-within,
+  .accueil :target,
+  .accueil :target :is(.reveal, .reveal-mask, .section-head > *, .bande-txt > *, .bande-txt h2 em, .histoire-chiffres > div,
+               .jjb-points li, .profs-grid > li, .profs-grid figure img, .saison-rail > li, .champ-ed-petit, .champ-ed-grand img,
+               .champ-ed-chiffre, .histoire-ph img) {
+    animation: none !important; opacity: 1 !important; transform: none !important;
+  }
 }
 }
