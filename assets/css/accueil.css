@@ -5,12 +5,12 @@
 /* 1. Héros : la vidéo JJB occupe le premier écran puis reste le fond fixe de toute la page (voir fin du fichier) */
 body.accueil{background:transparent}
 
-.hero{position:relative;min-height:100svh;display:grid;align-items:stretch;padding-block:calc(var(--header-h) + 16px) clamp(32px,6vh,72px)}
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;gap:16px;padding-block:calc(var(--header-h) + 16px) max(16px,env(safe-area-inset-bottom))}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:62%;z-index:-1;background:linear-gradient(to top,rgba(8,8,10,.92) 0%,rgba(8,8,10,.7) 42%,rgba(8,8,10,0) 100%);pointer-events:none}
 .hero-in{display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;text-align:center}
-.zt{width:min(100%,980px);margin:clamp(8px,4vh,48px) auto 0;line-height:0}
+.zt{width:min(100%,980px);margin:clamp(8px,4svh,48px) auto 0;line-height:0}
 .zt svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 24px rgba(0,0,0,.55))}
-.hero-motto{margin-top:clamp(4px,1vh,12px);font:400 clamp(.85rem,.7rem + .6vw,1.25rem)/1 var(--f-display);letter-spacing:.42em;text-transform:uppercase;color:var(--paper);text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.hero-motto{margin-top:clamp(4px,1svh,12px);font:400 clamp(.85rem,.7rem + .6vw,1.25rem)/1 var(--f-display);letter-spacing:.42em;text-transform:uppercase;color:var(--paper);text-shadow:0 2px 10px rgba(0,0,0,.8)}
 .hero-bas{grid-row:4;display:grid;gap:clamp(12px,2vw,20px);justify-items:center;max-width:60ch}
 .hero-bas .kicker{justify-content:center}
 .hero-sub{font-size:var(--t-lg);font-weight:500;color:var(--paper);text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.6)}
@@ -45,6 +45,7 @@ body.accueil{background:transparent}
 .histoire-txt p:not(.kicker):not(.lead){color:var(--paper-dim);max-width:60ch}
 .histoire-chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0;width:100%;border-top:1px solid var(--line);padding-top:20px}
 .histoire-chiffres dt{font:700 var(--t-xs)/1.3 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--paper-mute)}
+@media (max-width:400px){.histoire-chiffres{grid-template-columns:1fr 1fr}.histoire-chiffres div:last-child{grid-column:1/-1}}
 .histoire-chiffres dd{margin:6px 0 0;font:400 var(--t-xl)/1 var(--f-display)}
 
 /* 4. Planning */
@@ -56,18 +57,22 @@ body.accueil{background:transparent}
 .pl-facts b{font:400 var(--t-xl)/1 var(--f-display);color:var(--paper)}
 .pl-facts span{font:700 var(--t-xs)/1.3 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--paper-mute)}
 .pl-bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px 0;border-block:1px solid var(--line);margin-bottom:24px}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px;max-width:100%}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);background:transparent;color:var(--paper-dim);border-radius:999px;font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.pl-bar[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+.chip{flex:none;min-width:44px;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);background:transparent;color:var(--paper-dim);border-radius:999px;font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .chip:hover{color:var(--paper);border-color:var(--paper)}
 .chip[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .pl-count{font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--paper-dim)}
 .week{display:grid;gap:0}
-.day{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding:14px 0}
+.day{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding:14px 0}
 .day h3{font-size:var(--t-md);letter-spacing:.1em;padding-top:4px}
-.day h3 small{display:block;margin-top:6px;font:700 10px/1 var(--f-body);letter-spacing:.14em;color:var(--accent);min-height:10px}
+.day h3 small{display:block;margin-top:6px;font:700 .6875rem/1.2 var(--f-body);letter-spacing:.14em;color:var(--accent);min-height:.825rem}
 .day.today h3{color:var(--accent-text)}
-.day.empty{display:none}
+.day summary{display:flex;align-items:center;min-height:44px;cursor:pointer;list-style:none}
+.day summary::-webkit-details-marker{display:none}
+.day summary::after{content:"+";margin-left:auto}
+.day[open] summary::after{content:"−"}
+.day::details-content{min-width:0}
 .slots{display:grid;gap:8px}
 @media (min-width:600px){.slots{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
 .ss{--c:var(--paper);display:grid;gap:4px;padding:12px 14px;background:var(--ink-2);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:var(--radius)}
@@ -106,7 +111,7 @@ body.accueil{background:transparent}
 
 /* 7. Tarifs */
 .tarifs-box{display:grid;gap:32px;padding:clamp(28px,5vw,64px);border:1px solid var(--line-strong);background:linear-gradient(135deg,rgba(23,23,27,.9),rgba(8,8,10,.84))}
-@media (min-width:900px){.tarifs-box{grid-template-columns:minmax(0,1.5fr) auto;align-items:end}}
+@media (min-width:1100px){.tarifs-box{grid-template-columns:minmax(0,1fr) minmax(0,20rem);align-items:end}.tarifs-cta{flex-direction:column}}
 .tarifs-box h2{margin-top:16px}
 .tarifs-box .lead{margin-top:16px}
 .tarifs-cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -142,7 +147,7 @@ body.accueil{background:transparent}
 .pl-cta{margin-top:28px}
 
 /* ---- Revue design V2 (agent design, 6 déc. 2026) ---- */
-@media (prefers-reduced-motion:no-preference){.reveal:not(.is-in){transform:translateY(12px)}.reveal{transition-duration:.5s}}
+@media (prefers-reduced-motion:no-preference){.reveal:not(.is-in):not(:focus-within,:target){transform:translateY(12px)}.reveal{transition-duration:.5s}}
 /* 3. Professeurs : Mehdi sur sa propre ligne (photo + texte), les cinq autres alignés par le haut */
 .profs-grid{align-items:start}
 .profs-grid .mehdi-txt{color:var(--paper-dim);max-width:46ch;font-size:var(--t-md)}
@@ -157,12 +162,20 @@ body.accueil{background:transparent}
 .accueil:not(.scrolled) .header-cta{background:transparent;border-color:var(--line-strong)}
 /* 5. Mobile : chiffres du planning sans chevauchement ; planning plus compact */
 .pl-facts{column-gap:12px}
-.pl-facts span{hyphens:auto;overflow-wrap:anywhere}
-@media (max-width:479px){.pl-facts span{letter-spacing:.06em;font-size:11px}}
-@media (max-width:599px){.day{grid-template-columns:64px minmax(0,1fr);padding:10px 0}.ss{padding:10px 12px;gap:2px}}
+@media (width < 600px){
+  .pl-facts{grid-template-columns:1fr;gap:8px;padding-top:12px}
+  .pl-facts div{grid-template-columns:4.5rem 1fr;align-items:center;padding:0}
+  .pl-facts b{font-size:1.75rem}
+  .pl-facts span{font-size:.75rem;letter-spacing:.06em}
+  .day{display:block;padding:4px 0}
+  .day h3{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:0}
+  .day h3 small{margin:0}
+  .chip{padding-inline:10px;letter-spacing:.04em}
+  .ss{padding:10px 12px;gap:2px}
+}
 /* 6. Composition de l'ouverture */
-.zt{margin-top:clamp(24px,7vh,72px)}
-@media (max-width:540px){.zt{width:calc(100% + 24px);margin:10vh -12px 0}}
+.zt{margin-top:clamp(24px,7svh,72px)}
+@media (max-width:540px){.zt{width:calc(100% + 24px);margin:10svh -12px 0}}
 .hero-motto{font-size:clamp(.95rem,.8rem + .6vw,1.35rem);letter-spacing:.34em;padding:8px 18px;background:radial-gradient(closest-side,rgba(8,8,10,.6),transparent);text-shadow:0 0 2px rgba(0,0,0,.9),0 2px 12px rgba(0,0,0,.85)}
 /* 7. Le rouge réservé au titre Z-TEAM, au prix et au planning ; petits chiffres rouges au contraste AA */
 .jjb h2 em,.histoire h2 em,.profs h2 em,.champs h2 em{color:var(--silver)}
@@ -248,7 +261,7 @@ body.accueil{background:transparent}
 
 /* ---- Sprint 03, revue design ---- */
 /* R3 : respiration sous la devise */
-.hero-motto{margin-bottom:clamp(16px,4vh,40px)}
+.hero-motto{margin-bottom:clamp(16px,4svh,40px)}
 /* R4 : le chiffre géant chevauche réellement la photo */
 @media (min-width:900px){.champ-ed-chiffre{margin-left:calc(-1*clamp(120px,14vw,220px))}.champ-ed-inverse .champ-ed-chiffre{margin-left:0;margin-right:calc(-1*clamp(120px,14vw,220px))}}
 @media (max-width:899px){.champ-ed-chiffre{margin-top:-.62em;position:relative}}
@@ -291,14 +304,13 @@ body.accueil{background:transparent}
 /* Contraste : voile léger au premier écran, plus dense en haut (navigation) et en bas (texte et boutons) ;
    sous le héros, un second voile (opacité seule) assombrit la vidéo pour garder les contenus lisibles */
 .hero-media::before,.hero-media::after{content:"";position:absolute;inset:0;pointer-events:none}
-.hero-media::before{background:linear-gradient(to bottom,rgba(8,8,10,.62) 0%,rgba(8,8,10,.18) 26%,rgba(8,8,10,.22) 55%,rgba(8,8,10,.5) 100%)}
-.hero-media::after{background:rgba(8,8,10,.72);opacity:0;transition:opacity .6s var(--ease-out)}
+.hero-media::before{z-index:1;background:linear-gradient(to bottom,rgba(8,8,10,.62) 0%,rgba(8,8,10,.18) 26%,rgba(8,8,10,.22) 55%,rgba(8,8,10,.5) 100%)}
+.hero-media::after{z-index:2;background:rgba(8,8,10,.72);opacity:0;transition:opacity .6s var(--ease-out)}
 .apres-hero .hero-media::after{opacity:1}
 .hero-echec .hero-media::before{background:rgba(8,8,10,.35)}
-/* Commandes de la vidéo : fixées en bas à droite sur toute la page, jamais par-dessus les boutons du héros */
-.hero-commandes{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:40;display:flex;gap:8px}
+.hero-commandes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .hero-commandes[hidden]{display:none}
-.hero-commandes button{min-height:44px;padding:0 14px;background:rgba(8,8,10,.62);color:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius);font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .2s,border-color .2s}
+.hero-commandes button{min-height:44px;padding:0 14px;background:rgba(8,8,10,.62);color:var(--paper);border:1px solid var(--line-strong);border-radius:var(--radius);font:700 var(--t-xs)/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hero-commandes button:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
 @media (hover:hover) and (pointer:fine){.hero-commandes button:hover{background:rgba(8,8,10,.88);border-color:var(--paper)}}
 /* Portrait et écrans étroits (téléphone, tablette verticale) : la vidéo 16:9 est montrée entière, pleine largeur, à sa proportion.
@@ -306,10 +318,10 @@ body.accueil{background:transparent}
    La bande est calée sous l'en-tête, derrière le titre Z-TEAM ; texte et boutons du héros posent en dessous, sur le noir.
    Hauteur réservée par aspect-ratio : aucun décalage de mise en page. L'affiche suit le même cadrage (object-fit:contain). */
 @media (max-aspect-ratio:1/1){
-  .hero-media{--bande-top:calc(max(var(--header-h,64px),12svh) + 10svh)}
+  .hero-media,.hero{--bande-top:calc(max(var(--header-h,64px),12svh) + 10svh)}
   /* Composition resserrée : titre, bande, texte et boutons forment un bloc, centré dans le premier écran (texte placé à la suite de la bande) */
-  .hero-in{grid-template-rows:auto auto auto;align-content:start;padding-top:10svh}
-  .hero-in .zt{margin-top:0;margin-block-start:calc(var(--bande-top) - var(--header-h,64px) - 16px - 10svh + 6px)}
+  .hero-in{grid-template-rows:auto auto auto;align-content:start;padding-top:calc(var(--bande-top) - var(--header-h) - 10px)}
+  .hero-in .zt{margin:0 auto}
   .hero-bas{grid-row:3;margin-top:max(0px,calc(29vw - 18px))}
   .hero-video{inset:auto;top:var(--bande-top);left:0;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--ink)}
   /* Voile de la bande : mêmes teintes, bords fondus vers le noir (dégradés statiques, pas de blur) */
@@ -318,26 +330,18 @@ body.accueil{background:transparent}
   /* Texte du bas sur noir : le dégradé du héros reste, il sert de transition */
   .hero::after{height:58%}
 }
-@media (max-width:540px){
-  .hero{padding-bottom:calc(clamp(32px,6vh,72px) + 60px)}
-  .hero-commandes{bottom:max(12px,env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px))}
-}
-/* Arrivée : la vidéo seule pendant cinq secondes, puis le titre en arc se projette, légèrement translucide
-   (5,0 → 5,8 s) ; la devise, la navigation, le texte et les boutons suivent dans la même séquence (≤ 6 s après l'initialisation du script).
-   Opacité et transform seulement ; tout reste cliquable et atteignable au clavier pendant l'entrée.
-   La moindre interaction (ou une arrivée sur une ancre) ajoute .entree-finie et affiche tout immédiatement.
-   La séquence n'existe que si le script s'est initialisé (.hero-js) : sans JS, titre et navigation sont là d'emblée.
-   Les commandes Lecture/Pause et son ne sont jamais retardées : le son automatique se coupe dès la première seconde. */
+/* Seul le titre décoratif entre en scène. */
 @keyframes hero-projection{from{opacity:0;transform:scale(1.12)}to{opacity:.9;transform:none}}
-@keyframes hero-monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes hero-apparait{from{opacity:0}to{opacity:1}}
 .hero .zt{opacity:.9}
 @media (prefers-reduced-motion:no-preference){
-  .hero-js .hero .zt{transform-origin:50% 60%;animation:hero-projection .8s cubic-bezier(.16,1,.3,1) 5s both}
-  .hero-js .hero-motto{animation:hero-monte .45s cubic-bezier(.16,1,.3,1) 5.35s both}
-  .hero-js .accueil .site-header{animation:hero-apparait .4s ease-out 5.45s both}
-  .hero-js .hero-bas{animation:hero-monte .45s cubic-bezier(.16,1,.3,1) 5.5s both}
-  .hero-js.entree-finie .hero .zt,.hero-js.entree-finie .hero-motto,.hero-js.entree-finie .accueil .site-header,.hero-js.entree-finie .hero-bas,
-  .hero-js .accueil .site-header:focus-within,.hero-js .hero-bas:focus-within{animation:none}
+  .hero-js:not(.entree-finie) .hero .zt{transform-origin:50% 60%;animation:hero-projection .8s cubic-bezier(.16,1,.3,1) both}
 }
 .hero-commandes button[hidden]{display:none}
+@media (max-width:540px) and (max-height:740px) and (orientation:portrait){
+  .hero-media,.hero{--bande-top:calc(var(--header-h) + 32px)}
+  .hero-in{padding-top:16px}
+  .hero-motto{margin-bottom:8px}
+  .hero-bas{margin-top:max(12px,calc(26vw - 24px))}
+  .hero-sub{font-size:1rem}
+  .hero-cta .btn{padding-inline:10px;letter-spacing:.07em}
+}

@@ -63,9 +63,9 @@
 </div>
 <!-- /GABARIT:ENTETE -->
 
-<!-- Vidéo de l'accueil (assets/js/hero-video.js) : une seule vidéo, fixée en fond de toute la page, muette sous le premier écran -->
+<!-- Vidéo de l'accueil (assets/js/hero-video.js) : une seule vidéo, fixée en fond de toute la page, en pause hors du héros -->
 <div class="hero-media" aria-hidden="true">
-  <video class="hero-video" poster="video/jjb-hero-13e33a70-poster.webp" data-src="video/jjb-hero-faa57b13.mp4" playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" width="1280" height="720"></video>
+  <video class="hero-video" poster="video/jjb-hero-13e33a70-poster.webp" data-src="video/jjb-hero-faa57b13.mp4" data-mobile="video/jjb-hero-f6fb12c6.mp4" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" width="1280" height="720"></video>
 </div>
 <main id="contenu">
   <section class="hero" id="accueil" aria-labelledby="heroTitre">
@@ -81,9 +81,9 @@
       </h1>
       <p class="hero-motto">The Legacy of Warriors</p>
       <div class="hero-bas">
-        <p class="hero-sub">Jiu-jitsu brésilien et grappling, sept jours sur sept. Débutant ou compétiteur, votre premier cours peut commencer ce soir.</p>
+        <p class="hero-sub">Jiu-jitsu brésilien et grappling, sept jours sur sept. Débutant ou compétiteur, demandez un créneau pour votre séance d’essai.</p>
         <div class="hero-cta">
-          <a class="btn" href="tarifs/">Préparer votre essai</a>
+          <a class="btn" href="mailto:zteam.boulogne@gmail.com?subject=S%C3%A9ance%20d%27essai&amp;body=Bonjour%2C%0D%0A%0D%0AJe%20souhaite%20faire%20une%20s%C3%A9ance%20d%E2%80%99essai.%0D%0AMon%20exp%C3%A9rience%20%3A%20%0D%0ALa%20discipline%20qui%20m%E2%80%99int%C3%A9resse%20%3A%20%0D%0AQuel%20cr%C3%A9neau%20me%20conseillez-vous%20%3F">Écrire au club pour un essai</a>
           <a class="btn ghost" href="#planning">Voir le planning</a>
         </div>
       </div>
@@ -116,7 +116,7 @@
       <p class="kicker">Cours féminin</p>
       <h2 id="bande1Titre">Le tatami est <em>à vous aussi.</em></h2>
       <p>Un cours réservé aux femmes, encadré par Laurie, ceinture noire. Toutes les débutantes sont les bienvenues.</p>
-      <a class="textlink" href="#planning">Voir l’horaire <span aria-hidden="true">→</span></a>
+      <a class="textlink" href="?f=femmes#planning" data-filtre="femmes">Voir l’horaire <span aria-hidden="true">→</span></a>
     </div>
   </div>
 
@@ -146,14 +146,73 @@
           <h2 id="plTitre">Le dojo est ouvert <em>sept jours sur sept.</em></h2>
           <p class="lead">À Boulogne-Billancourt, les cours ont lieu à l’Espace Forum. Votre adhésion donne aussi accès au dojo de Paris du lundi au jeudi.</p>
         </div>
-        <div class="pl-facts" id="plFacts"></div>
+        <div class="pl-facts" id="plFacts"><div><b>7/7</b><span>jours d’entraînement</span></div><div><b>24</b><span>créneaux par semaine</span></div><div><b>35 h</b><span>de tatami</span></div></div>
       </div>
-      <div class="pl-bar">
+      <div class="pl-bar" hidden>
         <div class="chips" id="plChips" role="group" aria-label="Filtrer les cours"></div>
         <span class="pl-count" id="plCount" aria-live="polite"></span>
       </div>
-      <div class="week" id="week"></div>
-      <noscript><p class="lead">Le planning s’affiche avec JavaScript. Consultez-le aussi sur <a href="https://www.instagram.com/zteambjj/" target="_blank" rel="noreferrer">Instagram @zteambjj</a>.</p></noscript>
+      <div class="week" id="week">
+        <details class="day" open>
+          <summary><h3>Lundi<small></small></h3></summary>
+          <div class="slots">
+            <article class="ss" data-t="gi" data-public="tous"><div class="top"><time>12:00 – 14:00</time><span class="tn">Gi</span></div><b>Tous niveaux</b><span class="age">Débutants bienvenus</span></article>
+            <article class="ss" data-t="mix" data-public="libre"><div class="top"><time>12:00 – 14:00</time><span class="tn">Gi · No-Gi</span></div><b>Libre encadré</b><span class="age">Gi ou No-Gi</span></article>
+            <article class="ss" data-t="nogi" data-public="tous"><div class="top"><time>18:30 – 20:00</time><span class="tn">No-Gi</span></div><b>Tous niveaux</b><span class="age">Débutants bienvenus</span></article>
+          </div>
+        </details>
+        <details class="day" open>
+          <summary><h3>Mardi<small></small></h3></summary>
+          <div class="slots">
+            <article class="ss" data-t="nogi" data-public="tous"><div class="top"><time>12:00 – 14:00</time><span class="tn">No-Gi</span></div><b>Tous niveaux</b><span class="age">Débutants bienvenus</span></article>
+            <article class="ss" data-t="gi" data-public="fond"><div class="top"><time>19:30 – 20:30</time><span class="tn">Gi</span></div><b>Fondamentaux</b><span class="age">Les bases, pas à pas</span></article>
+            <article class="ss" data-t="gi" data-public="avance"><div class="top"><time>20:30 – 22:00</time><span class="tn">Gi</span></div><b>Avancés</b><span class="age">Pratiquants confirmés</span></article>
+          </div>
+        </details>
+        <details class="day" open>
+          <summary><h3>Mercredi<small></small></h3></summary>
+          <div class="slots">
+            <article class="ss" data-t="mix" data-public="libre"><div class="top"><time>12:00 – 14:00</time><span class="tn">Gi · No-Gi</span></div><b>Libre encadré</b><span class="age">Gi ou No-Gi</span></article>
+            <article class="ss" data-t="gi" data-public="kids"><div class="top"><time>12:00 – 13:00</time><span class="tn">Gi</span></div><b>Kids</b><span class="age">6 – 9 ans</span></article>
+            <article class="ss" data-t="gi" data-public="adojuv"><div class="top"><time>13:00 – 14:00</time><span class="tn">Gi</span></div><b>Ados &amp; juvéniles</b><span class="age">10 – 13 ans · 14 – 17 ans</span></article>
+            <article class="ss" data-t="nogi" data-public="tous"><div class="top"><time>21:00 – 22:30</time><span class="tn">No-Gi</span></div><b>Tous niveaux</b><span class="age">Débutants bienvenus</span></article>
+          </div>
+        </details>
+        <details class="day" open>
+          <summary><h3>Jeudi<small></small></h3></summary>
+          <div class="slots">
+            <article class="ss" data-t="nogi" data-public="tous"><div class="top"><time>12:00 – 14:00</time><span class="tn">No-Gi</span></div><b>Tous niveaux</b><span class="age">Débutants bienvenus</span></article>
+            <article class="ss" data-t="gi" data-public="fond"><div class="top"><time>19:30 – 20:30</time><span class="tn">Gi</span></div><b>Fondamentaux</b><span class="age">Les bases, pas à pas</span></article>
+            <article class="ss" data-t="gi" data-public="avance"><div class="top"><time>20:30 – 22:00</time><span class="tn">Gi</span></div><b>Avancés</b><span class="age">Pratiquants confirmés</span></article>
+          </div>
+        </details>
+        <details class="day" open>
+          <summary><h3>Vendredi<small></small></h3></summary>
+          <div class="slots">
+            <article class="ss" data-t="gi" data-public="tous"><div class="top"><time>12:00 – 14:00</time><span class="tn">Gi</span></div><b>Tous niveaux</b><span class="age">Débutants bienvenus</span></article>
+          </div>
+        </details>
+        <details class="day" open>
+          <summary><h3>Samedi<small></small></h3></summary>
+          <div class="slots">
+            <article class="ss" data-t="gi" data-public="kids"><div class="top"><time>12:00 – 13:00</time><span class="tn">Gi</span></div><b>Kids</b><span class="age">6 – 9 ans</span></article>
+            <article class="ss" data-t="gi" data-public="adojuv"><div class="top"><time>13:00 – 14:00</time><span class="tn">Gi</span></div><b>Ados &amp; juvéniles</b><span class="age">10 – 13 ans · 14 – 17 ans</span></article>
+            <article class="ss" data-t="gi" data-public="fond"><div class="top"><time>18:00 – 20:00</time><span class="tn">Gi</span></div><b>Fondamentaux</b><span class="age">Les bases, pas à pas</span></article>
+          </div>
+        </details>
+        <details class="day" open>
+          <summary><h3>Dimanche<small></small></h3></summary>
+          <div class="slots">
+            <article class="ss" data-t="gi" data-public="compet"><div class="top"><time>11:00 – 13:00</time><span class="tn">Gi</span></div><b>Compétition</b><span class="age">Préparation aux tournois</span></article>
+            <article class="ss" data-t="nogi" data-public="ados"><div class="top"><time>13:00 – 14:00</time><span class="tn">No-Gi</span></div><b>Ados</b><span class="age">10 – 13 ans</span></article>
+            <article class="ss" data-t="nogi" data-public="juv"><div class="top"><time>13:00 – 14:00</time><span class="tn">No-Gi</span></div><b>Juvéniles</b><span class="age">14 – 17 ans</span></article>
+            <article class="ss" data-t="gi" data-public="kids"><div class="top"><time>14:00 – 15:00</time><span class="tn">Gi</span></div><b>Kids</b><span class="age">6 – 9 ans</span></article>
+            <article class="ss" data-t="gi" data-public="femmes"><div class="top"><time>17:00 – 18:30</time><span class="tn">Gi</span></div><b>100 % femmes</b><span class="age">Toutes ceintures</span></article>
+            <article class="ss" data-t="nogi" data-public="tous"><div class="top"><time>17:30 – 18:30</time><span class="tn">No-Gi</span></div><b>Tous niveaux</b><span class="age">Débutants bienvenus</span></article>
+            <article class="ss" data-t="mix" data-public="libre"><div class="top"><time>18:30 – 20:00</time><span class="tn">Gi · No-Gi</span></div><b>Libre encadré</b><span class="age">Gi ou No-Gi</span></article>
+          </div>
+        </details>
+      </div>
       <div class="pl-note">
         <span>Libre encadré : vous vous entraînez en kimono ou sans kimono sous l’œil d’un encadrant.</span>
         <span>Paris 14ᵉ : Institut du Judo, Porte de Châtillon. Accès du lundi au jeudi avec l’adhésion ZTEAM.</span>
@@ -236,7 +295,7 @@
     <div class="wrap bande-txt reveal">
       <h2 id="bandeTitre">Une seule équipe. <em>Deux dojos.</em></h2>
       <p>Boulogne-Billancourt et Paris 14ᵉ, avec la même adhésion. Venez voir par vous-même.</p>
-      <a class="btn" href="tarifs/">Préparer votre essai</a>
+      <a class="btn" href="tarifs/#premiere">Préparer votre essai</a>
     </div>
   </div>
 
@@ -244,8 +303,8 @@
     <div class="wrap tarifs-box reveal">
       <div>
         <p class="kicker">Tarifs et inscription · 2026–2027</p>
-        <h2 id="tarTitre">À partir de <em>30&nbsp;€</em> la semaine.</h2>
-        <p class="lead">Vous pouvez vous entraîner d’une semaine à un semestre avec une formule sans engagement, payable sur HelloAsso. Les inscriptions annuelles pour adultes, étudiants, enfants et cours féminins ouvrent bientôt.</p>
+        <h2 id="tarTitre">1 semaine · <em>30&nbsp;€</em></h2>
+        <p class="lead">Les formules sans engagement vont d’une semaine à un semestre, hors cours de compétition. Le paiement se fait sur HelloAsso. Les inscriptions annuelles pour adultes, étudiants, enfants et cours féminins ouvrent bientôt.</p>
       </div>
       <div class="tarifs-cta">
         <a class="btn" href="https://www.helloasso.com/associations/a-m-j-boulogne-billancourt/adhesions/z-team-boulogne-adhesion-saison-2026-2027-2" target="_blank" rel="noopener">Payer sur HelloAsso <span aria-hidden="true">↗</span></a>
