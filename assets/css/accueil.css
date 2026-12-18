@@ -45,6 +45,7 @@ body.accueil{background:transparent}
 .histoire-txt p:not(.kicker):not(.lead){color:var(--paper-dim);max-width:60ch}
 .histoire-chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0;width:100%;border-top:1px solid var(--line);padding-top:20px}
 .histoire-chiffres dt{font:700 var(--t-xs)/1.3 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--paper-mute)}
+@media (max-width:400px){.histoire-chiffres{grid-template-columns:1fr 1fr}.histoire-chiffres div:last-child{grid-column:1/-1}}
 .histoire-chiffres dd{margin:6px 0 0;font:400 var(--t-xl)/1 var(--f-display)}
 
 /* 4. Planning */
@@ -110,7 +111,7 @@ body.accueil{background:transparent}
 
 /* 7. Tarifs */
 .tarifs-box{display:grid;gap:32px;padding:clamp(28px,5vw,64px);border:1px solid var(--line-strong);background:linear-gradient(135deg,rgba(23,23,27,.9),rgba(8,8,10,.84))}
-@media (min-width:900px){.tarifs-box{grid-template-columns:minmax(0,1.5fr) auto;align-items:end}}
+@media (min-width:1100px){.tarifs-box{grid-template-columns:minmax(0,1fr) minmax(0,20rem);align-items:end}.tarifs-cta{flex-direction:column}}
 .tarifs-box h2{margin-top:16px}
 .tarifs-box .lead{margin-top:16px}
 .tarifs-cta{display:flex;flex-wrap:wrap;gap:12px}
