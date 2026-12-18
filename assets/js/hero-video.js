@@ -54,7 +54,7 @@
       return;
     }
     if (!video.hasAttribute('src')) {
-      const mobile = matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 600px)').matches;
+      const mobile = matchMedia('(max-width: 1023px), (pointer: coarse) and (max-height: 600px)').matches;
       btnSon.hidden = mobile;
       video.src = mobile ? video.dataset.mobile : video.dataset.src;
     }

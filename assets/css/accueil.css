@@ -345,3 +345,16 @@ body.accueil{background:transparent}
   .hero-sub{font-size:1rem}
   .hero-cta .btn{padding-inline:10px;letter-spacing:.07em}
 }
+
+/* ---- Sprint 04, design (lot Claude) ---- */
+/* B1 : carte de Mehdi sur grand écran. La photo couvre toutes les rangées ; nom, grade et texte se groupent en bas
+   au lieu de se répartir sur la hauteur de la photo (grand vide entre les lignes). */
+@media (min-width:1200px){
+  .profs-grid > li:first-child a{grid-template-rows:1fr auto auto auto;row-gap:10px}
+  .profs-grid > li:first-child figure{grid-row:1/-1}
+  .profs-grid > li:first-child b{grid-row:2}
+  .profs-grid > li:first-child small{grid-row:3}
+  .profs-grid > li:first-child .mehdi-txt{grid-row:4}
+}
+/* B3 : sous le héros, la vidéo (à l'arrêt) reste un fond discret : plus de filigrane ni de plans lumineux derrière les textes. */
+.hero-media::after{background:rgba(8,8,10,.88)}
